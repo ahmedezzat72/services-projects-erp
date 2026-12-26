@@ -6,7 +6,7 @@
 
 **وعد النظام:** شركة خدمات أو مكتب استشاري صغير يرى في شاشة واحدة: قيمة عقوده، ما فُوتر وحُصّل، ذممه المدينة موزعة على فئات أعمار، العمل تحت التنفيذ غير المفوتر (WIP)، الدفعات المقدمة المحتجزة، الساعات القابلة للفوترة ونسبة استغلالها، وهامش كل مشروع — وكل رقم يتحرك مع الفلاتر، وفحوصات صفرية تثبت أن الفرق **0.00**.
 
-> ⚠️ **كل البيانات خيالية وموسومة SAMPLE** — أسماء العملاء والمشاريع عامة، وليست بيانات أي شركة حقيقية.
+> **الإصدار 2 — 2026-12-27 (للاستخدام الفعلي):** يفتح التطبيق فارغًا لبياناتك، وبياناتك المحفوظة سابقًا في المتصفح تبقى كما هي. بيانات SAMPLE اختيارية للتجربة ومُعلَّمة. مسح كلي بتأكيد مزدوج وكتابة «مسح»، استيراد Excel (.xlsx/.xls)/CSV بعناوين عربية أو إنجليزية للمشاريع والفواتير والساعات مع معاينة وأخطاء مرقمة بالصف، تصدير تقرير Excel منسق محليًا بدون CDN، نسخة JSON احتياطية واستعادة بتحقق كامل، تقارير طباعة (كشف مشروع/أعمار ذمم/كشوف عملاء)، دليل استخدام عربي داخل التطبيق، وتحقق صارم (كود مشروع وعميل وفاتورة فريد، تواريخ صالحة، محصّل لا يتجاوز الفاتورة، تحذير تجاوز المفوتر للعقد). البيانات محلية في المتصفح وغير مضمونة — احتفظ بنسخ JSON.
 
 ## لمن هذا النظام؟
 
@@ -18,7 +18,7 @@
 
 🔗 **Live demo:** https://ahmedezzat72.github.io/services-projects-erp/
 
-حتى النشر، افتح `index.html` مباشرة في المتصفح — ملف واحد، عربي RTL، **بدون أي مكتبات أو CDN خارجية**، ويحفظ تعديلاتك في متصفحك (localStorage). التطبيق **متجاوب بالكامل** مع الهاتف (Android/iPhone) والتابلت/iPad بوضعيه واللابتوب والديسكتوب: جداول تمرّر أفقيًا على الشاشات الصغيرة، أزرار لمس ≥44px، خط إدخال 16px لمنع تكبير iOS، وهوامش safe-area.
+افتح الرابط الحي أو `index.html` مباشرة — ملف واحد، عربي RTL، **بدون أي مكتبات أو CDN خارجية**، بداية فارغة لبياناتك الفعلية ويحفظها في متصفحك (localStorage). التطبيق **متجاوب بالكامل** مع الهاتف (Android/iPhone) والتابلت/iPad بوضعيه واللابتوب والديسكتوب: جداول تمرّر أفقيًا على الشاشات الصغيرة، أزرار لمس ≥44px، خط إدخال 16px لمنع تكبير iOS، وهوامش safe-area.
 
 ## المزايا حسب الوحدة
 
@@ -44,7 +44,7 @@
 
 ## البدء السريع
 
-**الويب:** افتح `index.html` في أي متصفح حديث. جرّب تغيير تاريخ «كما في» ولاحظ انتقال الفواتير بين فئات الأعمار، ثم أضف قيد ساعات قابلة للفوترة وراقب WIP والهامش والفحوصات.
+**الويب:** افتح الرابط الحي — يبدأ فارغًا. أدخل مشروعك الأول أو استورد Excel/CSV، أو حمّل SAMPLE للتجربة ثم امسحها. جرّب تغيير تاريخ «كما في» ولاحظ انتقال الفواتير بين فئات الأعمار.
 
 **Excel:** افتح `services-projects-erp.xlsx` — لا ماكرو ولا روابط خارجية. **الأصفر = إدخال، الأزرق = معادلة.** لإعادة بناء الملف:
 
@@ -97,7 +97,7 @@ python3 tests/run_tests.py
 
 ## النطاق الصادق — ما ليس هذا النظام
 
-- نموذج **محفظة أعمال وتعليم (portfolio / learning SAMPLE)** صمّمه محاسب؛ العرض التجريبي على الويب بُني **بمساعدة الذكاء الاصطناعي**، وليس ادعاء خبرة برمجية.
+- أداة عمل فعلية صمّمها محاسب؛ التطبيق على الويب بُني **بمساعدة الذكاء الاصطناعي**، وليس ادعاء خبرة برمجية. بيانات SAMPLE اختيارية للتجربة فقط.
 - ليس بديلًا عن نظام ERP متكامل، ولا يقدم إقرارات أو تقديمًا ضريبيًا، ولا يدّعي إقفالًا شهريًا كاملًا.
 - لا ضرائب قيمة مضافة أو خصم من المنبع في الحسابات؛ فاتورة = مشروع واحد؛ لا جدولة موارد أو إدارة فرق.
 
@@ -112,4 +112,4 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**ProjectLedger** is a single-file Arabic RTL web app plus a 7-sheet Excel workbook for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; six zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. All data is fictional SAMPLE with generic names; seed dates are relative to the day you open it. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
+**ProjectLedger** is a single-file Arabic RTL web app plus a 7-sheet Excel workbook for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; six zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. Version 2 (2026-12-27) is for real use: empty start (existing saved data preserved), optional labelled SAMPLE, wipe with double confirmation, Excel/CSV import with preview and numbered row errors, local formatted Excel export (no CDN), validated JSON backup/restore, print reports, Arabic in-app guide, and strict validation. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72

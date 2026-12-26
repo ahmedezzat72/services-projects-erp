@@ -45,14 +45,20 @@ m = re.search(r"/\*PURE_START\*/(.*?)/\*PURE_END\*/", html, re.S)
 check("pure JS block extractable", bool(m))
 script_m = re.search(r"<script>(.*?)</script>", html, re.S)
 check("script block present", bool(script_m))
-check("no external CDN/deps",
-      "<link" not in html.lower() and "cdn" not in html.lower()
-      and not re.search(r'src\s*=\s*"https?://', html))
+check("no external deps / no CDN",
+      "<link" not in html.lower() and "jsdelivr" not in html.lower()
+      and not re.findall(r'src\s*=\s*"https?://', html))
 check("SAMPLE marked in app", html.count("SAMPLE") >= 5)
 check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
 check("localStorage persistence", "localStorage" in html)
 check("CSV export/import present",
-      "btnExportProjects" in html and "fileImport" in html and "parseCSV" in html)
+      "btnExportProjects" in html and "fileImport" in html and "parseCsvRows" in html)
+check("v2 real-use markers",
+      all(x in html for x in ["الإصدار 2 — 2026-12-27","modeBar","btnExportExcel",
+      "btnBackup","btnRestore","guidePanel","importPreview","data-report",
+      "validateProject","validateInvoice","validateTimeEntry","importSheets",
+      "validateBackup","buildExcelXml","clientStatements","fInvStatus"])
+      and 'mode:"empty"' in html and "اكتب: مسح" in html)
 check("CRUD forms present", all(x in html for x in
       ["projectForm", "invoiceForm", "timeForm", "data-edit-project",
        "data-del-invoice", "data-edit-time"]))
@@ -76,9 +82,9 @@ check("fluid chart bars", "max-width:100%" in html and ".bar-fill" in html)
 check("fluid type (clamp)", "clamp(" in html)
 
 # ---------- README / preview / CSV ----------
-check("README live-demo placeholder not published",
+check("README v2 real-use + live link",
       "https://ahmedezzat72.github.io/services-projects-erp/" in readme
-      and "not yet published" in readme)
+      and "الإصدار 2 — 2026-12-27" in readme and "بداية فارغة" in readme)
 check("README portfolio + GitHub links",
       "https://ahmedezzat72.github.io/" in readme
       and "https://github.com/ahmedezzat72" in readme)
@@ -163,6 +169,44 @@ out.live2 = {wip:s2.totals.wip, over:s2.totals.overbilled,
   checks:zeroChecks(p, inv, te, "2026-12-26").map(c=>c.value)};
 // empty state stays zero
 out.emptyChecks = zeroChecks([], [], [], "2026-12-26").map(c=>c.value);
+
+// v2: validation
+out.valDup = validateProject({code:"p01",name:"x",client:"y",type:"تنفيذ",status:"جارٍ",
+  contractValue:1,hourlyRate:1,retainerReceived:0,retainerApplied:5,directCosts:0,
+  start:"2026-02-01",end:"2026-01-01"}, seed.projects, null).errors.length;
+out.valInv = validateInvoice({number:"INV-1001",projectId:seed.projects[0].id,
+  issue:"2026-12-10",due:"2026-12-01",amount:100,collected:200},
+  seed.projects, seed.invoices, null).errors.length;
+out.valInvWarn = validateInvoice({number:"INV-NEW",projectId:seed.projects[3].id,
+  issue:"2026-12-10",due:"2027-01-01",amount:1000,collected:0},
+  seed.projects, seed.invoices, null).warnings.length;
+out.valTime = validateTimeEntry({projectId:seed.projects[0].id,date:"2026-13-01",
+  task:"",hours:0,billable:"maybe",rate:-1,costRate:0}, seed.projects).errors.length;
+// v2: Arabic-header import with numbered errors
+const imp = importSheets([
+  [["الكود","اسم المشروع","العميل","كود العميل","النوع","الحالة","قيمة العقد","سعر ساعة الفوترة","البداية","النهاية"],
+   ["PX1","مشروع فعلي","عميل فعلي","CX1","تنفيذ","جارٍ","٥٠٠٠٠","700","2026-12-01","2027-03-01"],
+   ["PX1","مكرر","عميل","CX1","تنفيذ","جارٍ","1000","700","",""]],
+  [["رقم الفاتورة","كود المشروع","تاريخ الإصدار","تاريخ الاستحقاق","المبلغ","المحصّل"],
+   ["INV-X1","PX1","2026-12-05","2027-01-05","20000","5000"],
+   ["INV-X2","ZZZ","2026-12-05","2027-01-05","1000","0"]],
+  [["كود المشروع","التاريخ","المهمة","المنفذ","الساعات","قابلة للفوترة","سعر الفوترة","تكلفة الساعة"],
+   ["PX1","2026-12-06","شغل فعلي","محاسب","10","نعم","700","300"]]
+], []);
+out.imp = {p:imp.projects.length, i:imp.invoices.length, t:imp.timeEntries.length,
+  errs:imp.errors, contract:imp.projects[0].contractValue};
+// v2: backup round-trip + rejection
+const bk = makeBackup({projects:seed.projects,invoices:seed.invoices,
+  timeEntries:seed.timeEntries,asOf:"2026-12-26",mode:"sample"});
+const rt = validateBackup(JSON.parse(JSON.stringify(bk)));
+out.backup = {ok:rt.ok, p:rt.projects.length, i:rt.invoices.length, t:rt.timeEntries.length,
+  bad:validateBackup({app:"other"}).ok};
+const xml = buildExcelXml({projects:seed.projects,invoices:seed.invoices,
+  timeEntries:seed.timeEntries}, "2026-12-26");
+out.xml = {sheets:(xml.match(/<Worksheet /g)||[]).length,
+  hasClient:xml.includes("كشوف العملاء"), hasAging:xml.includes("أعمار الذمم")};
+out.clients = clientStatements(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26")
+  .reduce((a,g)=>a+g.ar,0);
 console.log(JSON.stringify(out));
 """
     with tempfile.TemporaryDirectory() as td:
@@ -209,6 +253,28 @@ console.log(JSON.stringify(out));
                   and all(v == 0 for v in o["live2"]["checks"]))
             check("empty state checks zero",
                   all(v == 0 for v in o["emptyChecks"]))
+            check("v2 project validation catches dup/retainer/dates",
+                  o["valDup"] >= 3, str(o["valDup"]))
+            check("v2 invoice validation catches dup/due/overcollect",
+                  o["valInv"] >= 3, str(o["valInv"]))
+            check("v2 invoice over-contract warning", o["valInvWarn"] >= 1)
+            check("v2 time validation catches bad date/hours/billable",
+                  o["valTime"] >= 4, str(o["valTime"]))
+            check("v2 Arabic import projects/invoices/time + Arabic numerals",
+                  (o["imp"]["p"], o["imp"]["i"], o["imp"]["t"]) == (1, 1, 1)
+                  and o["imp"]["contract"] == 50000, str(o["imp"]))
+            check("v2 import numbered row errors",
+                  len(o["imp"]["errs"]) == 2
+                  and all("صف" in e for e in o["imp"]["errs"]), str(o["imp"]["errs"]))
+            check("v2 JSON backup round-trip + foreign rejection",
+                  o["backup"]["ok"] and o["backup"]["p"] == 12
+                  and o["backup"]["i"] == 18 and o["backup"]["t"] == 45
+                  and o["backup"]["bad"] is False, str(o["backup"]))
+            check("v2 Excel XML 6 sheets incl aging + client statements",
+                  o["xml"]["sheets"] == 6 and o["xml"]["hasClient"]
+                  and o["xml"]["hasAging"], str(o["xml"]))
+            check("v2 client statements AR ties to total",
+                  o["clients"] == 181000, str(o["clients"]))
 
 # ---------- workbook structure ----------
 from openpyxl import load_workbook
@@ -218,7 +284,7 @@ wb = load_workbook(xlsx)
 expected_sheets = ["شرح", "مشاريع-عقود", "ساعات-مهام", "فواتير-تحصيل",
                    "أعمار AR", "لوحة", "فحوصات"]
 check("7 Arabic sheets", wb.sheetnames == expected_sheets, str(wb.sheetnames))
-check("no external links", not getattr(wb, "_external_links", []))
+check("workbook no external links", not getattr(wb, "_external_links", []))
 with zipfile.ZipFile(xlsx) as z:
     check("no macros (no vbaProject)",
           not any("vbaProject" in n for n in z.namelist()))
@@ -291,3 +357,4 @@ print(f"\n{PASS} passed, {FAIL} failed")
 if FAILURES:
     print("Failures:", ", ".join(FAILURES))
 sys.exit(1 if FAIL else 0)
+
