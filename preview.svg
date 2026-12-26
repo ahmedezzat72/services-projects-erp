@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Segoe UI, Tahoma, Arial, sans-serif">
+  <!-- Illustration generated from SAMPLE seed values — NOT a screenshot -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1230"/><stop offset=".6" stop-color="#3d1a44"/><stop offset="1" stop-color="#55245f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6c98a"/><stop offset="1" stop-color="#c9a45c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect y="622" width="1200" height="8" fill="url(#gold)"/>
+  <text x="1140" y="78" text-anchor="end" font-size="46" font-weight="800" fill="#f7ecd4">ProjectLedger — دفتر المشاريع والخدمات</text>
+  <text x="1140" y="118" text-anchor="end" font-size="21" fill="#d8c69c">عقود · ساعات قابلة للفوترة · WIP · دفعات مقدمة · هامش مشروع · أعمار ذمم — عربي RTL</text>
+  <rect x="980" y="136" width="160" height="34" rx="17" fill="none" stroke="#c9a45c"/>
+  <text x="1060" y="159" text-anchor="middle" font-size="17" font-weight="700" fill="#e6c98a">SAMPLE خيالي</text>
+
+  <!-- KPI cards -->
+  <g font-size="17" fill="#7a6a7e">
+    <rect x="60" y="205" width="255" height="110" rx="14" fill="#fffdf8"/>
+    <rect x="60" y="205" width="255" height="6" fill="url(#gold)"/>
+    <text x="295" y="240" text-anchor="end">قيمة العقود</text>
+    <text x="295" y="285" text-anchor="end" font-size="32" font-weight="800" fill="#2b1230">1,194,000</text>
+
+    <rect x="335" y="205" width="255" height="110" rx="14" fill="#fffdf8"/>
+    <rect x="335" y="205" width="255" height="6" fill="url(#gold)"/>
+    <text x="570" y="240" text-anchor="end">مفوتر / محصّل</text>
+    <text x="570" y="285" text-anchor="end" font-size="30" font-weight="800" fill="#2b1230">702,000 / 521,000</text>
+
+    <rect x="610" y="205" width="255" height="110" rx="14" fill="#fffdf8"/>
+    <rect x="610" y="205" width="255" height="6" fill="url(#gold)"/>
+    <text x="845" y="240" text-anchor="end">ذمم AR · WIP غير مفوتر</text>
+    <text x="845" y="285" text-anchor="end" font-size="30" font-weight="800" fill="#2b1230">181,000 · 165,800</text>
+
+    <rect x="885" y="205" width="255" height="110" rx="14" fill="#fffdf8"/>
+    <rect x="885" y="205" width="255" height="6" fill="url(#gold)"/>
+    <text x="1120" y="240" text-anchor="end">هامش المشاريع · الاستغلال</text>
+    <text x="1120" y="285" text-anchor="end" font-size="30" font-weight="800" fill="#2b1230">16.54% · 85.96%</text>
+  </g>
+
+  <!-- AR aging bars (SAMPLE: 39k / 37k / 25k / 40k / 40k) -->
+  <text x="1140" y="372" text-anchor="end" font-size="22" font-weight="700" fill="#f7ecd4">أعمار الذمم المدينة (AR Aging)</text>
+  <g font-size="16" fill="#e9dcc0">
+    <text x="1140" y="406" text-anchor="end">غير مستحق</text>
+    <rect x="620" y="390" width="390" height="18" rx="9" fill="#3d1a44" stroke="#c9a45c" stroke-opacity=".4"/>
+    <rect x="630" y="390" width="380" height="18" rx="9" fill="#2e7d5b"/>
+    <text x="600" y="406" text-anchor="end" font-weight="700">39,000</text>
+
+    <text x="1140" y="440" text-anchor="end">1–30 يوم</text>
+    <rect x="620" y="424" width="390" height="18" rx="9" fill="#3d1a44" stroke="#c9a45c" stroke-opacity=".4"/>
+    <rect x="649" y="424" width="361" height="18" rx="9" fill="url(#gold)"/>
+    <text x="600" y="440" text-anchor="end" font-weight="700">37,000</text>
+
+    <text x="1140" y="474" text-anchor="end">31–60 يوم</text>
+    <rect x="620" y="458" width="390" height="18" rx="9" fill="#3d1a44" stroke="#c9a45c" stroke-opacity=".4"/>
+    <rect x="766" y="458" width="244" height="18" rx="9" fill="#b4761a"/>
+    <text x="600" y="474" text-anchor="end" font-weight="700">25,000</text>
+
+    <text x="1140" y="508" text-anchor="end">61–90 يوم</text>
+    <rect x="620" y="492" width="390" height="18" rx="9" fill="#3d1a44" stroke="#c9a45c" stroke-opacity=".4"/>
+    <rect x="620" y="492" width="390" height="18" rx="9" fill="#b03a3a"/>
+    <text x="600" y="508" text-anchor="end" font-weight="700">40,000</text>
+
+    <text x="1140" y="542" text-anchor="end">أكثر من 90</text>
+    <rect x="620" y="526" width="390" height="18" rx="9" fill="#3d1a44" stroke="#c9a45c" stroke-opacity=".4"/>
+    <rect x="620" y="526" width="390" height="18" rx="9" fill="#8c2b2b"/>
+    <text x="600" y="542" text-anchor="end" font-weight="700">40,000</text>
+  </g>
+
+  <!-- checks badge -->
+  <rect x="60" y="390" width="430" height="154" rx="14" fill="#fffdf8"/>
+  <text x="460" y="432" text-anchor="end" font-size="21" font-weight="700" fill="#2b1230">فحوصات مطابقة صفرية × 6</text>
+  <text x="460" y="478" text-anchor="end" font-size="40" font-weight="800" fill="#2e7d5b">0.00 ✓</text>
+  <text x="460" y="516" text-anchor="end" font-size="16" fill="#7a6a7e">AR · أعمار · WIP · مقدم · هامش · ساعات — كلها صفر</text>
+
+  <text x="1140" y="592" text-anchor="end" font-size="16" fill="#d8c69c">رسم توضيحي من قيم SAMPLE — ليس لقطة شاشة · Illustration from SAMPLE values, not a screenshot</text>
+  <text x="60" y="592" font-size="16" fill="#d8c69c">Ahmed Ezzat Ahmed · Cairo &amp; Remote</text>
+</svg>

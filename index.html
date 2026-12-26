@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProjectLedger — دفتر المشاريع والخدمات | SAMPLE</title>
+<meta name="description" content="نظام عربي RTL لإدارة مشاريع الخدمات: عقود، ساعات قابلة للفوترة، فواتير وتحصيل، WIP، دفعات مقدمة، هامش مشروع وأعمار ذمم — بيانات SAMPLE خيالية.">
+<style>
+:root{
+  --plum:#2b1230; --plum2:#3d1a44; --plum3:#55245f; --gold:#c9a45c; --gold2:#e6c98a;
+  --cream:#faf5ec; --paper:#fffdf8; --ink:#2a1a2e; --muted:#7a6a7e; --line:#e7dcc8;
+  --good:#2e7d5b; --warn:#b4761a; --bad:#b03a3a; --radius:14px;
+  --shadow:0 6px 24px rgba(43,18,48,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:linear-gradient(180deg,#f3ead9 0,#faf5ec 320px); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif; line-height:1.55;
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+  padding-bottom:env(safe-area-inset-bottom);
+  overflow-x:hidden;
+}
+header.hero{
+  background:radial-gradient(900px 340px at 85% -60px,rgba(201,164,92,.35),transparent 60%),
+             linear-gradient(135deg,var(--plum) 0,var(--plum2) 55%,var(--plum3) 100%);
+  color:#f7ecd4; padding:calc(26px + env(safe-area-inset-top)) 20px 30px;
+  border-bottom:4px solid var(--gold);
+}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px;width:100%}
+.hero .wrap{padding:0}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4.5vw,40px);letter-spacing:.2px;overflow-wrap:break-word}
+.hero h1 .gold{color:var(--gold2)}
+.hero p{margin:4px 0;max-width:900px;color:#e9dcc0;font-size:clamp(14px,2vw,17px)}
+.badge{display:inline-block;background:rgba(201,164,92,.18);border:1px solid var(--gold);
+  color:var(--gold2);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-inline-end:6px}
+main{padding:18px 0 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;margin:0 0 16px;min-width:0}
+.card h2{margin:0 0 12px;font-size:19px;color:var(--plum2);border-bottom:2px solid var(--gold);
+  padding-bottom:6px;overflow-wrap:break-word}
+.card h3{margin:14px 0 8px;font-size:16px;color:var(--plum3)}
+.muted{color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;align-items:end}
+label{display:block;font-size:13px;font-weight:700;color:var(--plum2);margin-bottom:4px}
+input,select,textarea{
+  width:100%;min-height:44px;padding:9px 10px;border:1px solid #cdbfa4;border-radius:9px;
+  background:#fff;color:var(--ink);font-size:16px;font-family:inherit;min-width:0;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+button,.btn{
+  min-height:44px;min-width:44px;padding:9px 16px;border-radius:9px;border:1px solid var(--plum3);
+  background:var(--plum2);color:#f7ecd4;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+}
+button:hover,.btn:hover{background:var(--plum3)}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--plum);border-color:#a9853f}
+button.ghost{background:#fff;color:var(--plum2);border-color:#cdbfa4}
+button.danger{background:#fff;color:var(--bad);border-color:#e0b4b4}
+button.small{min-height:44px;padding:6px 10px;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px}
+.kpi{background:linear-gradient(160deg,#fffdf8,#f6ecd7);border:1px solid var(--line);
+  border-top:4px solid var(--gold);border-radius:12px;padding:12px;min-width:0}
+.kpi .t{font-size:13px;color:var(--muted);font-weight:700;overflow-wrap:break-word}
+.kpi .v{font-size:clamp(19px,2.6vw,26px);font-weight:800;color:var(--plum);direction:ltr;text-align:right;
+  overflow-wrap:break-word}
+.kpi .s{font-size:12px;color:var(--muted);overflow-wrap:break-word}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,.9fr);gap:8px;
+  align-items:center;margin:7px 0;font-size:13px}
+.bar-row .lbl{overflow-wrap:break-word;min-width:0}
+.bar-track{background:#efe4cd;border-radius:999px;height:16px;overflow:hidden;min-width:0}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--plum3));
+  max-width:100%;transition:width .35s ease}
+.bar-fill.neg{background:linear-gradient(90deg,#d98a8a,var(--bad))}
+.bar-fill.good{background:linear-gradient(90deg,#7fbfa3,var(--good))}
+.bar-fill.warn{background:linear-gradient(90deg,var(--gold2),var(--warn))}
+.bar-val{direction:ltr;text-align:left;font-weight:700;overflow-wrap:break-word;min-width:0}
+.pair{margin:10px 0}
+.pair .lbl{font-size:13px;font-weight:700;overflow-wrap:break-word}
+.pair .bar-row{grid-template-columns:minmax(0,.55fr) minmax(0,2fr) minmax(0,.9fr);margin:3px 0}
+svg.chart{width:100%;height:auto;display:block}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);
+  border-radius:10px;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;background:#fff}
+th,td{padding:8px 9px;border-bottom:1px solid #f0e6d2;text-align:right;vertical-align:top;
+  overflow-wrap:break-word}
+th{background:var(--plum2);color:#f7ecd4;font-size:13px;white-space:nowrap}
+td.num,th.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:#fbf4e2}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.run{background:#e3f0e8;color:var(--good)} .pill.done{background:#e8e2f2;color:var(--plum3)}
+.pill.stop{background:#f7e3e3;color:var(--bad)} .pill.prop{background:#f3ead2;color:var(--warn)}
+.pill.over{background:#f7e3e3;color:var(--bad)} .pill.part{background:#f3ead2;color:var(--warn)}
+.pill.paid{background:#e3f0e8;color:var(--good)} .pill.open{background:#ece5f5;color:var(--plum3)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.alert{border-radius:10px;padding:11px 13px;font-size:14px;border:1px solid;overflow-wrap:break-word;min-width:0}
+.alert.bad{background:#fdf0f0;border-color:#e5bcbc;color:#7c2424}
+.alert.warn{background:#fdf6e3;border-color:#e8d29a;color:#7a5510}
+.alert.ok{background:#eef7f1;border-color:#bcdcc9;color:#1f5c40}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:10px}
+.check{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fffdf8;min-width:0}
+.check .v{font-size:20px;font-weight:800;direction:ltr;text-align:right}
+.check .v.zero{color:var(--good)} .check .v.nonzero{color:var(--bad)}
+form.crud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:10px;align-items:end}
+form.crud .wide{grid-column:span 2}
+footer{color:var(--muted);font-size:13px;padding:8px 0 34px;overflow-wrap:break-word}
+footer a{color:var(--plum3);font-weight:700;overflow-wrap:anywhere}
+.hidden{display:none!important}
+/* ===== Responsive: phone / tablet / iPad / laptop / desktop ===== */
+@media (max-width:1280px){ .wrap{max-width:1180px} }
+@media (max-width:1024px){
+  .grid3{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+}
+@media (max-width:820px){ /* iPad portrait */
+  header.hero{padding:calc(20px + env(safe-area-inset-top)) 14px 24px}
+  .card{padding:13px}
+  table{min-width:600px}
+}
+@media (max-width:768px){ /* tablet / large phone */
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  form.crud .wide{grid-column:span 1}
+  .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr);font-size:12px}
+}
+@media (max-width:480px){ /* phones incl. 390 / 320 */
+  .wrap{padding:0 10px}
+  .hero .wrap{padding:0}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px}
+  .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .toolbar button,.toolbar .btn{flex:1 1 44%}
+  table{min-width:560px;font-size:13px}
+  th,td{padding:7px 7px}
+  .card h2{font-size:17px}
+}
+@media (max-width:360px){
+  .filters{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media print{
+  body{background:#fff;padding:0}
+  header.hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:10px 0}
+  .hero p,.hero .badge{color:#000}
+  .no-print{display:none!important}
+  .card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  .table-wrap{overflow:visible}
+  table{min-width:0;font-size:11px}
+  @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">SAMPLE — بيانات خيالية</span><span class="badge">عربي RTL</span><span class="badge">بدون مكتبات خارجية</span>
+    <h1>ProjectLedger <span class="gold">— دفتر المشاريع والخدمات</span></h1>
+    <p>شركة خدمات أو مكتب استشاري صغير يرى في شاشة واحدة: قيمة العقود، ما فُوتر وحُصّل، الذمم وأعمارها،
+    العمل تحت التنفيذ غير المفوتر (WIP)، الدفعات المقدمة المحتجزة، الساعات القابلة للفوترة ونسبة استغلالها،
+    وهامش كل مشروع — وكل رقم يتحرك مع الفلاتر، وفحوصات صفرية تثبت أن الفرق <b>0.00</b>.</p>
+    <p class="muted" style="color:#d8c69c">صمّمه المحاسب أحمد عزت أحمد — تقارير مالية / P&amp;L / تسوية إيرادات / أنظمة Excel — القاهرة وعن بُعد (Cairo &amp; Remote). العرض التجريبي على الويب بُني بمساعدة الذكاء الاصطناعي.</p>
+  </div>
+</header>
+<main><div class="wrap">
+
+<section class="card no-print" aria-label="الفلاتر">
+  <h2>الفلاتر الموحّدة</h2>
+  <div class="filters">
+    <div><label for="fSearch">بحث (مشروع / عميل / كود)</label><input id="fSearch" type="search" placeholder="ابحث…"></div>
+    <div><label for="fClient">العميل</label><select id="fClient"></select></div>
+    <div><label for="fStatus">حالة المشروع</label><select id="fStatus"></select></div>
+    <div><label for="fType">نوع المشروع</label><select id="fType"></select></div>
+    <div><label for="fAsOf">تاريخ «كما في» لأعمار الذمم</label><input id="fAsOf" type="date"></div>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="btnExportProjects" class="gold">تصدير المشاريع CSV</button>
+    <button type="button" id="btnExportInvoices" class="ghost">تصدير الفواتير CSV</button>
+    <label class="btn ghost" for="fileImport" style="margin:0">استيراد مشاريع CSV</label>
+    <input id="fileImport" type="file" accept=".csv,text/csv" class="hidden">
+    <button type="button" id="btnPrint" class="ghost">طباعة</button>
+    <button type="button" id="btnReset" class="ghost">إعادة بيانات SAMPLE</button>
+    <button type="button" id="btnClear" class="danger">مسح الكل</button>
+  </div>
+  <p class="muted">تُحفظ تعديلاتك في متصفحك فقط (localStorage). تواريخ البذرة نسبية ليوم الفتح حتى تبقى أعمار الذمم حيّة.</p>
+</section>
+
+<section class="card" aria-label="المؤشرات">
+  <h2>لوحة المؤشرات <span class="muted" id="kpiScope"></span></h2>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<div class="grid3">
+  <section class="card" aria-label="هامش المشاريع"><h2>هامش الربح حسب المشروع</h2><div id="chartMargin"></div>
+    <p class="muted">الهامش = المفوتر − تكلفة المشروع (ساعات × تكلفة الساعة + تكاليف مباشرة).</p></section>
+  <section class="card" aria-label="أعمار الذمم"><h2>أعمار الذمم المدينة (AR Aging)</h2><div id="chartAging"></div>
+    <p class="muted" id="agingNote"></p></section>
+  <section class="card" aria-label="مفوتر مقابل محصل"><h2>مفوتر مقابل محصّل</h2><div id="chartBilled"></div>
+    <p class="muted">أكبر المشاريع فوترة ضمن الفلاتر الحالية.</p></section>
+</div>
+
+<section class="card" aria-label="التنبيهات"><h2>التنبيهات</h2><div class="alerts" id="alerts"></div></section>
+
+<section class="card" aria-label="الفحوصات الصفرية">
+  <h2>فحوصات المطابقة الصفرية (على كل البيانات)</h2>
+  <div class="checks" id="checks"></div>
+  <p class="muted">كل فحص يجب أن يظهر <b>0.00</b> دائمًا؛ أي رقم آخر يعني كسرًا في منطق البيانات.</p>
+</section>
+
+<section class="card no-print" aria-label="مشروع">
+  <h2 id="projectFormTitle">إضافة / تعديل مشروع وعقد</h2>
+  <form class="crud" id="projectForm">
+    <input type="hidden" id="pId">
+    <div><label for="pCode">الكود</label><input id="pCode" required placeholder="P13"></div>
+    <div class="wide"><label for="pName">اسم المشروع</label><input id="pName" required placeholder="اسم المشروع (SAMPLE)"></div>
+    <div><label for="pClient">العميل</label><input id="pClient" required list="clientList" placeholder="اسم العميل"><datalist id="clientList"></datalist></div>
+    <div><label for="pType">النوع</label><select id="pType"></select></div>
+    <div><label for="pStatus">الحالة</label><select id="pStatus"></select></div>
+    <div><label for="pContract">قيمة العقد (ج)</label><input id="pContract" type="number" min="0" step="0.01" required></div>
+    <div><label for="pRate">سعر ساعة الفوترة (ج)</label><input id="pRate" type="number" min="0" step="0.01" required></div>
+    <div><label for="pRetainer">دفعة مقدمة مستلمة (ج)</label><input id="pRetainer" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="pRetainerApplied">المطبق من المقدم (ج)</label><input id="pRetainerApplied" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="pDirect">تكاليف مباشرة (ج)</label><input id="pDirect" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="pStart">البداية</label><input id="pStart" type="date"></div>
+    <div><label for="pEnd">النهاية المتوقعة</label><input id="pEnd" type="date"></div>
+    <div><button type="submit" class="gold" style="width:100%">حفظ المشروع</button></div>
+    <div><button type="button" id="pCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
+  </form>
+</section>
+
+<section class="card" aria-label="المشاريع">
+  <h2>المشاريع والعقود</h2>
+  <div class="table-wrap"><table id="projectsTable"></table></div>
+</section>
+
+<div class="grid2">
+<section class="card no-print" aria-label="فاتورة">
+  <h2 id="invoiceFormTitle">إضافة / تعديل فاتورة</h2>
+  <form class="crud" id="invoiceForm">
+    <input type="hidden" id="iId">
+    <div><label for="iNumber">رقم الفاتورة</label><input id="iNumber" required placeholder="INV-1019"></div>
+    <div><label for="iProject">المشروع</label><select id="iProject" required></select></div>
+    <div><label for="iIssue">تاريخ الإصدار</label><input id="iIssue" type="date" required></div>
+    <div><label for="iDue">تاريخ الاستحقاق</label><input id="iDue" type="date" required></div>
+    <div><label for="iAmount">المبلغ (ج)</label><input id="iAmount" type="number" min="0" step="0.01" required></div>
+    <div><label for="iCollected">المحصّل (ج)</label><input id="iCollected" type="number" min="0" step="0.01" value="0"></div>
+    <div><button type="submit" class="gold" style="width:100%">حفظ الفاتورة</button></div>
+    <div><button type="button" id="iCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
+  </form>
+</section>
+
+<section class="card no-print" aria-label="ساعات">
+  <h2 id="timeFormTitle">إضافة / تعديل ساعات ومهام</h2>
+  <form class="crud" id="timeForm">
+    <input type="hidden" id="tId">
+    <div><label for="tProject">المشروع</label><select id="tProject" required></select></div>
+    <div><label for="tDate">التاريخ</label><input id="tDate" type="date" required></div>
+    <div class="wide"><label for="tTask">المهمة</label><input id="tTask" required placeholder="وصف المهمة"></div>
+    <div><label for="tPerson">المنفذ (دور)</label><input id="tPerson" placeholder="محاسب / محلل"></div>
+    <div><label for="tHours">الساعات</label><input id="tHours" type="number" min="0" step="0.25" required></div>
+    <div><label for="tBillable">قابلة للفوترة؟</label><select id="tBillable"><option value="yes">نعم</option><option value="no">لا</option></select></div>
+    <div><label for="tRate">سعر الفوترة/ساعة</label><input id="tRate" type="number" min="0" step="0.01" required></div>
+    <div><label for="tCostRate">تكلفة الساعة</label><input id="tCostRate" type="number" min="0" step="0.01" required></div>
+    <div><button type="submit" class="gold" style="width:100%">حفظ الساعات</button></div>
+    <div><button type="button" id="tCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
+  </form>
+</section>
+</div>
+
+<section class="card" aria-label="الفواتير">
+  <h2>الفواتير والتحصيل</h2>
+  <div class="table-wrap"><table id="invoicesTable"></table></div>
+</section>
+
+<section class="card" aria-label="الساعات">
+  <h2>الساعات والمهام</h2>
+  <div class="table-wrap"><table id="timeTable"></table></div>
+</section>
+
+<section class="card" aria-label="المنطق">
+  <h2>منطق الحساب باختصار</h2>
+  <p><b>AR</b> = المفوتر − المحصّل. <b>القيمة المكتسبة (Earned)</b> = ساعات قابلة للفوترة × سعر الفوترة،
+  <b>بحد أقصى قيمة العقد</b> لكل مشروع. <b>WIP / غير مفوتر</b> = max(المكتسبة − المفوتر، 0)،
+  و<b>المفوتر زيادة (Overbilled)</b> = max(المفوتر − المكتسبة، 0).
+  <b>المقدم المحتجز</b> = المستلم − المطبق على الفواتير. <b>تكلفة المشروع</b> = كل الساعات × تكلفة الساعة + تكاليف مباشرة،
+  و<b>الهامش</b> = المفوتر − التكلفة. <b>الاستغلال</b> = الساعات القابلة للفوترة ÷ إجمالي الساعات.
+  فئات الأعمار من أيام التأخير عن الاستحقاق حتى تاريخ «كما في» على الأرصدة المتبقية فقط.</p>
+</section>
+
+<footer>
+  <p>ProjectLedger — نموذج محفظة أعمال وتعليم (portfolio / learning SAMPLE)؛ كل الأسماء والأرقام خيالية وموسومة SAMPLE وليست بيانات أي شركة حقيقية.
+  لا ضرائب أو إقرارات في الحسابات، ولا ادعاء إقفال شهري كامل.</p>
+  <p>الملف المرافق: <b>services-projects-erp.xlsx</b> (7 شيتات عربية RTL — أصفر = إدخال، أزرق = معادلة).
+  معرض الأعمال: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a> ·
+  GitHub: <a href="https://github.com/ahmedezzat72">github.com/ahmedezzat72</a></p>
+</footer>
+</div></main>
+
+<script>
+"use strict";
+/*PURE_START*/
+var TYPES=["استشارات","تنفيذ","دعم شهري","تدريب","تصميم"];
+var STATUSES=["جارٍ","مكتمل","متوقف","مقترح"];
+var BUCKETS=["غير مستحق","1-30","31-60","61-90","أكثر من 90"];
+function r2(n){ return Math.round((Number(n)||0)*100)/100; }
+function parseDay(s){ var p=String(s||"").split("-"); return Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1); }
+function daysBetween(fromISO,toISO){ return Math.round((parseDay(toISO)-parseDay(fromISO))/86400000); }
+function agingBucket(dueISO,asOfISO){
+  var d=daysBetween(dueISO,asOfISO);
+  if(d<=0) return "غير مستحق";
+  if(d<=30) return "1-30";
+  if(d<=60) return "31-60";
+  if(d<=90) return "61-90";
+  return "أكثر من 90";
+}
+function invoiceBalance(inv){ return r2((Number(inv.amount)||0)-(Number(inv.collected)||0)); }
+function invoiceStatus(inv,asOfISO){
+  var bal=invoiceBalance(inv);
+  if(bal<=0) return "مسددة";
+  if(daysBetween(inv.due,asOfISO)>0) return "متأخرة";
+  if((Number(inv.collected)||0)>0) return "جزئية";
+  return "مفتوحة";
+}
+function emptyBuckets(){ var o={}; BUCKETS.forEach(function(b){o[b]=0;}); return o; }
+/* Per-project rollup. Earned value = billable hours x rate, capped at contract.
+   WIP = max(earned-billed,0); overbilled = max(billed-earned,0).
+   Margin = billed - (all hours x cost rate + direct costs). */
+function computeState(projects,invoices,timeEntries,asOfISO){
+  var byId={};
+  projects.forEach(function(p){
+    byId[p.id]={project:p,contract:r2(p.contractValue),billed:0,collected:0,ar:0,
+      billableHours:0,nonBillableHours:0,totalHours:0,billableValue:0,earned:0,wip:0,
+      overbilled:0,timeCost:0,directCost:r2(p.directCosts),cost:0,margin:0,marginPct:0,
+      retainerReceived:r2(p.retainerReceived),retainerApplied:r2(p.retainerApplied),
+      retainerHeld:0,remainingToBill:0,invoiceCount:0,overdueAmount:0,overdueCount:0};
+  });
+  invoices.forEach(function(inv){
+    var s=byId[inv.projectId]; if(!s) return;
+    s.billed=r2(s.billed+(Number(inv.amount)||0));
+    s.collected=r2(s.collected+(Number(inv.collected)||0));
+    s.invoiceCount++;
+    if(invoiceBalance(inv)>0 && daysBetween(inv.due,asOfISO)>0){
+      s.overdueAmount=r2(s.overdueAmount+invoiceBalance(inv)); s.overdueCount++;
+    }
+  });
+  timeEntries.forEach(function(t){
+    var s=byId[t.projectId]; if(!s) return;
+    var h=Number(t.hours)||0;
+    s.totalHours=r2(s.totalHours+h);
+    if(t.billable==="yes"){ s.billableHours=r2(s.billableHours+h);
+      s.billableValue=r2(s.billableValue+h*(Number(t.rate)||0)); }
+    else s.nonBillableHours=r2(s.nonBillableHours+h);
+    s.timeCost=r2(s.timeCost+h*(Number(t.costRate)||0));
+  });
+  var aging=emptyBuckets(), agingCount={}; BUCKETS.forEach(function(b){agingCount[b]=0;});
+  invoices.forEach(function(inv){
+    if(!byId[inv.projectId]) return;
+    var bal=invoiceBalance(inv);
+    if(bal>0){ var b=agingBucket(inv.due,asOfISO);
+      aging[b]=r2(aging[b]+bal); agingCount[b]++; }
+  });
+  var tot={contract:0,billed:0,collected:0,ar:0,earned:0,wip:0,overbilled:0,cost:0,
+    margin:0,marginPct:0,retainerReceived:0,retainerApplied:0,retainerHeld:0,
+    billableHours:0,nonBillableHours:0,totalHours:0,billableValue:0,utilization:0,
+    remainingToBill:0,overdueAmount:0,overdueCount:0,projectCount:projects.length,
+    invoiceCount:0};
+  Object.keys(byId).forEach(function(id){
+    var s=byId[id];
+    s.ar=r2(s.billed-s.collected);
+    s.earned=r2(Math.min(s.contract,s.billableValue));
+    s.wip=r2(Math.max(s.earned-s.billed,0));
+    s.overbilled=r2(Math.max(s.billed-s.earned,0));
+    s.cost=r2(s.timeCost+s.directCost);
+    s.margin=r2(s.billed-s.cost);
+    s.marginPct=s.billed?r2(s.margin/s.billed*100):0;
+    s.retainerHeld=r2(s.retainerReceived-s.retainerApplied);
+    s.remainingToBill=r2(s.contract-s.billed);
+    ["contract","billed","collected","ar","earned","wip","overbilled","cost","margin",
+     "retainerReceived","retainerApplied","retainerHeld","billableHours",
+     "nonBillableHours","totalHours","billableValue","remainingToBill","overdueAmount",
+     "overdueCount","invoiceCount"].forEach(function(k){ tot[k]=r2(tot[k]+s[k]); });
+  });
+  tot.marginPct=tot.billed?r2(tot.margin/tot.billed*100):0;
+  tot.utilization=tot.totalHours?r2(tot.billableHours/tot.totalHours*100):0;
+  return {byProject:byId,totals:tot,aging:aging,agingCount:agingCount,asOf:asOfISO};
+}
+function zeroChecks(projects,invoices,timeEntries,asOfISO){
+  var st=computeState(projects,invoices,timeEntries,asOfISO), t=st.totals;
+  var agingSum=BUCKETS.reduce(function(a,b){return r2(a+st.aging[b]);},0);
+  var marginSum=Object.keys(st.byProject).reduce(function(a,id){
+    return r2(a+st.byProject[id].margin);},0);
+  return [
+    {label:"AR + المحصّل − المفوتر", value:r2(t.ar+t.collected-t.billed)},
+    {label:"مجموع فئات أعمار AR − إجمالي AR", value:r2(agingSum-t.ar)},
+    {label:"WIP − المفوتر زيادة − (المكتسبة − المفوتر)",
+     value:r2(t.wip-t.overbilled-(t.earned-t.billed))},
+    {label:"المقدم المحتجز + المطبق − المستلم",
+     value:r2(t.retainerHeld+t.retainerApplied-t.retainerReceived)},
+    {label:"مجموع هوامش المشاريع − (المفوتر − التكلفة)",
+     value:r2(marginSum-(t.billed-t.cost))},
+    {label:"ساعات قابلة + غير قابلة − إجمالي الساعات",
+     value:r2(t.billableHours+t.nonBillableHours-t.totalHours)}
+  ];
+}
+function seedData(todayISO){
+  function off(days){ var t=new Date(parseDay(todayISO)+days*86400000);
+    return t.toISOString().slice(0,10); }
+  /* code,name,client,type,status,contract,rate,retainer,applied,direct,
+     billableHours,nonBillableHours,costRate,startOff,endOff */
+  var raw=[
+    ["P01","إعادة هيكلة التقارير المالية","شركة الأفق للتجارة (SAMPLE)","استشارات","جارٍ",180000,850,40000,25000,6000,140,22,430,-120,45],
+    ["P02","نظام متابعة مبيعات Excel","متاجر النور (SAMPLE)","تنفيذ","جارٍ",95000,650,20000,20000,3000,130,18,470,-100,20],
+    ["P03","دعم محاسبي شهري","مطاعم البستان (SAMPLE)","دعم شهري","جارٍ",144000,600,24000,12000,0,160,15,320,-150,60],
+    ["P04","تدريب فريق على Excel","أكاديمية المهارة (SAMPLE)","تدريب","مكتمل",48000,750,0,0,2000,64,8,380,-90,-20],
+    ["P05","دراسة جدوى فرع جديد","شركة الأفق للتجارة (SAMPLE)","استشارات","جارٍ",120000,900,30000,10000,8000,95,18,380,-70,35],
+    ["P06","لوحة مؤشرات تشغيل","لوجستيات السريع (SAMPLE)","تنفيذ","متوقف",78000,700,15000,15000,4500,70,25,520,-110,-5],
+    ["P07","مراجعة دورة التحصيل","متاجر النور (SAMPLE)","استشارات","مكتمل",65000,800,0,0,1500,80,11,430,-130,-30],
+    ["P08","إعداد موازنات الأقسام","مجموعة الريان (SAMPLE)","تنفيذ","جارٍ",110000,680,25000,5000,3500,90,16,300,-85,40],
+    ["P09","دعم إقفال ربع سنوي","مجموعة الريان (SAMPLE)","دعم شهري","جارٍ",96000,720,16000,16000,1000,110,13,390,-95,50],
+    ["P10","تصميم نماذج فواتير وتقارير","استوديو لون (SAMPLE)","تصميم","مقترح",35000,550,0,0,0,0,10,300,-10,55],
+    ["P11","تحليل ربحية منتجات","مصانع الدلتا (SAMPLE)","استشارات","جارٍ",135000,880,35000,20000,9000,105,20,470,-115,30],
+    ["P12","أتمتة تقارير مخزون","لوجستيات السريع (SAMPLE)","تنفيذ","مكتمل",88000,660,10000,10000,2800,125,15,350,-140,-15]
+  ];
+  var projects=raw.map(function(r,i){ return {id:"pr"+(i+1),code:r[0],name:r[1],client:r[2],
+    type:r[3],status:r[4],contractValue:r[5],hourlyRate:r[6],retainerReceived:r[7],
+    retainerApplied:r[8],directCosts:r[9],start:off(r[13]),end:off(r[14])}; });
+  var tasks=["تحليل ومراجعة بيانات","بناء نموذج Excel","اجتماع متابعة مع العميل",
+    "مراجعة وتسوية أرصدة","إعداد تقرير وتوصيات","تدريب وتسليم"];
+  var roles=["قائد مشروع","محاسب","محلل","مصمم نماذج"];
+  var timeEntries=[], seq=1;
+  raw.forEach(function(r,i){
+    var bh=r[10], nb=r[11];
+    if(bh>0){
+      var a=Math.round(bh*0.45), b=Math.round(bh*0.35), c=bh-a-b;
+      [a,b,c].forEach(function(h,j){
+        timeEntries.push({id:"te"+(seq++),projectId:"pr"+(i+1),
+          date:off(-70+j*28+i%9),task:tasks[(i+j)%tasks.length],
+          person:roles[(i+j)%roles.length],hours:h,billable:"yes",
+          rate:r[6],costRate:r[12]});
+      });
+    }
+    if(nb>0) timeEntries.push({id:"te"+(seq++),projectId:"pr"+(i+1),date:off(-40+i%7),
+      task:"تنسيق داخلي ومراجعة جودة",person:roles[i%roles.length],hours:nb,
+      billable:"no",rate:r[6],costRate:r[12]});
+  });
+  /* number,projectIdx,issueOff,dueOff,amount,collected */
+  var invRaw=[
+    ["INV-1001",0,-75,-45,55000,55000],["INV-1002",0,-42,-12,40000,15000],
+    ["INV-1003",1,-125,-95,35000,20000],["INV-1004",1,-75,-45,25000,0],
+    ["INV-1005",2,-90,-60,24000,24000],["INV-1006",2,-60,-30,24000,24000],
+    ["INV-1007",2,-25,5,24000,10000],
+    ["INV-1008",3,-35,-5,48000,48000],
+    ["INV-1009",4,-18,12,55000,30000],
+    ["INV-1010",5,-65,-35,45000,45000],
+    ["INV-1011",6,-45,-15,65000,65000],
+    ["INV-1012",7,-105,-75,40000,0],
+    ["INV-1013",8,-62,-32,32000,32000],["INV-1014",8,-38,-8,32000,20000],
+    ["INV-1015",10,-80,-50,40000,40000],["INV-1016",10,-140,-110,30000,5000],
+    ["INV-1017",11,-70,-40,44000,44000],["INV-1018",11,-40,-10,44000,44000]
+  ];
+  var invoices=invRaw.map(function(r,i){ return {id:"in"+(i+1),number:r[0],
+    projectId:"pr"+(r[1]+1),issue:off(r[2]),due:off(r[3]),amount:r[4],collected:r[5]}; });
+  return {projects:projects,invoices:invoices,timeEntries:timeEntries,asOf:todayISO};
+}
+/*PURE_END*/
+
+var LS_KEY="projectLedger.servicesProjectsErp.v1";
+function todayISO(){ var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+var state;
+try{
+  var saved=localStorage.getItem(LS_KEY);
+  state=saved?JSON.parse(saved):seedData(todayISO());
+  if(!state||!Array.isArray(state.projects)||!Array.isArray(state.invoices)||
+     !Array.isArray(state.timeEntries)) state=seedData(todayISO());
+}catch(e){ state=seedData(todayISO()); }
+if(!state.asOf) state.asOf=todayISO();
+function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n){ return (Number(n)||0).toLocaleString("en-US",
+  {minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmt0(n){ return (Number(n)||0).toLocaleString("en-US",{maximumFractionDigits:0}); }
+function projectById(id){ return state.projects.filter(function(p){return p.id===id;})[0]; }
+function uid(prefix){ return prefix+Date.now().toString(36)+Math.floor(Math.random()*9999); }
+
+function filtered(){
+  var q=$("fSearch").value.trim().toLowerCase(), client=$("fClient").value,
+      status=$("fStatus").value, type=$("fType").value, asOf=$("fAsOf").value||todayISO();
+  var projects=state.projects.filter(function(p){
+    if(client&&p.client!==client) return false;
+    if(status&&p.status!==status) return false;
+    if(type&&p.type!==type) return false;
+    if(q&&(p.name+" "+p.client+" "+p.code).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var ids={}; projects.forEach(function(p){ids[p.id]=1;});
+  return {projects:projects,
+    invoices:state.invoices.filter(function(i){return ids[i.projectId];}),
+    timeEntries:state.timeEntries.filter(function(t){return ids[t.projectId];}),
+    asOf:asOf};
+}
+function barRow(label,value,max,cls,suffix){
+  var pct=max>0?Math.min(100,Math.abs(value)/max*100):0;
+  return '<div class="bar-row"><span class="lbl">'+esc(label)+'</span>'+
+    '<span class="bar-track"><span class="bar-fill '+(cls||"")+'" style="display:block;width:'+
+    pct.toFixed(1)+'%"></span></span><span class="bar-val">'+fmt(value)+(suffix||"")+'</span></div>';
+}
+function render(){
+  var f=filtered(), st=computeState(f.projects,f.invoices,f.timeEntries,f.asOf), t=st.totals;
+  $("kpiScope").textContent="— "+t.projectCount+" مشروع ضمن الفلاتر · كما في "+f.asOf;
+  var kpis=[
+    ["قيمة العقود",fmt(t.contract),"متبقي للفوترة "+fmt(t.remainingToBill)],
+    ["المفوتر",fmt(t.billed),t.invoiceCount+" فاتورة"],
+    ["المحصّل",fmt(t.collected),t.billed?fmt(t.collected/t.billed*100)+"% من المفوتر":"—"],
+    ["الذمم المدينة AR",fmt(t.ar),"متأخر "+fmt(t.overdueAmount)+" ("+t.overdueCount+")"],
+    ["WIP غير مفوتر",fmt(t.wip),"مكتسبة "+fmt(t.earned)+" · زيادة فوترة "+fmt(t.overbilled)],
+    ["مقدم محتجز",fmt(t.retainerHeld),"مستلم "+fmt(t.retainerReceived)+" · مطبق "+fmt(t.retainerApplied)],
+    ["ساعات قابلة للفوترة",fmt0(t.billableHours)+" س","قيمتها "+fmt(t.billableValue)],
+    ["نسبة الاستغلال",fmt(t.utilization)+"%","إجمالي "+fmt0(t.totalHours)+" ساعة"],
+    ["هامش المشاريع",fmt(t.marginPct)+"%","قيمة الهامش "+fmt(t.margin)+" · تكلفة "+fmt(t.cost)]
+  ];
+  $("kpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="t">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+
+      '</div><div class="s">'+esc(k[2])+'</div></div>'; }).join("");
+
+  var rows=Object.keys(st.byProject).map(function(id){return st.byProject[id];});
+  var maxMargin=Math.max.apply(null,rows.map(function(s){return Math.abs(s.margin);}).concat([1]));
+  $("chartMargin").innerHTML=rows.slice().sort(function(a,b){return b.margin-a.margin;})
+    .map(function(s){ return barRow(s.project.code+" "+s.project.name,s.margin,maxMargin,
+      s.margin<0?"neg":(s.marginPct<15&&s.billed>0?"warn":"good"),
+      " ("+fmt(s.marginPct)+"%)"); }).join("")||'<p class="muted">لا مشاريع ضمن الفلاتر.</p>';
+
+  var maxAge=Math.max.apply(null,BUCKETS.map(function(b){return st.aging[b];}).concat([1]));
+  $("chartAging").innerHTML=BUCKETS.map(function(b,i){
+    return barRow(b+" ("+st.agingCount[b]+" فاتورة)",st.aging[b],maxAge,
+      i===0?"good":(i<3?"warn":"neg")); }).join("");
+  $("agingNote").textContent="أرصدة متبقية فقط حتى "+f.asOf+" · إجمالي AR "+fmt(t.ar)+" ج.";
+
+  var top=rows.filter(function(s){return s.billed>0;})
+    .sort(function(a,b){return b.billed-a.billed;}).slice(0,8);
+  var maxB=Math.max.apply(null,top.map(function(s){return s.billed;}).concat([1]));
+  $("chartBilled").innerHTML=top.map(function(s){
+    return '<div class="pair"><div class="lbl">'+esc(s.project.code+" "+s.project.name)+'</div>'+
+      barRow("مفوتر",s.billed,maxB,"")+
+      barRow("محصّل",s.collected,maxB,"good")+'</div>'; }).join("")||
+      '<p class="muted">لا فوترة ضمن الفلاتر.</p>';
+
+  var alerts=[];
+  if(t.overdueCount) alerts.push(["bad","فواتير متأخرة: "+t.overdueCount+
+    " بقيمة متبقية "+fmt(t.overdueAmount)+" ج — راجع أعمار الذمم وابدأ بالأقدم."]);
+  rows.forEach(function(s){
+    if(s.billed>0&&s.marginPct<15) alerts.push(["warn","هامش منخفض: "+s.project.code+" "+
+      s.project.name+" بهامش "+fmt(s.marginPct)+"% ("+fmt(s.margin)+" ج)."]);
+    if(s.contract>0&&s.wip>s.contract*0.25) alerts.push(["warn","WIP مرتفع: "+s.project.code+
+      " غير مفوتر "+fmt(s.wip)+" ج (أكثر من 25% من العقد) — فوتر المرحلة المنجزة."]);
+    if(s.retainerReceived>0&&s.retainerHeld<=0) alerts.push(["warn","المقدم استُهلك بالكامل: "+
+      s.project.code+" "+s.project.name+" (مستلم "+fmt(s.retainerReceived)+" ج)."]);
+    else if(s.retainerReceived>0&&s.retainerApplied/s.retainerReceived>=0.9)
+      alerts.push(["warn","المقدم شارف على الاستهلاك: "+s.project.code+" متبقي "+
+        fmt(s.retainerHeld)+" ج فقط."]);
+  });
+  if(!alerts.length) alerts.push(["ok","لا تنبيهات ضمن الفلاتر الحالية."]);
+  $("alerts").innerHTML=alerts.slice(0,14).map(function(a){
+    return '<div class="alert '+a[0]+'">'+esc(a[1])+'</div>'; }).join("");
+
+  $("checks").innerHTML=zeroChecks(state.projects,state.invoices,state.timeEntries,f.asOf)
+    .map(function(c,i){
+      var zero=Math.abs(c.value)<0.005;
+      return '<div class="check"><div class="muted">'+(i+1)+'. '+esc(c.label)+
+        '</div><div class="v '+(zero?"zero":"nonzero")+'">'+fmt(c.value)+'</div></div>';
+    }).join("");
+
+  var pillCls={"جارٍ":"run","مكتمل":"done","متوقف":"stop","مقترح":"prop"};
+  $("projectsTable").innerHTML="<thead><tr><th>الكود</th><th>المشروع / العميل</th><th>النوع</th>"+
+    "<th>الحالة</th><th class='num'>العقد</th><th class='num'>مفوتر</th><th class='num'>محصّل</th>"+
+    "<th class='num'>AR</th><th class='num'>WIP</th><th class='num'>مقدم محتجز</th>"+
+    "<th class='num'>ساعات قابلة</th><th class='num'>هامش</th><th class='num'>هامش %</th>"+
+    "<th class='no-print'>إجراءات</th></tr></thead><tbody>"+
+    rows.map(function(s){ var p=s.project;
+      return "<tr><td>"+esc(p.code)+"</td><td><b>"+esc(p.name)+"</b><br><span class='muted'>"+
+        esc(p.client)+"</span></td><td>"+esc(p.type)+"</td><td><span class='pill "+
+        (pillCls[p.status]||"open")+"'>"+esc(p.status)+"</span></td>"+
+        "<td class='num'>"+fmt(s.contract)+"</td><td class='num'>"+fmt(s.billed)+
+        "</td><td class='num'>"+fmt(s.collected)+"</td><td class='num'>"+fmt(s.ar)+
+        "</td><td class='num'>"+fmt(s.wip)+"</td><td class='num'>"+fmt(s.retainerHeld)+
+        "</td><td class='num'>"+fmt0(s.billableHours)+"</td><td class='num'>"+fmt(s.margin)+
+        "</td><td class='num'>"+fmt(s.marginPct)+"%</td>"+
+        "<td class='no-print'><button type='button' class='small ghost' data-edit-project='"+
+        esc(p.id)+"'>تعديل</button> <button type='button' class='small danger' data-del-project='"+
+        esc(p.id)+"'>حذف</button></td></tr>"; }).join("")+"</tbody>";
+
+  var stCls={"مسددة":"paid","متأخرة":"over","جزئية":"part","مفتوحة":"open"};
+  $("invoicesTable").innerHTML="<thead><tr><th>الفاتورة</th><th>المشروع / العميل</th>"+
+    "<th>الإصدار</th><th>الاستحقاق</th><th class='num'>المبلغ</th><th class='num'>محصّل</th>"+
+    "<th class='num'>المتبقي</th><th>فئة العمر</th><th>الحالة</th><th class='no-print'>إجراءات</th></tr></thead><tbody>"+
+    f.invoices.slice().sort(function(a,b){return a.due<b.due?-1:1;}).map(function(inv){
+      var p=projectById(inv.projectId)||{code:"?",name:"?",client:"?"};
+      var status=invoiceStatus(inv,f.asOf), bal=invoiceBalance(inv);
+      return "<tr><td>"+esc(inv.number)+"</td><td><b>"+esc(p.code+" "+p.name)+
+        "</b><br><span class='muted'>"+esc(p.client)+"</span></td><td>"+esc(inv.issue)+
+        "</td><td>"+esc(inv.due)+"</td><td class='num'>"+fmt(inv.amount)+
+        "</td><td class='num'>"+fmt(inv.collected)+"</td><td class='num'>"+fmt(bal)+
+        "</td><td>"+(bal>0?esc(agingBucket(inv.due,f.asOf)):"—")+
+        "</td><td><span class='pill "+stCls[status]+"'>"+status+"</span></td>"+
+        "<td class='no-print'><button type='button' class='small ghost' data-edit-invoice='"+
+        esc(inv.id)+"'>تعديل</button> <button type='button' class='small danger' data-del-invoice='"+
+        esc(inv.id)+"'>حذف</button></td></tr>"; }).join("")+"</tbody>";
+
+  $("timeTable").innerHTML="<thead><tr><th>التاريخ</th><th>المشروع</th><th>المهمة</th>"+
+    "<th>المنفذ</th><th class='num'>ساعات</th><th>قابلة؟</th><th class='num'>قيمة فوترة</th>"+
+    "<th class='num'>تكلفة</th><th class='no-print'>إجراءات</th></tr></thead><tbody>"+
+    f.timeEntries.slice().sort(function(a,b){return a.date<b.date?1:-1;}).map(function(te){
+      var p=projectById(te.projectId)||{code:"?",name:"?"};
+      return "<tr><td>"+esc(te.date)+"</td><td>"+esc(p.code+" "+p.name)+"</td><td>"+
+        esc(te.task)+"</td><td>"+esc(te.person)+"</td><td class='num'>"+fmt(te.hours)+
+        "</td><td>"+(te.billable==="yes"?"نعم":"لا")+"</td><td class='num'>"+
+        fmt(te.billable==="yes"?te.hours*te.rate:0)+"</td><td class='num'>"+
+        fmt(te.hours*te.costRate)+"</td>"+
+        "<td class='no-print'><button type='button' class='small ghost' data-edit-time='"+
+        esc(te.id)+"'>تعديل</button> <button type='button' class='small danger' data-del-time='"+
+        esc(te.id)+"'>حذف</button></td></tr>"; }).join("")+"</tbody>";
+  bindRowButtons();
+}
+function fillSelect(sel,values,allLabel){
+  var cur=sel.value;
+  sel.innerHTML=(allLabel?'<option value="">'+esc(allLabel)+"</option>":"")+
+    values.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+"</option>";}).join("");
+  if(values.indexOf(cur)>=0) sel.value=cur;
+}
+function refreshOptions(){
+  var clients=[]; state.projects.forEach(function(p){
+    if(clients.indexOf(p.client)<0) clients.push(p.client); });
+  fillSelect($("fClient"),clients,"كل العملاء");
+  fillSelect($("fStatus"),STATUSES,"كل الحالات");
+  fillSelect($("fType"),TYPES,"كل الأنواع");
+  fillSelect($("pType"),TYPES); fillSelect($("pStatus"),STATUSES);
+  $("clientList").innerHTML=clients.map(function(c){
+    return '<option value="'+esc(c)+'">'; }).join("");
+  var opts=state.projects.map(function(p){
+    return '<option value="'+esc(p.id)+'">'+esc(p.code+" — "+p.name)+"</option>"; }).join("");
+  ["iProject","tProject"].forEach(function(id){
+    var cur=$(id).value; $(id).innerHTML=opts; if(cur) $(id).value=cur; });
+}
+function num(id){ return Number($(id).value)||0; }
+function bindRowButtons(){
+  document.querySelectorAll("[data-edit-project]").forEach(function(b){
+    b.onclick=function(){ var p=projectById(b.getAttribute("data-edit-project")); if(!p)return;
+      $("pId").value=p.id;$("pCode").value=p.code;$("pName").value=p.name;
+      $("pClient").value=p.client;$("pType").value=p.type;$("pStatus").value=p.status;
+      $("pContract").value=p.contractValue;$("pRate").value=p.hourlyRate;
+      $("pRetainer").value=p.retainerReceived;$("pRetainerApplied").value=p.retainerApplied;
+      $("pDirect").value=p.directCosts;$("pStart").value=p.start||"";$("pEnd").value=p.end||"";
+      $("projectFormTitle").textContent="تعديل مشروع "+p.code;
+      $("projectForm").scrollIntoView({behavior:"smooth"}); }; });
+  document.querySelectorAll("[data-del-project]").forEach(function(b){
+    b.onclick=function(){ var id=b.getAttribute("data-del-project");
+      if(!confirm("حذف المشروع وفواتيره وساعاته؟"))return;
+      state.projects=state.projects.filter(function(p){return p.id!==id;});
+      state.invoices=state.invoices.filter(function(i){return i.projectId!==id;});
+      state.timeEntries=state.timeEntries.filter(function(t){return t.projectId!==id;});
+      save();refreshOptions();render(); }; });
+  document.querySelectorAll("[data-edit-invoice]").forEach(function(b){
+    b.onclick=function(){ var inv=state.invoices.filter(function(i){
+        return i.id===b.getAttribute("data-edit-invoice");})[0]; if(!inv)return;
+      $("iId").value=inv.id;$("iNumber").value=inv.number;$("iProject").value=inv.projectId;
+      $("iIssue").value=inv.issue;$("iDue").value=inv.due;$("iAmount").value=inv.amount;
+      $("iCollected").value=inv.collected;
+      $("invoiceFormTitle").textContent="تعديل فاتورة "+inv.number;
+      $("invoiceForm").scrollIntoView({behavior:"smooth"}); }; });
+  document.querySelectorAll("[data-del-invoice]").forEach(function(b){
+    b.onclick=function(){ if(!confirm("حذف الفاتورة؟"))return;
+      state.invoices=state.invoices.filter(function(i){
+        return i.id!==b.getAttribute("data-del-invoice");});
+      save();render(); }; });
+  document.querySelectorAll("[data-edit-time]").forEach(function(b){
+    b.onclick=function(){ var te=state.timeEntries.filter(function(t){
+        return t.id===b.getAttribute("data-edit-time");})[0]; if(!te)return;
+      $("tId").value=te.id;$("tProject").value=te.projectId;$("tDate").value=te.date;
+      $("tTask").value=te.task;$("tPerson").value=te.person;$("tHours").value=te.hours;
+      $("tBillable").value=te.billable;$("tRate").value=te.rate;$("tCostRate").value=te.costRate;
+      $("timeFormTitle").textContent="تعديل ساعات";
+      $("timeForm").scrollIntoView({behavior:"smooth"}); }; });
+  document.querySelectorAll("[data-del-time]").forEach(function(b){
+    b.onclick=function(){ if(!confirm("حذف قيد الساعات؟"))return;
+      state.timeEntries=state.timeEntries.filter(function(t){
+        return t.id!==b.getAttribute("data-del-time");});
+      save();render(); }; });
+}
+$("projectForm").addEventListener("submit",function(e){ e.preventDefault();
+  var p={id:$("pId").value||uid("pr"),code:$("pCode").value.trim(),
+    name:$("pName").value.trim(),client:$("pClient").value.trim(),type:$("pType").value,
+    status:$("pStatus").value,contractValue:num("pContract"),hourlyRate:num("pRate"),
+    retainerReceived:num("pRetainer"),retainerApplied:num("pRetainerApplied"),
+    directCosts:num("pDirect"),start:$("pStart").value,end:$("pEnd").value};
+  var ix=state.projects.findIndex(function(x){return x.id===p.id;});
+  if(ix>=0) state.projects[ix]=p; else state.projects.push(p);
+  e.target.reset();$("pId").value="";
+  $("projectFormTitle").textContent="إضافة / تعديل مشروع وعقد";
+  save();refreshOptions();render(); });
+$("invoiceForm").addEventListener("submit",function(e){ e.preventDefault();
+  var inv={id:$("iId").value||uid("in"),number:$("iNumber").value.trim(),
+    projectId:$("iProject").value,issue:$("iIssue").value,due:$("iDue").value,
+    amount:num("iAmount"),collected:num("iCollected")};
+  var ix=state.invoices.findIndex(function(x){return x.id===inv.id;});
+  if(ix>=0) state.invoices[ix]=inv; else state.invoices.push(inv);
+  e.target.reset();$("iId").value="";
+  $("invoiceFormTitle").textContent="إضافة / تعديل فاتورة";
+  save();refreshOptions();render(); });
+$("timeForm").addEventListener("submit",function(e){ e.preventDefault();
+  var te={id:$("tId").value||uid("te"),projectId:$("tProject").value,date:$("tDate").value,
+    task:$("tTask").value.trim(),person:$("tPerson").value.trim(),hours:num("tHours"),
+    billable:$("tBillable").value,rate:num("tRate"),costRate:num("tCostRate")};
+  var ix=state.timeEntries.findIndex(function(x){return x.id===te.id;});
+  if(ix>=0) state.timeEntries[ix]=te; else state.timeEntries.push(te);
+  e.target.reset();$("tId").value="";
+  $("timeFormTitle").textContent="إضافة / تعديل ساعات ومهام";
+  save();refreshOptions();render(); });
+$("pCancel").onclick=function(){ $("projectForm").reset();$("pId").value=""; };
+$("iCancel").onclick=function(){ $("invoiceForm").reset();$("iId").value=""; };
+$("tCancel").onclick=function(){ $("timeForm").reset();$("tId").value=""; };
+["fSearch","fClient","fStatus","fType","fAsOf"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    if(id==="fAsOf"){ state.asOf=$(id).value; save(); } render(); }); });
+function csvCell(v){ v=String(v==null?"":v);
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function download(name,text){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}));
+  a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
+$("btnExportProjects").onclick=function(){
+  var head=["code","name","client","type","status","contract_value","hourly_rate",
+    "retainer_received","retainer_applied","direct_costs","start","end","sample"];
+  var lines=[head.join(",")].concat(state.projects.map(function(p){
+    return [p.code,p.name,p.client,p.type,p.status,p.contractValue,p.hourlyRate,
+      p.retainerReceived,p.retainerApplied,p.directCosts,p.start,p.end,"SAMPLE"]
+      .map(csvCell).join(","); }));
+  download("projects-sample.csv",lines.join("\n")); };
+$("btnExportInvoices").onclick=function(){
+  var head=["number","project_code","client","issue","due","amount","collected","balance","sample"];
+  var lines=[head.join(",")].concat(state.invoices.map(function(inv){
+    var p=projectById(inv.projectId)||{};
+    return [inv.number,p.code||"",p.client||"",inv.issue,inv.due,inv.amount,
+      inv.collected,invoiceBalance(inv),"SAMPLE"].map(csvCell).join(","); }));
+  download("invoices-sample.csv",lines.join("\n")); };
+function parseCSV(text){
+  var rows=[],row=[],cell="",quoted=false;
+  for(var i=0;i<text.length;i++){ var c=text[i];
+    if(quoted){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else quoted=false; }
+      else cell+=c; }
+    else if(c==='"') quoted=true;
+    else if(c===","){ row.push(cell);cell=""; }
+    else if(c==="\n"){ row.push(cell);rows.push(row);row=[];cell=""; }
+    else if(c!=="\r") cell+=c; }
+  if(cell||row.length){ row.push(cell);rows.push(row); }
+  return rows.filter(function(r){return r.join("").trim();});
+}
+$("fileImport").addEventListener("change",function(e){
+  var file=e.target.files[0]; if(!file)return;
+  file.text().then(function(text){
+    var rows=parseCSV(text.replace(/^\ufeff/,"")); if(rows.length<2)return;
+    var head=rows[0].map(function(h){return h.trim();});
+    function col(r,name){ var i=head.indexOf(name);
+      return i>=0?String(r[i]||"").trim():""; }
+    var imported=rows.slice(1).map(function(r){
+      return {id:uid("pr"),code:col(r,"code")||"P?",name:col(r,"name"),
+        client:col(r,"client"),type:col(r,"type")||TYPES[0],
+        status:col(r,"status")||STATUSES[0],
+        contractValue:Number(col(r,"contract_value"))||0,
+        hourlyRate:Number(col(r,"hourly_rate"))||0,
+        retainerReceived:Number(col(r,"retainer_received"))||0,
+        retainerApplied:Number(col(r,"retainer_applied"))||0,
+        directCosts:Number(col(r,"direct_costs"))||0,
+        start:col(r,"start"),end:col(r,"end")}; })
+      .filter(function(p){return p.name;});
+    if(imported.length&&confirm("استبدال المشاريع الحالية بـ "+imported.length+
+        " مشروعًا مستوردًا؟ (ستُحذف الفواتير والساعات المرتبطة)")){
+      state.projects=imported; state.invoices=[]; state.timeEntries=[];
+      save();refreshOptions();render(); }
+    e.target.value="";
+  }); });
+$("btnPrint").onclick=function(){ window.print(); };
+$("btnReset").onclick=function(){
+  if(!confirm("إعادة بيانات SAMPLE الأصلية؟"))return;
+  state=seedData(todayISO()); $("fAsOf").value=todayISO();
+  save();refreshOptions();render(); };
+$("btnClear").onclick=function(){
+  if(!confirm("مسح كل البيانات؟"))return;
+  state={projects:[],invoices:[],timeEntries:[],asOf:todayISO()};
+  save();refreshOptions();render(); };
+$("fAsOf").value=state.asOf||todayISO();
+refreshOptions(); render();
+</script>
+</body>
+</html>
