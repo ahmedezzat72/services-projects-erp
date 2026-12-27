@@ -123,7 +123,7 @@ footer a{color:var(--plum3);font-weight:700;overflow-wrap:anywhere}
 @media (max-width:768px){ /* tablet / large phone */
   .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   form.crud .wide{grid-column:span 1}
-  .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr);font-size:12px}
+  .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr);font-size:13px}
 }
 @media (max-width:480px){ /* phones incl. 390 / 320 */
   .wrap{padding:0 10px}
@@ -152,9 +152,17 @@ body.printing-report #printArea{display:block!important}
   .no-print{display:none!important}
   .card{box-shadow:none;break-inside:avoid;border-color:#bbb}
   .table-wrap{overflow:visible}
-  table{min-width:0;font-size:11px}
+  table{min-width:0;font-size:12.5px}
   @page{size:A4 landscape;margin:12mm}
 }
+
+/* Visual polish 2026-12-27: focus, tabular KPI, small text, motion */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.kpi .v,.kpi .value,td.num,.num{font-variant-numeric:tabular-nums}
+.kpi{min-width:0}.kpi .v,.kpi .value{overflow-wrap:anywhere}
+.kpi .s,.kpi .n,.kpi .hint,.pill,.badge{font-size:13px}
+@media (pointer:coarse){button,.btn,input,select{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
