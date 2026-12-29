@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ProjectLedger — دفتر المشاريع والخدمات | v3 للاستخدام الفعلي</title>
-<meta name="description" content="نظام عربي RTL لإدارة مشاريع الخدمات لعملك الفعلي: بداية فارغة، عقود ومراحل فوترة، موازنة مقابل فعلي وتوقع إتمام، ساعات قابلة للفوترة، فواتير ومتابعة تحصيل، WIP، دفعات مقدمة، ربحية عميل ومشروع وأعمار ذمم، استيراد وتصدير Excel ونسخ احتياطي ووضع ليلي. بيانات SAMPLE اختيارية للتجربة فقط.">
+<meta name="description" content="نظام عربي لإدارة مشاريع الخدمات في عملك الفعلي: يبدأ فارغا لتدخل بياناتك، ويتابع العقود ومراحل الفوترة، والتكلفة المخططة مقابل الفعلية، والساعات القابلة للفوترة، والفواتير والتحصيل، والعمل الذي لم تصدر به فاتورة بعد، والدفعات المقدمة، وربحية كل عميل ومشروع، والمبالغ المستحقة على العملاء حسب مدة التأخير. فيه استيراد وتصدير Excel ونسخة احتياطية ووضع ليلي، وبيانات SAMPLE اختيارية للتجربة فقط.">
 <style>
 :root{
   --plum:#2b1230; --plum2:#3d1a44; --plum3:#55245f; --gold:#c9a45c; --gold2:#e6c98a;
-  --cream:#faf5ec; --paper:#fffdf8; --ink:#2a1a2e; --muted:#7a6a7e; --line:#e7dcc8;
+  --cream:#faf5ec; --paper:#fffdf8; --ink:#2a1a2e; --muted:#5f4c66; --line:#e7dcc8;
   --good:#2e7d5b; --warn:#b4761a; --bad:#b03a3a; --radius:14px;
   --shadow:0 6px 24px rgba(43,18,48,.10);
 }
@@ -187,26 +187,46 @@ html[data-theme="dark"] .pill.stop,html[data-theme="dark"] .pill.over{background
 html[data-theme="dark"] .pill.prop,html[data-theme="dark"] .pill.part{background:#3d3018;color:#f0d9a0}
 html[data-theme="dark"] footer a{color:#e6c98a}
 @media print{html[data-theme="dark"] body{background:#fff;color:#000}html[data-theme="dark"] .card{background:#fff}html[data-theme="dark"] table{background:#fff}html[data-theme="dark"] td{color:#000}}
+
+/* Wording/date/visual pass 29/12/2026: readable Arabic, no truncation */
+body{line-height:1.65}
+h1,h2,h3,label,.badge,.pill{overflow-wrap:break-word}
+button,.btn{white-space:normal;text-align:center;line-height:1.4}
+input,select,textarea{min-width:0}
+th{white-space:normal;overflow-wrap:break-word;vertical-align:middle;line-height:1.45}
+td{overflow-wrap:break-word}
+td.num,th.num{white-space:nowrap}
+.kpi .s,.muted{font-size:13.5px;line-height:1.6}
+.card h2{line-height:1.45}
+.alert,.check,.guide li{line-height:1.7}
+.bar-row .lbl,.bar-val{overflow-wrap:anywhere}
+@media (max-width:560px){
+  .toolbar button,.toolbar .btn{flex:1 1 46%}
+  .bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr);font-size:12.5px}
+  .hero p{font-size:15px}
+}
+@media (max-width:380px){
+  .toolbar button,.toolbar .btn{flex:1 1 100%}
+  .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .card{padding:12px}
+}
 </style>
 <script>try{if(localStorage.getItem("projectLedger.theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <span class="badge">الإصدار 3 — 2026-12-29</span><span class="badge">للاستخدام الفعلي</span><span class="badge">عربي RTL</span><span class="badge">بدون مكتبات خارجية</span>
+    <span class="badge">الإصدار 3 — 29/12/2026</span><span class="badge">للاستخدام الفعلي</span><span class="badge">عربي RTL</span><span class="badge">بدون مكتبات خارجية</span>
     <h1>ProjectLedger <span class="gold">— دفتر المشاريع والخدمات</span></h1>
-    <p>شركة خدمات أو مكتب استشاري صغير يرى في شاشة واحدة: قيمة العقود، ما فُوتر وحُصّل، الذمم وأعمارها،
-    العمل تحت التنفيذ غير المفوتر (WIP)، الدفعات المقدمة المحتجزة، الساعات القابلة للفوترة ونسبة استغلالها،
-    وهامش كل مشروع — وفي v3: مراحل فوترة جاهزة/متأخرة، موازنة مقابل فعلي وتوقع إتمام،
-    متابعة تحصيل بمسؤول ووعد سداد، وربحية عميل — وكل رقم يتحرك مع الفلاتر، وفحوصات صفرية تثبت أن الفرق <b>0.00</b>.</p>
+    <p>تابع في شاشة واحدة: قيمة العقود، وما تمت فوترته وتحصيله، والمبالغ المستحقة على العملاء موزعة حسب مدة التأخير، والعمل الذي تم تنفيذه ولم تصدر به فاتورة بعد (WIP)، ومتبقي الدفعات المقدمة، والساعات القابلة للفوترة ونسبتها إلى إجمالي الساعات، وهامش ربح كل مشروع. ويشمل أيضا مراحل الفوترة الجاهزة والمتأخرة، والتكلفة المخططة مقابل الفعلية مع توقع تكلفة الإتمام، ومتابعة التحصيل بمسؤول ووعد سداد، وربحية كل عميل. تتحدث كل الأرقام عند تغيير الفلاتر، وفحوصات المطابقة يجب أن تكون نتيجتها <b>0.00</b> دائما.</p>
     <p id="modeBar" class="badge" role="status"></p>
-    <p class="muted" style="color:#d8c69c">صمّمه المحاسب أحمد عزت أحمد — تقارير مالية / P&amp;L / تسوية إيرادات / أنظمة Excel — القاهرة وعن بُعد (Cairo &amp; Remote). العرض التجريبي على الويب بُني بمساعدة الذكاء الاصطناعي.</p>
+    <p class="muted" style="color:#d8c69c">صممه المحاسب أحمد عزت أحمد — تقارير مالية / P&amp;L / تسوية إيرادات / أنظمة Excel — القاهرة وعن بعد (Cairo &amp; Remote). العرض التجريبي على الويب بني بمساعدة الذكاء الاصطناعي.</p>
   </div>
 </header>
 <main><div class="wrap">
 
 <section class="card no-print" aria-label="الفلاتر">
-  <h2>الفلاتر الموحّدة</h2>
+  <h2>الفلاتر</h2>
   <div class="filters">
     <div><label for="fSearch">بحث (مشروع / عميل / كود)</label><input id="fSearch" type="search" placeholder="ابحث…"></div>
     <div><label for="fClient">العميل</label><select id="fClient"></select></div>
@@ -215,10 +235,10 @@ html[data-theme="dark"] footer a{color:#e6c98a}
     <div><label for="fInvStatus">حالة الفاتورة</label><select id="fInvStatus">
       <option value="">كل حالات الفواتير</option><option>مفتوحة</option><option>جزئية</option>
       <option>متأخرة</option><option>مسددة</option></select></div>
-    <div><label for="fAsOf">تاريخ «كما في» لأعمار الذمم</label><input id="fAsOf" type="date"></div>
+    <div><label for="fAsOf">حساب أعمار المستحقات حتى تاريخ</label><input id="fAsOf" type="date"></div>
   </div>
   <div class="toolbar">
-    <button type="button" id="btnExportExcel" class="gold">تصدير تقرير Excel منسق</button>
+    <button type="button" id="btnExportExcel" class="gold">تنزيل تقرير Excel منسق</button>
     <button type="button" id="btnExportProjects" class="ghost">تصدير المشاريع CSV</button>
     <button type="button" id="btnExportInvoices" class="ghost">تصدير الفواتير CSV</button>
     <button type="button" id="btnExportTime" class="ghost">تصدير الساعات CSV</button>
@@ -226,45 +246,43 @@ html[data-theme="dark"] footer a{color:#e6c98a}
     <button type="button" id="btnTheme" class="ghost" aria-pressed="false">الوضع الليلي</button>
     <button type="button" id="btnImport" class="ghost">استيراد Excel / CSV</button>
     <input id="fileImport" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" aria-label="اختيار ملف Excel أو CSV للاستيراد">
-    <button type="button" id="btnBackup" class="ghost">نسخة احتياطية JSON</button>
-    <button type="button" id="btnRestore" class="ghost">استعادة JSON</button>
+    <button type="button" id="btnBackup" class="ghost">تنزيل نسخة احتياطية JSON</button>
+    <button type="button" id="btnRestore" class="ghost">استعادة نسخة JSON</button>
     <input id="fileRestore" type="file" accept=".json,application/json" class="hidden" aria-label="اختيار ملف نسخة JSON">
     <button type="button" id="btnGuide" class="ghost" aria-expanded="false">دليل الاستخدام</button>
     <button type="button" id="btnPrint" class="ghost">طباعة الصفحة</button>
-    <button type="button" id="btnReset" class="ghost">تحميل بيانات SAMPLE التجريبية</button>
-    <button type="button" id="btnClear" class="danger">إعادة تهيئة / مسح كل البيانات</button>
+    <button type="button" id="btnReset" class="ghost">تجربة بيانات SAMPLE</button>
+    <button type="button" id="btnClear" class="danger">مسح كل البيانات</button>
   </div>
   <div class="toolbar" aria-label="تقارير الطباعة">
     <button type="button" class="ghost" data-report="project">طباعة كشف مشروع</button>
-    <button type="button" class="ghost" data-report="aging">طباعة أعمار الذمم</button>
+    <button type="button" class="ghost" data-report="aging">طباعة أعمار المستحقات على العملاء</button>
     <button type="button" class="ghost" data-report="client">طباعة كشوف العملاء</button>
     <button type="button" class="ghost" data-report="milestones">طباعة المراحل والموازنة</button>
     <button type="button" class="ghost" data-report="followup">طباعة متابعة التحصيل</button>
   </div>
   <p class="muted msg" id="ioMsg" role="status"></p>
   <div id="importPreview" aria-live="polite"></div>
-  <p class="muted">يفتح التطبيق فارغًا لبياناتك الفعلية، وبياناتك المحفوظة سابقًا في هذا المتصفح تبقى كما هي.
-  بيانات SAMPLE اختيارية للتجربة فقط. البيانات محلية في متصفحك (localStorage) وغير مضمونة الحفظ —
-  نزّل نسخة JSON بانتظام. الاستيراد يقبل Excel (.xlsx/.xls) وCSV بعناوين عربية أو إنجليزية للمشاريع والفواتير والساعات،
-  مع معاينة وأخطاء مرقمة قبل التطبيق، وتشمل مراحل الفوترة وموازنات المشاريع ومتابعة التحصيل.</p>
+  <p class="muted">يفتح التطبيق فارغا لتدخل بياناتك الفعلية، وبياناتك المحفوظة من قبل في هذا المتصفح تبقى كما هي دون تغيير.
+  بيانات SAMPLE اختيارية للتجربة فقط. بياناتك محفوظة في هذا المتصفح فقط (localStorage) وقد تضيع إذا مسحت بيانات المتصفح، فنزل تنزيل نسخة احتياطية JSON بانتظام. الاستيراد يقبل ملفات Excel بصيغة .xlsx وملفات CSV، بعناوين أعمدة بالعربية أو الإنجليزية، وتواريخ بصيغة يوم/شهر/سنة مثل 29/12/2026. ستظهر لك معاينة وأخطاء مرقمة برقم الصف قبل اعتماد الاستيراد.</p>
 </section>
 
 <section class="card guide no-print" id="guidePanel" hidden aria-labelledby="guideTitle">
-  <h2 id="guideTitle">دليل الاستخدام — سير العمل الحقيقي خطوة بخطوة</h2>
+  <h2 id="guideTitle">دليل الاستخدام خطوة بخطوة</h2>
   <ol>
-    <li><strong>ابدأ فارغًا:</strong> أدخل مشاريعك وعملاءك الفعليين، أو جرّب بيانات SAMPLE المُعلَّمة أولًا ثم امسحها قبل الشغل الحقيقي. بياناتك المحفوظة سابقًا لا تُمس.</li>
-    <li><strong>المشروع والعقد:</strong> كود مشروع فريد وكود عميل اختياري فريد لكل عميل، قيمة العقد وسعر ساعة الفوترة والدفعة المقدمة والمطبق منها والتكاليف المباشرة وتاريخا البداية والنهاية. المطبق أكبر من المستلم أو نهاية قبل البداية خطأ يمنع الحفظ.</li>
-    <li><strong>الساعات:</strong> سجّل الساعات القابلة وغير القابلة للفوترة بسعر فوترة وتكلفة ساعة؛ منها تُحسب القيمة المكتسبة (بحد أقصى العقد) وWIP والهامش ونسبة الاستغلال.</li>
-    <li><strong>الفواتير والتحصيل:</strong> رقم فاتورة فريد، إصدار واستحقاق ومبلغ ومحصّل لا يتجاوز المبلغ. تجاوز مجموع المفوتر قيمة العقد تحذير يطلب تأكيدك، والحالة (مفتوحة/جزئية/متأخرة/مسددة) تُشتق تلقائيًا.</li>
-    <li><strong>المتابعة:</strong> الفلاتر (بحث/عميل/حالة مشروع/نوع/حالة فاتورة/تاريخ كما في) تحدّث المؤشرات والرسوم والتنبيهات والجداول معًا، والفحوصات الصفرية على كل البيانات دائمًا.</li>
-    <li><strong>الاستيراد:</strong> Excel أو CSV بعناوين عربية أو إنجليزية — مشاريع (الكود، المشروع، العميل، كود العميل، النوع، الحالة، قيمة العقد…) وفواتير (رقم الفاتورة، كود المشروع…) وساعات (كود المشروع، التاريخ، المهمة، الساعات…). تظهر معاينة وأخطاء مرقمة بالصف، والصفوف الخاطئة تُتخطى، ولا يُطبق شيء قبل تأكيدك.</li>
-    <li><strong>التصدير والتقارير:</strong> تقرير Excel منسق (ملخص/مشاريع/فواتير/ساعات/أعمار/كشوف عملاء) يُبنى محليًا بدون إنترنت، أو CSV لكل جدول، أو طباعة كشف مشروع وأعمار الذمم وكشوف العملاء.</li>
-    <li><strong>النسخ والمسح:</strong> نسخة JSON للاحتفاظ والاستعادة بتحقق كامل. «إعادة تهيئة / مسح كل البيانات» يطلب تأكيدًا مزدوجًا وكتابة «مسح».</li>
-    <li><strong>مراحل الفوترة (v3):</strong> قسّم العقد مراحل بمبلغ وموعد وحالة (مخططة/منجزة/مفوترة/ملغاة). المنجزة غير المفوترة تظهر «جاهز للفوترة»، والمخططة بعد موعدها تنبيه تأخير، ومجموع المراحل أكبر من العقد تحذير.</li>
-    <li><strong>الموازنة مقابل الفعلي (v3):</strong> موازنة تكلفة وساعات لكل مشروع؛ نسبة الاستهلاك والانحراف والمتبقي، ونسبة إنجاز إدارية (المكتسبة ÷ العقد) وتكلفة متوقعة نهائية = الفعلي + المتبقي من الموازنة بنسبته، وهامش متوقع. مؤشر متابعة إداري فقط وليس معالجة محاسبية معيارية. تنبيه عند 90% وعند التجاوز وعند «في خطر» (المتوقع أعلى من الموازنة).</li>
-    <li><strong>متابعة التحصيل (v3):</strong> لكل فاتورة مسؤول وموعد خطوة تالية وتاريخ وعد سداد وملاحظة؛ قائمة المتابعة ترتب الوعد المكسور أولًا ثم المستحق. لا يرسل التطبيق أي تذكيرات — التسجيل والمتابعة عندك.</li>
-    <li><strong>ربحية العملاء وعمر WIP (v3):</strong> هامش كل عميل ونسبته وأقدم تأخير وتأخير مرجح بالمبلغ، وأقدم قيد ساعات قابل في مشروع له WIP كمؤشر قدم للفوترة المؤجلة.</li>
-    <li><strong>النطاق:</strong> متابعة عقود وفوترة وتحصيل وساعات وهامش — لا ضرائب أو إقرارات، ولا إقفال شهري كامل، والبيانات محلية غير مضمونة فاحتفظ بنسخك.</li>
+    <li><strong>ابدأ من الصفر:</strong> أدخل مشاريعك وعملاءك الفعليين، أو جرب أولا بيانات SAMPLE التجريبية المعلنة بوضوح ثم امسحها قبل إدخال بياناتك الحقيقية. بياناتك المحفوظة من قبل لن تتغير.</li>
+    <li><strong>المشروع والعقد:</strong> لكل مشروع كود لا يتكرر، ويمكنك إضافة كود خاص بكل عميل. أدخل قيمة العقد، وسعر ساعة الفوترة، والدفعة المقدمة المستلمة، والمبلغ المخصوم منها على الفواتير، والتكاليف المباشرة، وتاريخي البداية والنهاية. لن يتم الحفظ إذا كان المخصوم أكبر من المستلم، أو كان تاريخ النهاية قبل تاريخ البداية.</li>
+    <li><strong>الساعات:</strong> سجل الساعات القابلة للفوترة وغير القابلة للفوترة، مع سعر فوترة الساعة وتكلفة الساعة. من هذه الساعات تحسب قيمة العمل المنفذ (بحد أقصى قيمة العقد)، والعمل الذي لم تصدر به فاتورة بعد، وهامش الربح، ونسبة الساعات القابلة للفوترة.</li>
+    <li><strong>الفواتير والتحصيل:</strong> لكل فاتورة رقم لا يتكرر، وتاريخ إصدار، وتاريخ استحقاق، ومبلغ، ومبلغ محصل لا يتجاوز مبلغ الفاتورة. إذا تجاوز مجموع الفواتير قيمة العقد سيظهر تحذير يطلب تأكيدك قبل الحفظ. حالة الفاتورة (مفتوحة، أو مسددة جزئيا، أو متأخرة، أو مسددة بالكامل) تحسب تلقائيا.</li>
+    <li><strong>المتابعة:</strong> عند تغيير أي فلتر (البحث، أو العميل، أو حالة المشروع، أو النوع، أو حالة الفاتورة، أو تاريخ الحساب) تتحدث المؤشرات والرسوم والتنبيهات والجداول معا. أما فحوصات المطابقة فتحسب على كل البيانات دائما.</li>
+    <li><strong>الاستيراد:</strong> ملف Excel أو CSV بعناوين أعمدة بالعربية أو الإنجليزية. أمثلة للعناوين: للمشاريع (الكود، اسم المشروع، العميل، كود العميل، النوع، الحالة، قيمة العقد)، وللفواتير (رقم الفاتورة، كود المشروع، مبلغ الفاتورة)، وللساعات (كود المشروع، التاريخ، المهمة، الساعات). اكتب التواريخ بصيغة يوم/شهر/سنة مثل 29/12/2026، واكتب الأرقام أرقاما لا نصا. ستظهر معاينة وأخطاء مرقمة برقم الصف، والصفوف الخاطئة لن تستورد، ولن يطبق أي شيء قبل تأكيدك.</li>
+    <li><strong>التصدير والتقارير:</strong> تقرير Excel منسق يجهز في متصفحك دون إنترنت، وفيه أوراق للملخص والمشاريع والفواتير والساعات وأعمار المستحقات وكشوف العملاء. التواريخ فيه خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة، والأرقام أرقام حقيقية. يمكنك أيضا تنزيل CSV لكل جدول، أو طباعة كشف المشاريع وأعمار المستحقات وكشوف العملاء.</li>
+    <li><strong>النسخ والمسح:</strong> نزل نسخة JSON للاحتفاظ ببياناتك واستعادتها عند الحاجة، ويتحقق التطبيق من النسخة كاملة قبل الاستعادة. زر «مسح كل البيانات» يطلب تأكيدين وكتابة كلمة «مسح» حتى لا تحذف بياناتك بالخطأ.</li>
+    <li><strong>مراحل الفوترة:</strong> قسم العقد إلى مراحل، ولكل مرحلة مبلغ وموعد وحالة (مخططة، أو منجزة، أو تمت فوترتها، أو ملغاة). المرحلة المنجزة التي لم تصدر بها فاتورة تظهر في «الجاهز للفوترة»، والمرحلة المخططة التي فات موعدها تظهر في تنبيهات التأخير. إذا زاد مجموع المراحل على قيمة العقد سيظهر تحذير.</li>
+    <li><strong>التكلفة المخططة مقابل الفعلية:</strong> لكل مشروع تكلفة مخططة وساعات مخططة. يعرض التطبيق نسبة ما تم صرفه من المخطط، والفرق، والمتبقي، ونسبة الإنجاز التقديرية (قيمة العمل المنفذ مقسومة على قيمة العقد)، والتكلفة النهائية المتوقعة، والهامش المتوقع. هذا مؤشر إداري للمتابعة فقط، وليس معالجة محاسبية رسمية. يظهر تنبيه عند الوصول إلى 90% من المخطط، وعند تجاوزه، وعندما تكون التكلفة النهائية المتوقعة أعلى من المخطط.</li>
+    <li><strong>متابعة التحصيل:</strong> لكل فاتورة مسؤول عن المتابعة، وموعد للخطوة التالية، وتاريخ وعد بالسداد، وملاحظة. قائمة المتابعة تضع وعود السداد التي فاتت أولا، ثم الخطوات المستحقة. التطبيق لا يرسل أي تذكيرات، فالمتابعة مسؤوليتك.</li>
+    <li><strong>ربحية العملاء وقدم العمل غير المفوتر:</strong> يعرض التطبيق هامش ربح كل عميل ونسبته، وأقدم تأخير في السداد، ومتوسط التأخير المرجح بالمبلغ. ويعرض أيضا تاريخ أقدم ساعات قابلة للفوترة لم تصدر بها فاتورة بعد، لتعرف منذ متى تأخرت الفوترة.</li>
+    <li><strong>النطاق:</strong> هذا التطبيق لمتابعة العقود والفوترة والتحصيل والساعات وهامش الربح فقط. لا يحسب الضرائب ولا يعد الإقرارات، وليس إقفالا شهريا كاملا. بياناتك محفوظة في متصفحك فقط، فاحتفظ بنسخ احتياطية منها.</li>
   </ol>
 </section>
 
@@ -274,20 +292,20 @@ html[data-theme="dark"] footer a{color:#e6c98a}
 </section>
 
 <div class="grid3">
-  <section class="card" aria-label="هامش المشاريع"><h2>هامش الربح حسب المشروع</h2><div id="chartMargin"></div>
-    <p class="muted">الهامش = المفوتر − تكلفة المشروع (ساعات × تكلفة الساعة + تكاليف مباشرة).</p></section>
-  <section class="card" aria-label="أعمار الذمم"><h2>أعمار الذمم المدينة (AR Aging)</h2><div id="chartAging"></div>
+  <section class="card" aria-label="هامش المشاريع"><h2>هامش ربح كل مشروع</h2><div id="chartMargin"></div>
+    <p class="muted">هامش الربح = مبلغ الفواتير الصادرة − تكلفة المشروع. وتكلفة المشروع = الساعات × تكلفة الساعة + التكاليف المباشرة.</p></section>
+  <section class="card" aria-label="أعمار المستحقات على العملاء"><h2>المبالغ المستحقة على العملاء حسب مدة التأخير</h2><div id="chartAging"></div>
     <p class="muted" id="agingNote"></p></section>
-  <section class="card" aria-label="مفوتر مقابل محصل"><h2>مفوتر مقابل محصّل</h2><div id="chartBilled"></div>
-    <p class="muted">أكبر المشاريع فوترة ضمن الفلاتر الحالية.</p></section>
+  <section class="card" aria-label="مفوتر مقابل محصل"><h2>الفواتير الصادرة مقابل المبالغ المحصلة</h2><div id="chartBilled"></div>
+    <p class="muted">أكبر المشاريع من حيث مبلغ الفواتير الصادرة، حسب الفلاتر الحالية.</p></section>
 </div>
 
 <section class="card" aria-label="التنبيهات"><h2>التنبيهات</h2><div class="alerts" id="alerts"></div></section>
 
 <section class="card" aria-label="الفحوصات الصفرية">
-  <h2>فحوصات المطابقة الصفرية (على كل البيانات)</h2>
+  <h2>فحوصات المطابقة (على كل البيانات)</h2>
   <div class="checks" id="checks"></div>
-  <p class="muted">كل فحص يجب أن يظهر <b>0.00</b> دائمًا؛ أي رقم آخر يعني كسرًا في منطق البيانات.</p>
+  <p class="muted">نتيجة كل فحص يجب أن تكون <b>0.00</b> دائما. أي رقم آخر يعني أن هناك خطأ في البيانات يجب مراجعته.</p>
 </section>
 
 <section class="card no-print" aria-label="مشروع">
@@ -303,10 +321,10 @@ html[data-theme="dark"] footer a{color:#e6c98a}
     <div><label for="pContract">قيمة العقد (ج)</label><input id="pContract" type="number" min="0" step="0.01" required></div>
     <div><label for="pRate">سعر ساعة الفوترة (ج)</label><input id="pRate" type="number" min="0" step="0.01" required></div>
     <div><label for="pRetainer">دفعة مقدمة مستلمة (ج)</label><input id="pRetainer" type="number" min="0" step="0.01" value="0"></div>
-    <div><label for="pRetainerApplied">المطبق من المقدم (ج)</label><input id="pRetainerApplied" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="pRetainerApplied">المخصوم من الدفعة المقدمة (ج)</label><input id="pRetainerApplied" type="number" min="0" step="0.01" value="0"></div>
     <div><label for="pDirect">تكاليف مباشرة (ج)</label><input id="pDirect" type="number" min="0" step="0.01" value="0"></div>
-    <div><label for="pBudgetCost">موازنة التكلفة (ج)</label><input id="pBudgetCost" type="number" min="0" step="0.01" value="0"></div>
-    <div><label for="pBudgetHours">ساعات الموازنة</label><input id="pBudgetHours" type="number" min="0" step="0.25" value="0"></div>
+    <div><label for="pBudgetCost">التكلفة المخططة في التكلفة المخططة (ج)</label><input id="pBudgetCost" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="pBudgetHours">الساعات المخططة في الموازنة</label><input id="pBudgetHours" type="number" min="0" step="0.25" value="0"></div>
     <div><label for="pStart">البداية</label><input id="pStart" type="date"></div>
     <div><label for="pEnd">النهاية المتوقعة</label><input id="pEnd" type="date"></div>
     <div><button type="submit" class="gold" style="width:100%">حفظ المشروع</button></div>
@@ -329,7 +347,7 @@ html[data-theme="dark"] footer a{color:#e6c98a}
     <div><label for="iIssue">تاريخ الإصدار</label><input id="iIssue" type="date" required></div>
     <div><label for="iDue">تاريخ الاستحقاق</label><input id="iDue" type="date" required></div>
     <div><label for="iAmount">المبلغ (ج)</label><input id="iAmount" type="number" min="0" step="0.01" required></div>
-    <div><label for="iCollected">المحصّل (ج)</label><input id="iCollected" type="number" min="0" step="0.01" value="0"></div>
+    <div><label for="iCollected">المبلغ المحصل (ج)</label><input id="iCollected" type="number" min="0" step="0.01" value="0"></div>
     <div><label for="iOwner">مسؤول المتابعة</label><input id="iOwner" placeholder="اسم أو دور"></div>
     <div><label for="iNext">موعد الخطوة التالية</label><input id="iNext" type="date"></div>
     <div><label for="iPromise">تاريخ وعد السداد</label><input id="iPromise" type="date"></div>
@@ -346,10 +364,10 @@ html[data-theme="dark"] footer a{color:#e6c98a}
     <div><label for="tProject">المشروع</label><select id="tProject" required></select></div>
     <div><label for="tDate">التاريخ</label><input id="tDate" type="date" required></div>
     <div class="wide"><label for="tTask">المهمة</label><input id="tTask" required placeholder="وصف المهمة"></div>
-    <div><label for="tPerson">المنفذ (دور)</label><input id="tPerson" placeholder="محاسب / محلل"></div>
+    <div><label for="tPerson">من نفذ العمل (الدور)</label><input id="tPerson" placeholder="محاسب / محلل"></div>
     <div><label for="tHours">الساعات</label><input id="tHours" type="number" min="0" step="0.25" required></div>
-    <div><label for="tBillable">قابلة للفوترة؟</label><select id="tBillable"><option value="yes">نعم</option><option value="no">لا</option></select></div>
-    <div><label for="tRate">سعر الفوترة/ساعة</label><input id="tRate" type="number" min="0" step="0.01" required></div>
+    <div><label for="tBillable">هل الساعات قابلة للفوترة؟</label><select id="tBillable"><option value="yes">نعم</option><option value="no">لا</option></select></div>
+    <div><label for="tRate">سعر فوترة الساعة (ج)</label><input id="tRate" type="number" min="0" step="0.01" required></div>
     <div><label for="tCostRate">تكلفة الساعة</label><input id="tCostRate" type="number" min="0" step="0.01" required></div>
     <div><button type="submit" class="gold" style="width:100%">حفظ الساعات</button></div>
     <div><button type="button" id="tCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
@@ -367,11 +385,11 @@ html[data-theme="dark"] footer a{color:#e6c98a}
   <div class="table-wrap"><table id="timeTable"></table></div>
 </section>
 
-<section class="card" aria-label="موازنة مقابل فعلي">
-  <h2>الموازنة مقابل الفعلي وتوقع الإتمام</h2>
+<section class="card" aria-label="التكلفة المخططة مقابل الفعلية">
+  <h2>التكلفة المخططة مقابل الفعلية وتوقع الإتمام</h2>
   <div class="table-wrap"><table id="budgetTable"></table></div>
-  <p class="muted">نسبة الإنجاز إدارية = القيمة المكتسبة ÷ العقد. التكلفة المتوقعة النهائية = الفعلي حتى الآن + (100 − نسبة الإنجاز)% × موازنة التكلفة، والهامش المتوقع = العقد − المتوقعة. مؤشر متابعة فقط.</p>
-  <h3>عمر WIP غير المفوتر (مؤشر)</h3>
+  <p class="muted">نسبة الإنجاز تقديرية = قيمة العمل المنفذ ÷ قيمة العقد. التكلفة النهائية المتوقعة = التكلفة الفعلية حتى الآن + نسبة العمل المتبقي × التكلفة المخططة. والهامش المتوقع = قيمة العقد − التكلفة النهائية المتوقعة. هذا مؤشر للمتابعة فقط.</p>
+  <h3>منذ متى لم تصدر فاتورة بالعمل المنفذ؟</h3>
   <div id="wipAge"></div>
 </section>
 
@@ -392,7 +410,7 @@ html[data-theme="dark"] footer a{color:#e6c98a}
 <section class="card" aria-label="ربحية العملاء">
   <h2>ربحية العملاء</h2>
   <div class="table-wrap"><table id="clientTable"></table></div>
-  <p class="muted">التأخير المرجح = مجموع (المتبقي × أيام التأخير) ÷ مجموع المتبقي المتأخر، بالأيام.</p>
+  <p class="muted">متوسط التأخير المرجح = مجموع (المبلغ المتبقي × أيام التأخير) ÷ مجموع المبالغ المتأخرة، والنتيجة بالأيام.</p>
 </section>
 </div>
 
@@ -402,32 +420,32 @@ html[data-theme="dark"] footer a{color:#e6c98a}
 </section>
 
 <section class="card" aria-label="متابعة التحصيل">
-  <h2>متابعة التحصيل — وعد مكسور ثم خطوة مستحقة</h2>
+  <h2>متابعة التحصيل: وعود سداد فاتت أولا، ثم الخطوات المستحقة</h2>
   <div class="table-wrap"><table id="followTable"></table></div>
-  <p class="muted">قائمة عمل محلية فقط؛ التطبيق لا يرسل تذكيرات ولا رسائل.</p>
+  <p class="muted">هذه قائمة عمل داخل التطبيق فقط، والتطبيق لا يرسل تذكيرات ولا رسائل.</p>
 </section>
 
 <section class="card" aria-label="المنطق">
-  <h2>منطق الحساب باختصار</h2>
-  <p><b>AR</b> = المفوتر − المحصّل. <b>القيمة المكتسبة (Earned)</b> = ساعات قابلة للفوترة × سعر الفوترة،
-  <b>بحد أقصى قيمة العقد</b> لكل مشروع. <b>WIP / غير مفوتر</b> = max(المكتسبة − المفوتر، 0)،
-  و<b>المفوتر زيادة (Overbilled)</b> = max(المفوتر − المكتسبة، 0).
-  <b>المقدم المحتجز</b> = المستلم − المطبق على الفواتير. <b>تكلفة المشروع</b> = كل الساعات × تكلفة الساعة + تكاليف مباشرة،
-  و<b>الهامش</b> = المفوتر − التكلفة. <b>الاستغلال</b> = الساعات القابلة للفوترة ÷ إجمالي الساعات.
-  فئات الأعمار من أيام التأخير عن الاستحقاق حتى تاريخ «كما في» على الأرصدة المتبقية فقط.
-  <b>جاهز للفوترة</b> = مراحل منجزة غير مفوترة. <b>انحراف الموازنة</b> = الموازنة − الفعلي،
-  و<b>التكلفة المتوقعة</b> = الفعلي + المتبقي من الموازنة بنسبة عدم الإنجاز (مؤشر إداري).
-  <b>الوعد المكسور</b> = وعد سداد فات وموعدُه وبقي رصيد.</p>
+  <h2>طريقة الحساب باختصار</h2>
+  <p><b>AR</b> = المفوتر − المحصل. <b>قيمة العمل المنفذ</b> = الساعات القابلة للفوترة × سعر فوترة الساعة،
+  <b>بحد أقصى قيمة العقد</b> لكل مشروع. <b>العمل المنفذ الذي لم تصدر به فاتورة (WIP)</b> = max(القيمة العمل المنفذ − المفوتر، 0)،
+  و<b>الفواتير الصادرة زيادة على قيمة العمل المنفذ</b> = max(المفوتر − المكتسبة، 0).
+  <b>متبقي الدفعة المقدمة</b> = الدفعة المستلمة − المبلغ المخصوم منها على الفواتير. <b>تكلفة المشروع</b> = كل الساعات × تكلفة الساعة + تكاليف مباشرة،
+  و<b>الهامش</b> = المفوتر − التكلفة. <b>نسبة الساعات القابلة للفوترة</b> = الساعات القابلة للفوترة ÷ إجمالي الساعات.
+  تحسب مدة التأخير من تاريخ استحقاق الفاتورة حتى تاريخ الحساب الذي اخترته، وعلى المبلغ المتبقي فقط.
+  <b>الجاهز للفوترة</b> =، وقيمتها غير مفوترة. <b>الفرق عن التكلفة المخططة</b> = التكلفة المخططة − الفعلي،
+  و<b>التكلفة النهائية المتوقعة</b> = التكلفة الفعلية حتى الآن + نسبة العمل المتبقي من التكلفة المخططة. هذا مؤشر إداري تقديري.
+  <b>وعد السداد الذي فات</b> = وعد بالسداد فات موعده وما زال هناك مبلغ متبق.</p>
 </section>
 
 <section class="card" id="printArea" aria-label="تقرير الطباعة"></section>
 
 <footer>
-  <p>ProjectLedger — أداة عمل فعلية لمتابعة مشاريع الخدمات وعقودها وفوترة وتحصيل وساعات وهامش.
-  بيانات SAMPLE اختيارية للتجربة وموسومة بوضوح وليست بيانات أي شركة حقيقية؛ بياناتك الفعلية تبقى في متصفحك فقط.
-  لا ضرائب أو إقرارات في الحسابات، ولا ادعاء إقفال شهري كامل.</p>
-  <p>الملف المرافق: <b>services-projects-erp.xlsx</b> (شيتات عربية RTL، الرئيسية أولًا والدليل أخيرًا — أصفر = إدخال، أزرق = معادلة).
-  معرض الأعمال: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a> ·
+  <p>ProjectLedger أداة عملية لمتابعة مشاريع الخدمات: العقود، والفوترة، والتحصيل، والساعات، وهامش الربح.
+  بيانات SAMPLE اختيارية للتجربة ومعلنة بوضوح، وليست بيانات أي شركة حقيقية. بياناتك الفعلية تبقى في متصفحك فقط.
+  لا يحسب التطبيق الضرائب ولا يعد الإقرارات، وليس إقفالا شهريا كاملا.</p>
+  <p>الملف المرافق: <b>services-projects-erp.xlsx</b> (أوراق عربية من اليمين لليسار، ورقة الرئيسية أولا والدليل أخيرا. الخلية الصفراء للإدخال، والزرقاء فيها معادلة).
+  معرض أعمال المصمم: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a> ·
   GitHub: <a href="https://github.com/ahmedezzat72">github.com/ahmedezzat72</a></p>
 </footer>
 </div></main>
@@ -436,7 +454,7 @@ html[data-theme="dark"] footer a{color:#e6c98a}
 "use strict";
 /*PURE_START*/
 var TYPES=["استشارات","تنفيذ","دعم شهري","تدريب","تصميم"];
-var STATUSES=["جارٍ","مكتمل","متوقف","مقترح"];
+var STATUSES=["قيد التنفيذ","مكتمل","متوقف","مقترح"];
 var MILESTONE_STATUSES=["مخططة","منجزة","مفوترة","ملغاة"];
 var BUCKETS=["غير مستحق","1-30","31-60","61-90","أكثر من 90"];
 function r2(n){ return Math.round((Number(n)||0)*100)/100; }
@@ -558,19 +576,19 @@ function zeroChecks(projects,invoices,timeEntries,asOfISO,milestones){
   var marginSum=Object.keys(st.byProject).reduce(function(a,id){
     return r2(a+st.byProject[id].margin);},0);
   return [
-    {label:"AR + المحصّل − المفوتر", value:r2(t.ar+t.collected-t.billed)},
+    {label:"AR + المحصل − المفوتر", value:r2(t.ar+t.collected-t.billed)},
     {label:"مجموع فئات أعمار AR − إجمالي AR", value:r2(agingSum-t.ar)},
-    {label:"WIP − المفوتر زيادة − (المكتسبة − المفوتر)",
+    {label:"العمل غير المفوتر − الفواتير الزائدة − (قيمة العمل المنفذ − الفواتير الصادرة)",
      value:r2(t.wip-t.overbilled-(t.earned-t.billed))},
-    {label:"المقدم المحتجز + المطبق − المستلم",
+    {label:"متبقي الدفعة المقدمة + المطبق − المستلم",
      value:r2(t.retainerHeld+t.retainerApplied-t.retainerReceived)},
     {label:"مجموع هوامش المشاريع − (المفوتر − التكلفة)",
      value:r2(marginSum-(t.billed-t.cost))},
-    {label:"ساعات قابلة + غير قابلة − إجمالي الساعات",
+    {label:"الساعات القابلة للفوترة + غير القابلة − إجمالي الساعات",
      value:r2(t.billableHours+t.nonBillableHours-t.totalHours)},
     {label:"مراحل مخططة + جاهزة + مفوترة − إجمالي المراحل (بدون ملغاة)",
      value:r2(t.msPlanned+t.msReady+t.msInvoiced-t.msTotal)},
-    {label:"متبقي موازنة المشاريع المموازنة − (موازنتها − تكلفتها الفعلية)",
+    {label:"متبقي التكلفة المخططة − (التكلفة المخططة − التكلفة الفعلية)",
      value:r2(t.budgetRemaining-(t.budgetCost-t.budgetedCost))},
     {label:"مجموع هامش العملاء − هامش المشاريع",
      value:r2(clientStatements(projects,invoices,timeEntries,asOfISO,milestones)
@@ -619,17 +637,17 @@ function seedData(todayISO){
   /* code,name,client,type,status,contract,rate,retainer,applied,direct,
      billableHours,nonBillableHours,costRate,startOff,endOff */
   var raw=[
-    ["P01","إعادة هيكلة التقارير المالية","شركة الأفق للتجارة (SAMPLE)","استشارات","جارٍ",180000,850,40000,25000,6000,140,22,430,-120,45],
-    ["P02","نظام متابعة مبيعات Excel","متاجر النور (SAMPLE)","تنفيذ","جارٍ",95000,650,20000,20000,3000,130,18,470,-100,20],
-    ["P03","دعم محاسبي شهري","مطاعم البستان (SAMPLE)","دعم شهري","جارٍ",144000,600,24000,12000,0,160,15,320,-150,60],
+    ["P01","إعادة هيكلة التقارير المالية","شركة الأفق للتجارة (SAMPLE)","استشارات","قيد التنفيذ",180000,850,40000,25000,6000,140,22,430,-120,45],
+    ["P02","نظام متابعة مبيعات Excel","متاجر النور (SAMPLE)","تنفيذ","قيد التنفيذ",95000,650,20000,20000,3000,130,18,470,-100,20],
+    ["P03","دعم محاسبي شهري","مطاعم البستان (SAMPLE)","دعم شهري","قيد التنفيذ",144000,600,24000,12000,0,160,15,320,-150,60],
     ["P04","تدريب فريق على Excel","أكاديمية المهارة (SAMPLE)","تدريب","مكتمل",48000,750,0,0,2000,64,8,380,-90,-20],
-    ["P05","دراسة جدوى فرع جديد","شركة الأفق للتجارة (SAMPLE)","استشارات","جارٍ",120000,900,30000,10000,8000,95,18,380,-70,35],
+    ["P05","دراسة جدوى فرع جديد","شركة الأفق للتجارة (SAMPLE)","استشارات","قيد التنفيذ",120000,900,30000,10000,8000,95,18,380,-70,35],
     ["P06","لوحة مؤشرات تشغيل","لوجستيات السريع (SAMPLE)","تنفيذ","متوقف",78000,700,15000,15000,4500,70,25,520,-110,-5],
     ["P07","مراجعة دورة التحصيل","متاجر النور (SAMPLE)","استشارات","مكتمل",65000,800,0,0,1500,80,11,430,-130,-30],
-    ["P08","إعداد موازنات الأقسام","مجموعة الريان (SAMPLE)","تنفيذ","جارٍ",110000,680,25000,5000,3500,90,16,300,-85,40],
-    ["P09","دعم إقفال ربع سنوي","مجموعة الريان (SAMPLE)","دعم شهري","جارٍ",96000,720,16000,16000,1000,110,13,390,-95,50],
+    ["P08","إعداد موازنات الأقسام","مجموعة الريان (SAMPLE)","تنفيذ","قيد التنفيذ",110000,680,25000,5000,3500,90,16,300,-85,40],
+    ["P09","دعم إقفال ربع سنوي","مجموعة الريان (SAMPLE)","دعم شهري","قيد التنفيذ",96000,720,16000,16000,1000,110,13,390,-95,50],
     ["P10","تصميم نماذج فواتير وتقارير","استوديو لون (SAMPLE)","تصميم","مقترح",35000,550,0,0,0,0,10,300,-10,55],
-    ["P11","تحليل ربحية منتجات","مصانع الدلتا (SAMPLE)","استشارات","جارٍ",135000,880,35000,20000,9000,105,20,470,-115,30],
+    ["P11","تحليل ربحية منتجات","مصانع الدلتا (SAMPLE)","استشارات","قيد التنفيذ",135000,880,35000,20000,9000,105,20,470,-115,30],
     ["P12","أتمتة تقارير مخزون","لوجستيات السريع (SAMPLE)","تنفيذ","مكتمل",88000,660,10000,10000,2800,125,15,350,-140,-15]
   ];
   var clientCodes={}; var ccSeq=1;
@@ -710,21 +728,42 @@ function seedData(todayISO){
 function arToEnDigits(v){ return String(v==null?"":v).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/٫/g,".").replace(/٬/g,","); }
 function parseNumberLoose(v){
   if(typeof v==="number") return isFinite(v)?v:NaN;
-  var s=arToEnDigits(v).trim().replace(/,/g,"").replace(/\s+/g,"");
-  if(s==="") return NaN; var n=Number(s); return isFinite(n)?n:NaN;
+  var t=arToEnDigits(v).trim().replace(/(EGP|جنيه|ج\.م\.?|ج)$/i,"").replace(/[%٪]\s*$/,"").trim();
+  var neg=/^\(.*\)$/.test(t); t=t.replace(/^\(|\)$/g,"").trim();
+  if(/^\d{1,3}(\.\d{3})+,\d+$/.test(t)) t=t.replace(/\./g,"").replace(",",".");
+  else t=t.replace(/,/g,"");
+  t=t.replace(/\s+/g,"");
+  if(t==="") return NaN; var n=Number(t); if(!isFinite(n)) return NaN;
+  return neg?-Math.abs(n):n;
 }
 function validYmd(y,mo,d){ var dt=new Date(Date.UTC(y,mo-1,d));
   if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return "";
   return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
+var AR_MONTHS={"يناير":1,"فبراير":2,"مارس":3,"ابريل":4,"أبريل":4,"مايو":5,"يونيو":6,
+  "يوليو":7,"اغسطس":8,"أغسطس":8,"سبتمبر":9,"اكتوبر":10,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};
 function parseDateLoose(v){
   if(v==null||String(v).trim()==="") return "";
-  var s=arToEnDigits(v).trim();
-  if(/^\d+(\.\d+)?$/.test(s)&&Number(s)>20000&&Number(s)<80000)
-    return new Date(Date.UTC(1899,11,30)+Math.round(Number(s))*86400000).toISOString().slice(0,10);
-  var m=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); if(m) return validYmd(+m[1],+m[2],+m[3]);
-  m=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/); if(m) return validYmd(+m[3],+m[2],+m[1]);
+  if(v instanceof Date&&isFinite(v)) return validYmd(v.getFullYear(),v.getMonth()+1,v.getDate());
+  var t=arToEnDigits(v).trim();
+  if(/^\d+(\.\d+)?$/.test(t)&&Number(t)>20000&&Number(t)<80000)
+    return new Date(Date.UTC(1899,11,30)+Math.round(Number(t))*86400000).toISOString().slice(0,10);
+  var m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/); if(m) return validYmd(+m[1],+m[2],+m[3]);
+  m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/); if(m) return validYmd(+m[3],+m[2],+m[1]);
+  m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})$/);
+  if(m) return validYmd(2000+(+m[3]),+m[2],+m[1]);
+  m=t.match(/^(\d{1,2})\s+(\S+)\s+(\d{4})$/);
+  if(m&&AR_MONTHS[m[2]]) return validYmd(+m[3],AR_MONTHS[m[2]],+m[1]);
   return "";
 }
+function fmtDateDMY(v){
+  var iso=parseDateLoose(v); if(!iso) return v==null?"":String(v);
+  var q=iso.split("-"); return q[2]+"/"+q[1]+"/"+q[0];
+}
+function fmtMonthMY(v){
+  var m=String(v||"").match(/^(\d{4})-(\d{2})/); return m?m[2]+"/"+m[1]:String(v||"");
+}
+function excelDate(v){ var iso=parseDateLoose(v); return iso?{__excelDate:iso}:""; }
+var DATE_HINT="اكتب التاريخ يوم/شهر/سنة مثل 29/12/2026";
 function isValidDate(s){ return !!s && parseDateLoose(s)===String(s).trim(); }
 function normCode(v){ return arToEnDigits(v).trim().toLowerCase(); }
 function validateProject(p,projects,selfId){
@@ -735,12 +774,12 @@ function validateProject(p,projects,selfId){
   if(TYPES.indexOf(p.type)<0) errors.push("نوع مشروع غير معروف: "+p.type);
   if(STATUSES.indexOf(p.status)<0) errors.push("حالة مشروع غير معروفة: "+p.status);
   [["قيمة العقد",p.contractValue],["سعر ساعة الفوترة",p.hourlyRate],
-   ["الدفعة المقدمة المستلمة",p.retainerReceived],["المطبق من المقدم",p.retainerApplied],
-   ["التكاليف المباشرة",p.directCosts],["موازنة التكلفة",p.budgetCost||0],
-   ["ساعات الموازنة",p.budgetHours||0]].forEach(function(f){
-    if(!isFinite(Number(f[1]))||Number(f[1])<0) errors.push(f[0]+" يجب أن تكون رقمًا غير سالب"); });
+   ["الدفعة المقدمة المستلمة",p.retainerReceived],["المخصوم من الدفعة المقدمة",p.retainerApplied],
+   ["التكاليف المباشرة",p.directCosts],["التكلفة المخططة في الموازنة",p.budgetCost||0],
+   ["الساعات المخططة في الموازنة",p.budgetHours||0]].forEach(function(f){
+    if(!isFinite(Number(f[1]))||Number(f[1])<0) errors.push(f[0]+" يجب أن تكون رقما غير سالب"); });
   if(Number(p.retainerApplied)>Number(p.retainerReceived))
-    errors.push("المطبق من المقدم أكبر من المستلم");
+    errors.push("المخصوم من الدفعة المقدمة أكبر من المستلم");
   if(p.start&&!isValidDate(p.start)) errors.push("تاريخ البداية غير صالح");
   if(p.end&&!isValidDate(p.end)) errors.push("تاريخ النهاية غير صالح");
   if(p.start&&p.end&&isValidDate(p.start)&&isValidDate(p.end)&&p.end<p.start)
@@ -771,9 +810,9 @@ function validateInvoice(inv,projects,invoices,selfId){
   if(!isFinite(Number(inv.amount))||Number(inv.amount)<=0)
     errors.push("مبلغ الفاتورة يجب أن يكون أكبر من صفر");
   if(!isFinite(Number(inv.collected))||Number(inv.collected)<0)
-    errors.push("المحصّل يجب أن يكون رقمًا غير سالب");
+    errors.push("المبلغ المحصل يجب أن يكون رقما غير سالب");
   if(Number(inv.collected)>Number(inv.amount))
-    errors.push("المحصّل أكبر من مبلغ الفاتورة");
+    errors.push("المبلغ المحصل أكبر من مبلغ الفاتورة");
   if(inv.nextActionDate&&!isValidDate(inv.nextActionDate))
     errors.push("موعد الخطوة التالية غير صالح");
   if(inv.promiseDate&&!isValidDate(inv.promiseDate))
@@ -800,9 +839,9 @@ function validateTimeEntry(te,projects){
   if(!isFinite(Number(te.hours))||Number(te.hours)<=0)
     errors.push("الساعات يجب أن تكون أكبر من صفر");
   if(Number(te.hours)>24) warnings.push("ساعات القيد الواحد أكثر من 24 ساعة");
-  if(te.billable!=="yes"&&te.billable!=="no") errors.push("قابلية الفوترة غير معروفة");
+  if(te.billable!=="yes"&&te.billable!=="no") errors.push("لم نفهم هل الساعات قابلة للفوترة أم لا. اكتب: نعم أو لا");
   [["سعر الفوترة",te.rate],["تكلفة الساعة",te.costRate]].forEach(function(f){
-    if(!isFinite(Number(f[1]))||Number(f[1])<0) errors.push(f[0]+" يجب أن تكون رقمًا غير سالب"); });
+    if(!isFinite(Number(f[1]))||Number(f[1])<0) errors.push(f[0]+" يجب أن تكون رقما غير سالب"); });
   return {errors:errors,warnings:warnings};
 }
 function validateMilestone(m,projects,milestones,selfId){
@@ -812,7 +851,7 @@ function validateMilestone(m,projects,milestones,selfId){
   if(!String(m.title||"").trim()) errors.push("اسم المرحلة مطلوب");
   if(!isValidDate(m.due)) errors.push("موعد المرحلة غير صالح");
   if(!isFinite(Number(m.amount))||Number(m.amount)<0)
-    errors.push("مبلغ المرحلة يجب أن يكون رقمًا غير سالب");
+    errors.push("مبلغ المرحلة يجب أن يكون رقما غير سالب");
   if(MILESTONE_STATUSES.indexOf(m.status)<0)
     errors.push("حالة مرحلة غير معروفة: "+m.status);
   if(proj&&m.status!=="ملغاة"){
@@ -832,10 +871,10 @@ var HEADER_ALIASES={
   clientCode:["client_code","client code","كود العميل"],
   type:["type","project_type","النوع","نوع المشروع"],
   status:["status","project_status","الحالة","حالة المشروع"],
-  contract:["contract_value","contract","قيمة العقد","العقد"],
-  rate:["hourly_rate","rate","billing_rate","سعر ساعة الفوترة","سعر الساعة","سعر الفوترة"],
+  contract:["contract_value","contract","قيمة العقد","العقد","contract amount","قيمة العقد بالجنيه","اجمالي العقد","إجمالي العقد"],
+  rate:["hourly_rate","rate","billing_rate","سعر ساعة الفوترة","سعر الساعة","سعر الفوترة","billing rate","سعر فوترة الساعة"],
   retainer:["retainer_received","retainer","دفعة مقدمة مستلمة","المقدم المستلم","دفعة مقدمة"],
-  retainerApplied:["retainer_applied","المطبق من المقدم","المقدم المطبق"],
+  retainerApplied:["retainer_applied","المخصوم من الدفعة المقدمة","المقدم المطبق","المخصوم من الدفعة المقدمة"],
   direct:["direct_costs","direct costs","تكاليف مباشرة","التكاليف المباشرة"],
   start:["start","start_date","البداية","تاريخ البداية"],
   end:["end","end_date","النهاية","النهاية المتوقعة","تاريخ النهاية"],
@@ -843,31 +882,38 @@ var HEADER_ALIASES={
   projectCode:["project_code","project code","كود المشروع"],
   issue:["issue","issue_date","تاريخ الإصدار","الإصدار"],
   due:["due","due_date","تاريخ الاستحقاق","الاستحقاق"],
-  amount:["amount","المبلغ","قيمة الفاتورة"],
-  collected:["collected","المحصّل","المحصل","المسدد"],
+  amount:["amount","المبلغ","قيمة الفاتورة","invoice amount","مبلغ الفاتورة","اجمالي الفاتورة","إجمالي الفاتورة"],
+  collected:["collected","المحصل","المحصل","المسدد","paid","amount collected","المحصل من الفاتورة","المبلغ المحصل","المدفوع"],
   date:["date","التاريخ"],
   task:["task","المهمة","وصف المهمة"],
-  person:["person","المنفذ","الدور"],
-  hours:["hours","الساعات","عدد الساعات"],
+  person:["person","المنفذ","الدور","employee","اسم المنفذ","الموظف"],
+  hours:["hours","الساعات","عدد الساعات","عدد الساعات","ساعات العمل"],
   billable:["billable","قابلة للفوترة","قابل للفوترة"],
   costRate:["cost_rate","cost rate","تكلفة الساعة"],
-  budgetCost:["budget_cost","cost_budget","موازنة التكلفة"],
-  budgetHours:["budget_hours","budgeted_hours","ساعات الموازنة"],
+  budgetCost:["budget_cost","cost_budget","التكلفة المخططة في الموازنة","budget","موازنة","التكلفة المخططة"],
+  budgetHours:["budget_hours","budgeted_hours","الساعات المخططة في الموازنة","planned hours","الساعات المخططة"],
   milestone:["milestone","milestone_title","المرحلة","اسم المرحلة"],
-  msAmount:["milestone_amount","مبلغ المرحلة"],
-  msDue:["milestone_due","موعد المرحلة"],
-  msStatus:["milestone_status","حالة المرحلة"],
-  followOwner:["follow_owner","collection_owner","مسؤول المتابعة"],
-  nextAction:["next_action_date","next_action","موعد الخطوة التالية"],
-  promiseDate:["promise_date","تاريخ وعد السداد","وعد السداد"],
-  followNote:["follow_note","ملاحظة متابعة"]
+  msAmount:["milestone_amount","مبلغ المرحلة","amount","المبلغ","قيمة المرحلة"],
+  msDue:["milestone_due","موعد المرحلة","due","due date","الموعد","تاريخ المرحلة","موعد الاستحقاق"],
+  msStatus:["milestone_status","حالة المرحلة","status","الحالة"],
+  followOwner:["follow_owner","collection_owner","مسؤول المتابعة","owner","المسؤول","مسؤول التحصيل"],
+  nextAction:["next_action_date","next_action","موعد الخطوة التالية","الخطوة التالية","تاريخ الخطوة التالية"],
+  promiseDate:["promise_date","تاريخ وعد السداد","وعد السداد","وعد السداد","تاريخ الوعد"],
+  followNote:["follow_note","ملاحظة متابعة","note","ملاحظة","ملاحظات المتابعة"]
 };
+function normHeaderText(x){
+  return arToEnDigits(x).trim().toLowerCase()
+    .replace(/[\u064b-\u0652\u0640]/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .replace(/[()\[\]{}:؛،,._\-\/\\|]+/g," ").replace(/\s+/g," ").trim();
+}
 function headerIndexMap(row){
-  var norm=(row||[]).map(function(x){return arToEnDigits(x).trim().toLowerCase().replace(/\s+/g," ");});
+  var norm=(row||[]).map(normHeaderText);
   var idx={};
   Object.keys(HEADER_ALIASES).forEach(function(k){
+    var aliases=HEADER_ALIASES[k].map(normHeaderText);
     for(var i=0;i<norm.length;i++)
-      if(HEADER_ALIASES[k].indexOf(norm[i])>=0){ idx[k]=i; break; } });
+      if(aliases.indexOf(norm[i])>=0){ idx[k]=i; break; } });
   return idx;
 }
 function findHeader(rows,required){
@@ -881,6 +927,14 @@ function findHeader(rows,required){
 function cellGetter(row,idx){
   return function(k){ return idx[k]!=null?String(row[idx[k]]==null?"":row[idx[k]]).trim():""; };
 }
+function projectStatusFromText(v){
+  var t=String(v||"").trim().replace(/[\u064b-\u0652]/g,"");
+  if(t==="جار"||t==="جاري"||t==="قيد التنفيذ"||/^in progress$/i.test(t)||/^active$/i.test(t)) return "قيد التنفيذ";
+  if(/^completed?$/i.test(t)||/^done$/i.test(t)) return "مكتمل";
+  if(/^on hold$/i.test(t)||/^paused$/i.test(t)) return "متوقف";
+  if(/^proposed?$/i.test(t)||/^proposal$/i.test(t)) return "مقترح";
+  return t;
+}
 function rowsToProjects(rows){
   var found=findHeader(rows,["code","name","client"]);
   if(!found) return null;
@@ -889,7 +943,7 @@ function rowsToProjects(rows){
     var get=cellGetter(found.rows[r],found.idx), line=r+1;
     var p={id:"imp-pr-"+line,code:arToEnDigits(get("code")),name:get("name"),
       client:get("client"),clientCode:arToEnDigits(get("clientCode")),
-      type:get("type")||TYPES[0],status:get("status")||STATUSES[0],
+      type:get("type")||TYPES[0],status:projectStatusFromText(get("status"))||STATUSES[0],
       contractValue:parseNumberLoose(get("contract"))||0,
       hourlyRate:parseNumberLoose(get("rate"))||0,
       retainerReceived:parseNumberLoose(get("retainer"))||0,
@@ -899,8 +953,8 @@ function rowsToProjects(rows){
       budgetHours:parseNumberLoose(get("budgetHours"))||0,
       start:parseDateLoose(get("start")),end:parseDateLoose(get("end"))};
     var errs=[];
-    if(get("start")&&!p.start) errs.push("تاريخ البداية غير صالح");
-    if(get("end")&&!p.end) errs.push("تاريخ النهاية غير صالح");
+    if(get("start")&&!p.start) errs.push("تاريخ البداية غير صالح: "+DATE_HINT);
+    if(get("end")&&!p.end) errs.push("تاريخ النهاية غير صالح: "+DATE_HINT);
     var v=validateProject(p,out,null); errs=errs.concat(v.errors);
     if(errs.length) errors.push("مشاريع صف "+line+": "+errs.join("؛ "));
     else { out.push(p); v.warnings.forEach(function(w){warnings.push("مشاريع صف "+line+": "+w);}); }
@@ -926,10 +980,10 @@ function rowsToInvoices(rows,projects){
       promiseDate:parseDateLoose(get("promiseDate")),followNote:get("followNote")};
     var errs=[];
     if(!proj) errs.push("كود مشروع غير موجود: "+code);
-    if(get("issue")&&!inv.issue) errs.push("تاريخ الإصدار غير صالح");
-    if(get("due")&&!inv.due) errs.push("تاريخ الاستحقاق غير صالح");
-    if(get("nextAction")&&!inv.nextActionDate) errs.push("موعد الخطوة التالية غير صالح");
-    if(get("promiseDate")&&!inv.promiseDate) errs.push("تاريخ وعد السداد غير صالح");
+    if(get("issue")&&!inv.issue) errs.push("تاريخ الإصدار غير صالح: "+DATE_HINT);
+    if(get("due")&&!inv.due) errs.push("تاريخ الاستحقاق غير صالح: "+DATE_HINT);
+    if(get("nextAction")&&!inv.nextActionDate) errs.push("موعد الخطوة التالية غير صالح: "+DATE_HINT);
+    if(get("promiseDate")&&!inv.promiseDate) errs.push("تاريخ وعد السداد غير صالح: "+DATE_HINT);
     var v=validateInvoice(inv,projects,out,null);
     errs=errs.concat(v.errors.filter(function(e){return e!=="المشروع غير موجود";}));
     if(errs.length) errors.push("فواتير صف "+line+": "+errs.join("؛ "));
@@ -959,9 +1013,9 @@ function rowsToTime(rows,projects){
       costRate:parseNumberLoose(get("costRate"))||0};
     var errs=[];
     if(!proj) errs.push("كود مشروع غير موجود: "+code);
-    if(get("date")&&!te.date) errs.push("التاريخ غير صالح");
+    if(get("date")&&!te.date) errs.push("التاريخ غير صالح: "+DATE_HINT);
     if(get("billable")&&!billableFromText(get("billable")))
-      errs.push("قابلية الفوترة غير معروفة: "+get("billable"));
+      errs.push("لم نفهم هل الساعات قابلة للفوترة أم لا. اكتب نعم أو لا. القيمة الموجودة: "+get("billable"));
     var v=validateTimeEntry(te,projects);
     errs=errs.concat(v.errors.filter(function(e){return e!=="المشروع غير موجود";}));
     if(errs.length) errors.push("ساعات صف "+line+": "+errs.join("؛ "));
@@ -982,7 +1036,7 @@ function rowsToMilestones(rows,projects){
       status:get("msStatus")||"مخططة"};
     var errs=[];
     if(!proj) errs.push("كود مشروع غير موجود: "+code);
-    if(get("msDue")&&!m.due) errs.push("موعد المرحلة غير صالح");
+    if(get("msDue")&&!m.due) errs.push("موعد المرحلة غير صالح: "+DATE_HINT);
     var v=validateMilestone(m,projects,out,null);
     errs=errs.concat(v.errors.filter(function(e){return e!=="المشروع غير موجود";}));
     if(errs.length) errors.push("مراحل صف "+line+": "+errs.join("؛ "));
@@ -1012,18 +1066,22 @@ function importSheets(sheetsRows,existingProjects){
       errors=errors.concat(ms.errors); warnings=warnings.concat(ms.warnings); }
   });
   if(!projects&&!invoices&&!timeEntries&&!milestones)
-    errors.push("لم يتم العثور على عناوين صالحة (مشاريع: الكود/اسم المشروع/العميل، أو فواتير: رقم الفاتورة/كود المشروع/المبلغ، أو ساعات: كود المشروع/المهمة/الساعات، أو مراحل: كود المشروع/اسم المرحلة/مبلغ المرحلة — عربي أو إنجليزي).");
+    errors.push("لم نتعرف على عناوين الأعمدة في الملف. تأكد أن الصف الأول فيه عناوين واضحة بالعربية أو الإنجليزية، مثل: للمشاريع (الكود، اسم المشروع، العميل)، وللفواتير (رقم الفاتورة، كود المشروع، مبلغ الفاتورة)، وللساعات (كود المشروع، التاريخ، المهمة، الساعات)، وللمراحل (كود المشروع، اسم المرحلة، مبلغ المرحلة).");
   return {projects:projects,invoices:invoices,timeEntries:timeEntries,
     milestones:milestones,errors:errors,warnings:warnings};
 }
 function parseCsvRows(text){
+  var src=String(text).replace(/^\uFEFF/,"");
+  var firstLine=src.split(/\r?\n/)[0]||"";
+  var delim=",",best=-1;
+  [",",";","\t"].forEach(function(d){
+    var n=firstLine.split(d).length-1; if(n>best){best=n;delim=d;} });
   var rows=[],row=[],cell="",quoted=false;
-  var s=String(text).replace(/^\uFEFF/,"");
-  for(var i=0;i<s.length;i++){ var ch=s[i];
-    if(quoted){ if(ch==='"'){ if(s[i+1]==='"'){cell+='"';i++;} else quoted=false; } else cell+=ch; }
-    else if(ch==='"') quoted=true;
-    else if(ch===","){ row.push(cell); cell=""; }
-    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&s[i+1]==="\n") i++;
+  for(var i=0;i<src.length;i++){ var ch=src[i];
+    if(quoted){ if(ch==='"'){ if(src[i+1]==='"'){cell+='"';i++;} else quoted=false; } else cell+=ch; }
+    else if(ch==='"'&&cell==="") quoted=true;
+    else if(ch===delim){ row.push(cell); cell=""; }
+    else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&src[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(function(v){return v.trim()!=="";})) rows.push(row); row=[]; }
     else cell+=ch; }
   row.push(cell); if(row.some(function(v){return v.trim()!=="";})) rows.push(row);
@@ -1039,6 +1097,7 @@ function migrateState(state){
   if(!state||typeof state!=="object") return state;
   if(!Array.isArray(state.milestones)) state.milestones=[];
   (state.projects||[]).forEach(function(p){
+    p.status=projectStatusFromText(p.status);
     if(p.budgetCost==null) p.budgetCost=0;
     if(p.budgetHours==null) p.budgetHours=0; });
   (state.invoices||[]).forEach(function(inv){
@@ -1058,7 +1117,7 @@ function validateBackup(data){
   data.projects.forEach(function(raw,i){
     var p={id:String(raw.id||("restored-pr-"+i)),code:String(raw.code||"").trim(),
       name:String(raw.name||"").trim(),client:String(raw.client||"").trim(),
-      clientCode:String(raw.clientCode||"").trim(),type:raw.type,status:raw.status,
+      clientCode:String(raw.clientCode||"").trim(),type:raw.type,status:projectStatusFromText(raw.status),
       contractValue:Number(raw.contractValue),hourlyRate:Number(raw.hourlyRate),
       retainerReceived:Number(raw.retainerReceived),
       retainerApplied:Number(raw.retainerApplied),directCosts:Number(raw.directCosts),
@@ -1133,80 +1192,90 @@ function buildExcelXml(state,asOfISO){
   var st=computeState(state.projects,state.invoices,state.timeEntries,asOfISO,milestones), t=st.totals;
   var byId={}; state.projects.forEach(function(p){byId[p.id]=p;});
   var projHead=["الكود","المشروع","العميل","كود العميل","النوع","الحالة","قيمة العقد",
-    "سعر الساعة","مقدم مستلم","مقدم مطبق","تكاليف مباشرة","البداية","النهاية",
-    "مفوتر","محصّل","AR","WIP","مقدم محتجز","ساعات قابلة","هامش","هامش %"];
+    "سعر الساعة","دفعة مقدمة مستلمة","المخصوم من الدفعة المقدمة","تكاليف مباشرة",
+    "التكلفة المخططة في الموازنة","الساعات المخططة في الموازنة","تاريخ البداية","تاريخ النهاية",
+    "مفوتر","المحصل","المستحق على العميل","عمل لم تصدر به فاتورة","متبقي الدفعة المقدمة",
+    "ساعات قابلة للفوترة","هامش","هامش %"];
   var sheets=[
     {name:"ملخص",headers:["المؤشر","القيمة"],rows:[
-      ["حتى تاريخ",asOfISO],["عدد المشاريع",t.projectCount],["قيمة العقود",t.contract],
-      ["المفوتر",t.billed],["المحصّل",t.collected],["الذمم المدينة AR",t.ar],
-      ["WIP غير مفوتر",t.wip],["مقدم محتجز",t.retainerHeld],
-      ["ساعات قابلة للفوترة",t.billableHours],["نسبة الاستغلال %",t.utilization],
+      ["حتى تاريخ",excelDate(asOfISO)],["عدد المشاريع",t.projectCount],["قيمة العقود",t.contract],
+      ["المفوتر",t.billed],["المحصل",t.collected],["المستحق على العملاء",t.ar],
+      ["عمل منفذ لم تصدر به فاتورة",t.wip],["متبقي الدفعة المقدمة",t.retainerHeld],
+      ["ساعات قابلة للفوترة",t.billableHours],["نسبة الساعات القابلة للفوترة %",t.utilization],
       ["هامش المشاريع",t.margin],["هامش %",t.marginPct],
-      ["جاهز للفوترة من مراحل",t.msReady],["مراحل متأخرة",t.msOverdue],
-      ["موازنة التكلفة",t.budgetCost],["متبقي الموازنة",t.budgetRemaining],
-      ["هامش متوقع عند الإتمام",t.forecastMargin]]},
+      ["الجاهز للفوترة من المراحل المنجزة",t.msReady],["مراحل متأخرة",t.msOverdue],
+      ["التكلفة المخططة في الموازنة",t.budgetCost],["متبقي التكلفة المخططة",t.budgetRemaining],
+      ["الهامش المتوقع عند إتمام المشروع",t.forecastMargin]]},
     {name:"المشاريع",headers:projHead,rows:state.projects.map(function(p){
       var s=st.byProject[p.id];
       return [p.code,p.name,p.client,p.clientCode||"",p.type,p.status,
         Number(p.contractValue),Number(p.hourlyRate),Number(p.retainerReceived),
-        Number(p.retainerApplied),Number(p.directCosts),p.start||"",p.end||"",
+        Number(p.retainerApplied),Number(p.directCosts),
+        Number(p.budgetCost)||0,Number(p.budgetHours)||0,
+        excelDate(p.start),excelDate(p.end),
         s.billed,s.collected,s.ar,s.wip,s.retainerHeld,s.billableHours,s.margin,s.marginPct]; })},
     {name:"الفواتير",headers:["رقم الفاتورة","كود المشروع","العميل","تاريخ الإصدار",
-      "تاريخ الاستحقاق","المبلغ","المحصّل","المتبقي","الحالة","فئة العمر"],
+      "تاريخ الاستحقاق","مبلغ الفاتورة","المحصل","المتبقي","الحالة","فئة العمر",
+      "مسؤول المتابعة","موعد الخطوة التالية","تاريخ وعد السداد","ملاحظة متابعة"],
       rows:state.invoices.map(function(inv){ var p=byId[inv.projectId]||{};
         var bal=invoiceBalance(inv);
-        return [inv.number,p.code||"",p.client||"",inv.issue,inv.due,
+        return [inv.number,p.code||"",p.client||"",excelDate(inv.issue),excelDate(inv.due),
           Number(inv.amount),Number(inv.collected),bal,invoiceStatus(inv,asOfISO),
-          bal>0?agingBucket(inv.due,asOfISO):""]; })},
+          bal>0?agingBucket(inv.due,asOfISO):"",inv.followOwner||"",
+          excelDate(inv.nextActionDate),excelDate(inv.promiseDate),inv.followNote||""]; })},
     {name:"الساعات",headers:["كود المشروع","التاريخ","المهمة","المنفذ","الساعات",
       "قابلة للفوترة","سعر الفوترة","تكلفة الساعة"],
       rows:state.timeEntries.map(function(te){ var p=byId[te.projectId]||{};
-        return [p.code||"",te.date,te.task,te.person,Number(te.hours),
+        return [p.code||"",excelDate(te.date),te.task,te.person,Number(te.hours),
           te.billable==="yes"?"نعم":"لا",Number(te.rate),Number(te.costRate)]; })},
-    {name:"أعمار الذمم",headers:["فئة العمر","عدد الفواتير","الرصيد المتبقي"],
+    {name:"أعمار المستحقات على العملاء",headers:["فئة العمر","عدد الفواتير","الرصيد المتبقي"],
       rows:BUCKETS.map(function(b){return [b,st.agingCount[b],st.aging[b]];})},
     {name:"كشوف العملاء",headers:["العميل","كود العميل","مشاريع","عقود","مفوتر",
-      "محصّل","AR","WIP","مقدم محتجز","هامش","هامش %","جاهز للفوترة","متأخر",
-      "أقدم تأخير (يوم)","تأخير مرجح (يوم)"],
+      "محصل","AR","WIP","متبقي الدفعة المقدمة","هامش","هامش %","الجاهز للفوترة","متأخر",
+      "أقدم تأخير (يوم)","متوسط التأخير المرجح (يوم)"],
       rows:clientStatements(state.projects,state.invoices,state.timeEntries,asOfISO,milestones)
         .map(function(g){return [g.client,g.clientCode,g.projects,g.contract,g.billed,
           g.collected,g.ar,g.wip,g.retainerHeld,g.margin,g.marginPct,g.readyToBill,
           g.overdueAmount,g.oldestOverdueDays,g.weightedOverdueDays];})},
     {name:"مراحل الفوترة",headers:["كود المشروع","المشروع","العميل","المرحلة","الموعد",
-      "المبلغ","الحالة","الحالة المشتقة"],
+      "المبلغ","الحالة","الحالة الفعلية"],
       rows:milestones.map(function(m){ var p=byId[m.projectId]||{};
-        return [p.code||"",p.name||"",p.client||"",m.title,m.due,Number(m.amount),
+        return [p.code||"",p.name||"",p.client||"",m.title,excelDate(m.due),Number(m.amount),
           m.status,milestoneState(m,asOfISO)]; })},
-    {name:"موازنة مقابل فعلي",headers:["الكود","المشروع","العميل","العقد","موازنة التكلفة",
-      "التكلفة الفعلية","متبقي الموازنة","استهلاك الموازنة %","ساعات الموازنة",
-      "ساعات فعلية","إنجاز %","تكلفة متوقعة","هامش متوقع","حالة الموازنة"],
+    {name:"التكلفة المخططة مقابل الفعلية",headers:["الكود","المشروع","العميل","العقد","التكلفة المخططة في الموازنة",
+      "التكلفة الفعلية","متبقي التكلفة المخططة","نسبة الصرف من التكلفة المخططة %","الساعات المخططة في الموازنة",
+      "الساعات الفعلية","نسبة الإنجاز التقديرية %","تكلفة متوقعة","هامش متوقع","حالة التكلفة المخططة"],
       rows:state.projects.map(function(p){ var s=st.byProject[p.id];
         return [p.code,p.name,p.client,s.contract,s.budgetCost,s.cost,
           s.budgetRemaining,s.budgetUsedPct,s.budgetHours,s.totalHours,
           s.completionPct,s.forecastCost,s.forecastMargin,s.budgetState]; })},
     {name:"متابعة التحصيل",headers:["رقم الفاتورة","كود المشروع","العميل","الاستحقاق",
       "المتبقي","أيام التأخير","مسؤول المتابعة","الخطوة التالية","وعد السداد",
-      "وعد مكسور؟","ملاحظة"],
+      "هل فات وعد السداد؟","ملاحظة"],
       rows:collectionFollowUps(state.projects,state.invoices,asOfISO)
         .map(function(x){return [x.invoice.number,x.project.code,x.project.client,
-          x.invoice.due,x.balance,x.overdueDays,x.invoice.followOwner||"",
-          x.invoice.nextActionDate||"",x.invoice.promiseDate||"",
+          excelDate(x.invoice.due),x.balance,x.overdueDays,x.invoice.followOwner||"",
+          excelDate(x.invoice.nextActionDate),excelDate(x.invoice.promiseDate),
           x.promiseBroken?"نعم":"لا",x.invoice.followNote||""]; })}
   ];
   var out='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
   out+='<Styles><Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#FFFFFF"/><Interior ss:Color="#3D1A44" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center"/></Style>'
     +'<Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#55245F" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:WrapText="1"/></Style>'
     +'<Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>'
+    +'<Style ss:ID="date"><NumberFormat ss:Format="dd/mm/yyyy"/></Style>'
     +'<Style ss:ID="band"><Interior ss:Color="#F6ECD7" ss:Pattern="Solid"/></Style></Styles>';
   sheets.forEach(function(sh){
     out+='<Worksheet ss:Name="'+xmlEsc(sh.name)+'"><Table>';
     sh.headers.forEach(function(hd,ci){ var w=Math.max(String(hd).length,13);
-      sh.rows.forEach(function(r){ w=Math.max(w,Math.min(String(r[ci]==null?"":r[ci]).length,40)); });
+      sh.rows.forEach(function(r){ var v=r[ci];
+        w=Math.max(w,Math.min(v&&v.__excelDate?11:String(v==null?"":v).length,40)); });
       out+='<Column ss:Width="'+(w*7.5)+'"/>'; });
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(sh.headers.length-1)+'" ss:StyleID="title"><Data ss:Type="String">'
-      +xmlEsc("ProjectLedger — "+sh.name+" — حتى "+asOfISO)+'</Data></Cell></Row>';
+      +xmlEsc("ProjectLedger — "+sh.name+" — حتى "+fmtDateDMY(asOfISO))+'</Data></Cell></Row>';
     out+='<Row>'+sh.headers.map(function(hd){return '<Cell ss:StyleID="head"><Data ss:Type="String">'+xmlEsc(hd)+'</Data></Cell>';}).join("")+'</Row>';
     sh.rows.forEach(function(r,ri){ out+='<Row>'+r.map(function(v){
+      if(v&&v.__excelDate)
+        return '<Cell ss:StyleID="date"><Data ss:Type="DateTime">'+v.__excelDate+'T00:00:00.000</Data></Cell>';
       return typeof v==="number"
         ? '<Cell ss:StyleID="num"><Data ss:Type="Number">'+v+'</Data></Cell>'
         : '<Cell'+(ri%2?' ss:StyleID="band"':"")+'><Data ss:Type="String">'+xmlEsc(v)+'</Data></Cell>';
@@ -1271,29 +1340,29 @@ function ioMsg(text,isErr){ var el=$("ioMsg"); if(el){ el.textContent=text||"";
   el.className="muted msg"+(isErr?" err":""); } }
 function render(){
   var modeText=state.mode==="sample"
-    ? "وضع التجربة: بيانات SAMPLE مُعلَّمة — امسحها قبل إدخال بياناتك الفعلية"
-    : (state.projects.length? "بياناتك الفعلية محفوظة في هذا المتصفح فقط — نزّل نسخة JSON بانتظام"
-       : "بداية فارغة: أدخل مشروعك الأول أو استورد Excel/CSV أو جرّب SAMPLE");
+    ? "أنت الآن في وضع التجربة ببيانات SAMPLE. امسحها قبل إدخال بياناتك الفعلية."
+    : (state.projects.length? "بياناتك الفعلية محفوظة في هذا المتصفح فقط. نزل تنزيل نسخة احتياطية JSON بانتظام."
+       : "التطبيق فارغ الآن. أدخل مشروعك الأول، أو استورد ملف Excel أو CSV، أو جرب بيانات SAMPLE.");
   if($("modeBar")) $("modeBar").textContent=modeText;
   var f=filtered(), st=computeState(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones), t=st.totals;
-  $("kpiScope").textContent="— "+t.projectCount+" مشروع ضمن الفلاتر · كما في "+f.asOf;
+  $("kpiScope").textContent="— "+t.projectCount+" مشروع ضمن الفلاتر · حتى تاريخ "+fmtDateDMY(f.asOf);
   var kpis=[
-    ["قيمة العقود",fmt(t.contract),"متبقي للفوترة "+fmt(t.remainingToBill)],
+    ["قيمة العقود",fmt(t.contract),"المتبقي من العقد ولم تصدر به فاتورة: "+fmt(t.remainingToBill)],
     ["المفوتر",fmt(t.billed),t.invoiceCount+" فاتورة"],
-    ["المحصّل",fmt(t.collected),t.billed?fmt(t.collected/t.billed*100)+"% من المفوتر":"—"],
-    ["الذمم المدينة AR",fmt(t.ar),"متأخر "+fmt(t.overdueAmount)+" ("+t.overdueCount+")"],
-    ["WIP غير مفوتر",fmt(t.wip),"مكتسبة "+fmt(t.earned)+" · زيادة فوترة "+fmt(t.overbilled)],
-    ["مقدم محتجز",fmt(t.retainerHeld),"مستلم "+fmt(t.retainerReceived)+" · مطبق "+fmt(t.retainerApplied)],
-    ["ساعات قابلة للفوترة",fmt0(t.billableHours)+" س","قيمتها "+fmt(t.billableValue)],
-    ["نسبة الاستغلال",fmt(t.utilization)+"%","إجمالي "+fmt0(t.totalHours)+" ساعة"],
-    ["هامش المشاريع",fmt(t.marginPct)+"%","قيمة الهامش "+fmt(t.margin)+" · تكلفة "+fmt(t.cost)],
-    ["جاهز للفوترة من مراحل",fmt(t.msReady),"مراحل متأخرة "+fmt(t.msOverdue)+" ("+t.msOverdueCount+") · قريبة "+fmt(t.msDueSoon)],
-    ["موازنة مقابل فعلي",t.budgetCost?fmt(t.budgetedCost/t.budgetCost*100)+"%":"—",
-     "موازنة "+fmt(t.budgetCost)+" · متبقي "+fmt(t.budgetRemaining)+" · هامش متوقع "+fmt(t.forecastMargin)],
+    ["المحصل",fmt(t.collected),t.billed?fmt(t.collected/t.billed*100)+"% من مبلغ الفواتير الصادرة":"—"],
+    ["المستحق على العملاء",fmt(t.ar),"متأخر "+fmt(t.overdueAmount)+" ("+t.overdueCount+")"],
+    ["عمل منفذ لم تصدر به فاتورة",fmt(t.wip),"قيمة العمل المنفذ "+fmt(t.earned)+"، وفواتير صادرة زيادة على العمل المنفذ "+fmt(t.overbilled)],
+    ["متبقي الدفعة المقدمة",fmt(t.retainerHeld),"مستلم "+fmt(t.retainerReceived)+" · مطبق "+fmt(t.retainerApplied)],
+    ["ساعات قابلة للفوترة",fmt0(t.billableHours)+" س","قيمة هذه الساعات "+fmt(t.billableValue)],
+    ["نسبة الساعات القابلة للفوترة",fmt(t.utilization)+"%","إجمالي "+fmt0(t.totalHours)+" ساعة"],
+    ["هامش المشاريع",fmt(t.marginPct)+"%","قيمة هامش الربح "+fmt(t.margin)+" · تكلفة "+fmt(t.cost)],
+    ["الجاهز للفوترة من المراحل المنجزة",fmt(t.msReady),"مراحل متأخرة "+fmt(t.msOverdue)+" ("+t.msOverdueCount+") · قريبة "+fmt(t.msDueSoon)],
+    ["التكلفة المخططة مقابل الفعلية",t.budgetCost?fmt(t.budgetedCost/t.budgetCost*100)+"%":"—",
+     "التكلفة المخططة "+fmt(t.budgetCost)+" · متبقي "+fmt(t.budgetRemaining)+"، والهامش المتوقع "+fmt(t.forecastMargin)],
     ["متابعة تحصيل",String(collectionFollowUps(f.projects,f.invoices,f.asOf)
         .filter(function(x){return x.promiseBroken||x.followDue;}).length),
-     "وعد مكسور "+collectionFollowUps(f.projects,f.invoices,f.asOf)
-        .filter(function(x){return x.promiseBroken;}).length+" · خطوة مستحقة "+
+     "وعود سداد فاتت: "+collectionFollowUps(f.projects,f.invoices,f.asOf)
+        .filter(function(x){return x.promiseBroken;}).length+"، وخطوات متابعة مستحقة: "+
         collectionFollowUps(f.projects,f.invoices,f.asOf)
         .filter(function(x){return x.followDue;}).length]
   ];
@@ -1306,13 +1375,13 @@ function render(){
   $("chartMargin").innerHTML=rows.slice().sort(function(a,b){return b.margin-a.margin;})
     .map(function(s){ return barRow(s.project.code+" "+s.project.name,s.margin,maxMargin,
       s.margin<0?"neg":(s.marginPct<15&&s.billed>0?"warn":"good"),
-      " ("+fmt(s.marginPct)+"%)"); }).join("")||'<p class="muted">لا مشاريع ضمن الفلاتر.</p>';
+      " ("+fmt(s.marginPct)+"%)"); }).join("")||'<p class="muted">لا توجد مشاريع مطابقة للفلاتر الحالية.</p>';
 
   var maxAge=Math.max.apply(null,BUCKETS.map(function(b){return st.aging[b];}).concat([1]));
   $("chartAging").innerHTML=BUCKETS.map(function(b,i){
     return barRow(b+" ("+st.agingCount[b]+" فاتورة)",st.aging[b],maxAge,
       i===0?"good":(i<3?"warn":"neg")); }).join("");
-  $("agingNote").textContent="أرصدة متبقية فقط حتى "+f.asOf+" · إجمالي AR "+fmt(t.ar)+" ج.";
+  $("agingNote").textContent="الأرصدة المتبقية فقط حتى "+fmtDateDMY(f.asOf)+" · إجمالي AR "+fmt(t.ar)+" ج.";
 
   var top=rows.filter(function(s){return s.billed>0;})
     .sort(function(a,b){return b.billed-a.billed;}).slice(0,8);
@@ -1320,48 +1389,48 @@ function render(){
   $("chartBilled").innerHTML=top.map(function(s){
     return '<div class="pair"><div class="lbl">'+esc(s.project.code+" "+s.project.name)+'</div>'+
       barRow("مفوتر",s.billed,maxB,"")+
-      barRow("محصّل",s.collected,maxB,"good")+'</div>'; }).join("")||
-      '<p class="muted">لا فوترة ضمن الفلاتر.</p>';
+      barRow("محصل",s.collected,maxB,"good")+'</div>'; }).join("")||
+      '<p class="muted">لا توجد فواتير مطابقة للفلاتر الحالية.</p>';
 
   var alerts=[];
-  if(t.overdueCount) alerts.push(["bad","فواتير متأخرة: "+t.overdueCount+
-    " بقيمة متبقية "+fmt(t.overdueAmount)+" ج — راجع أعمار الذمم وابدأ بالأقدم."]);
+  if(t.overdueCount) alerts.push(["bad","يوجد فواتير متأخرة: "+t.overdueCount+
+    "، والمبلغ المتبقي منها "+fmt(t.overdueAmount)+" ج. راجع المبالغ المستحقة وابدأ بالأقدم."]);
   rows.forEach(function(s){
-    if(s.billed>0&&s.marginPct<15) alerts.push(["warn","هامش منخفض: "+s.project.code+" "+
+    if(s.billed>0&&s.marginPct<15) alerts.push(["warn","هامش الربح منخفض في مشروع "+s.project.code+" "+
       s.project.name+" بهامش "+fmt(s.marginPct)+"% ("+fmt(s.margin)+" ج)."]);
-    if(s.contract>0&&s.wip>s.contract*0.25) alerts.push(["warn","WIP مرتفع: "+s.project.code+
-      " غير مفوتر "+fmt(s.wip)+" ج (أكثر من 25% من العقد) — فوتر المرحلة المنجزة."]);
-    if(s.retainerReceived>0&&s.retainerHeld<=0) alerts.push(["warn","المقدم استُهلك بالكامل: "+
+    if(s.contract>0&&s.wip>s.contract*0.25) alerts.push(["warn","عمل منفذ كثير لم تصدر به فاتورة في مشروع "+s.project.code+
+      "، وقيمته "+fmt(s.wip)+" ج، أي أكثر من 25% من قيمة العقد. أصدر فاتورة بالمرحلة المنجزة."]);
+    if(s.retainerReceived>0&&s.retainerHeld<=0) alerts.push(["warn","تم خصم الدفعة المقدمة بالكامل في مشروع "+
       s.project.code+" "+s.project.name+" (مستلم "+fmt(s.retainerReceived)+" ج)."]);
     else if(s.retainerReceived>0&&s.retainerApplied/s.retainerReceived>=0.9)
-      alerts.push(["warn","المقدم شارف على الاستهلاك: "+s.project.code+" متبقي "+
+      alerts.push(["warn","قاربت الدفعة المقدمة على الانتهاء في مشروع "+s.project.code+" متبقي "+
         fmt(s.retainerHeld)+" ج فقط."]);
   });
   rows.forEach(function(s){
-    if(s.budgetState==="تجاوز") alerts.push(["bad","تجاوز موازنة: "+s.project.code+" "+
-      s.project.name+" فعلي "+fmt(s.cost)+" مقابل موازنة "+fmt(s.budgetCost)+" ج."]);
-    else if(s.budgetState==="في خطر") alerts.push(["warn","موازنة في خطر: "+s.project.code+
-      " متوقع إتمام "+fmt(s.forecastCost)+" أعلى من الموازنة "+fmt(s.budgetCost)+" ج."]);
-    else if(s.budgetState==="قريب من السقف") alerts.push(["warn","اقتراب سقف الموازنة: "+
-      s.project.code+" استهلك "+fmt(s.budgetUsedPct)+"% من الموازنة."]);
-    if(s.msOverdueCount) alerts.push(["bad","مراحل متأخرة: "+s.project.code+" "+
+    if(s.budgetState==="تجاوز") alerts.push(["bad","تجاوزت التكلفة الفعلية التكلفة المخططة في مشروع "+s.project.code+" "+
+      s.project.name+"، الفعلي "+fmt(s.cost)+" مقابل التكلفة المخططة "+fmt(s.budgetCost)+" ج."]);
+    else if(s.budgetState==="في خطر") alerts.push(["warn","التكلفة المخططة في خطر: "+s.project.code+
+      "، والمتوقع عند الإتمام "+fmt(s.forecastCost)+" أعلى من التكلفة المخططة "+fmt(s.budgetCost)+" ج."]);
+    else if(s.budgetState==="قريب من السقف") alerts.push(["warn","اقتربت التكلفة من حد المخطط في مشروع "+
+      s.project.code+"، فقد تم صرف "+fmt(s.budgetUsedPct)+"% من التكلفة المخططة."]);
+    if(s.msOverdueCount) alerts.push(["bad","مراحل فات موعدها في مشروع "+s.project.code+" "+
       s.msOverdueCount+" مرحلة بقيمة "+fmt(s.msOverdue)+" ج."]);
-    if(s.msReady>0) alerts.push(["warn","جاهز للفوترة: "+s.project.code+" مراحل منجزة "+
-      fmt(s.msReady)+" ج لم تفوتر بعد."]);
-    if(s.msDueSoon>0) alerts.push(["warn","مراحل قريبة خلال 14 يومًا: "+s.project.code+
+    if(s.msReady>0) alerts.push(["warn","المراحل منجزة جاهزة للفوترة في مشروع "+s.project.code+"، وقيمتها "+
+      fmt(s.msReady)+" ج ولم تصدر بها فاتورة بعد."]);
+    if(s.msDueSoon>0) alerts.push(["warn","مراحل موعدها خلال 14 يوما في مشروع "+s.project.code+
       " بقيمة "+fmt(s.msDueSoon)+" ج."]);
   });
   collectionFollowUps(f.projects,f.invoices,f.asOf).forEach(function(x){
-    if(x.promiseBroken) alerts.push(["bad","وعد سداد مكسور: فاتورة "+x.invoice.number+
-      " ("+x.project.client+") متبقي "+fmt(x.balance)+" ج، الوعد كان "+x.invoice.promiseDate+"."]);
-    else if(x.followDue) alerts.push(["warn","خطوة متابعة مستحقة: فاتورة "+x.invoice.number+
+    if(x.promiseBroken) alerts.push(["bad","فات وعد السداد لفاتورة "+x.invoice.number+
+      " ("+x.project.client+") متبقي "+fmt(x.balance)+" ج، وكان وعد السداد في "+fmtDateDMY(x.invoice.promiseDate)+"."]);
+    else if(x.followDue) alerts.push(["warn","حان موعد خطوة متابعة لفاتورة "+x.invoice.number+
       " متبقي "+fmt(x.balance)+" ج"+(x.invoice.followOwner?" — المسؤول "+x.invoice.followOwner:"")+"."]);
   });
   wipAging(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones).forEach(function(x){
-    if(x.ageDays>60) alerts.push(["warn","WIP قديم: "+x.project.code+" غير مفوتر "+
-      fmt(x.wip)+" ج وأقدم قيد قابل منذ "+x.ageDays+" يومًا ("+x.oldest+")."]);
+    if(x.ageDays>60) alerts.push(["warn","عمل منفذ قديم لم تصدر به فاتورة في مشروع "+x.project.code+"، وقيمته "+
+      fmt(x.wip)+" ج، وأقدم ساعات قابلة للفوترة منذ "+x.ageDays+" يوم ("+fmtDateDMY(x.oldest)+")."]);
   });
-  if(!alerts.length) alerts.push(["ok","لا تنبيهات ضمن الفلاتر الحالية."]);
+  if(!alerts.length) alerts.push(["ok","لا توجد تنبيهات حسب الفلاتر الحالية."]);
   $("alerts").innerHTML=alerts.slice(0,18).map(function(a){
     return '<div class="alert '+a[0]+'">'+esc(a[1])+'</div>'; }).join("");
 
@@ -1372,11 +1441,11 @@ function render(){
         '</div><div class="v '+(zero?"zero":"nonzero")+'">'+fmt(c.value)+'</div></div>';
     }).join("");
 
-  var pillCls={"جارٍ":"run","مكتمل":"done","متوقف":"stop","مقترح":"prop"};
+  var pillCls={"قيد التنفيذ":"run","مكتمل":"done","متوقف":"stop","مقترح":"prop"};
   $("projectsTable").innerHTML="<thead><tr><th>الكود</th><th>المشروع / العميل</th><th>النوع</th>"+
-    "<th>الحالة</th><th class='num'>العقد</th><th class='num'>مفوتر</th><th class='num'>محصّل</th>"+
-    "<th class='num'>AR</th><th class='num'>WIP</th><th class='num'>مقدم محتجز</th>"+
-    "<th class='num'>ساعات قابلة</th><th class='num'>هامش</th><th class='num'>هامش %</th>"+
+    "<th>الحالة</th><th class='num'>العقد</th><th class='num'>مفوتر</th><th class='num'>محصل</th>"+
+    "<th class='num'>AR</th><th class='num'>WIP</th><th class='num'>متبقي الدفعة المقدمة</th>"+
+    "<th class='num'>ساعات قابلة للفوترة</th><th class='num'>هامش</th><th class='num'>هامش %</th>"+
     "<th class='no-print'>إجراءات</th></tr></thead><tbody>"+
     rows.map(function(s){ var p=s.project;
       return "<tr><td>"+esc(p.code)+"</td><td><b>"+esc(p.name)+"</b><br><span class='muted'>"+
@@ -1393,14 +1462,14 @@ function render(){
 
   var stCls={"مسددة":"paid","متأخرة":"over","جزئية":"part","مفتوحة":"open"};
   $("invoicesTable").innerHTML="<thead><tr><th>الفاتورة</th><th>المشروع / العميل</th>"+
-    "<th>الإصدار</th><th>الاستحقاق</th><th class='num'>المبلغ</th><th class='num'>محصّل</th>"+
+    "<th>الإصدار</th><th>الاستحقاق</th><th class='num'>المبلغ</th><th class='num'>محصل</th>"+
     "<th class='num'>المتبقي</th><th>فئة العمر</th><th>الحالة</th><th class='no-print'>إجراءات</th></tr></thead><tbody>"+
     f.invoices.slice().sort(function(a,b){return a.due<b.due?-1:1;}).map(function(inv){
       var p=projectById(inv.projectId)||{code:"?",name:"?",client:"?"};
       var status=invoiceStatus(inv,f.asOf), bal=invoiceBalance(inv);
       return "<tr><td>"+esc(inv.number)+"</td><td><b>"+esc(p.code+" "+p.name)+
-        "</b><br><span class='muted'>"+esc(p.client)+"</span></td><td>"+esc(inv.issue)+
-        "</td><td>"+esc(inv.due)+"</td><td class='num'>"+fmt(inv.amount)+
+        "</b><br><span class='muted'>"+esc(p.client)+"</span></td><td>"+esc(fmtDateDMY(inv.issue))+
+        "</td><td>"+esc(fmtDateDMY(inv.due))+"</td><td class='num'>"+fmt(inv.amount)+
         "</td><td class='num'>"+fmt(inv.collected)+"</td><td class='num'>"+fmt(bal)+
         "</td><td>"+(bal>0?esc(agingBucket(inv.due,f.asOf)):"—")+
         "</td><td><span class='pill "+stCls[status]+"'>"+status+"</span></td>"+
@@ -1409,11 +1478,11 @@ function render(){
         esc(inv.id)+"'>حذف</button></td></tr>"; }).join("")+"</tbody>";
 
   $("timeTable").innerHTML="<thead><tr><th>التاريخ</th><th>المشروع</th><th>المهمة</th>"+
-    "<th>المنفذ</th><th class='num'>ساعات</th><th>قابلة؟</th><th class='num'>قيمة فوترة</th>"+
+    "<th>المنفذ</th><th class='num'>ساعات</th><th>قابلة للفوترة؟</th><th class='num'>قيمة فوترة</th>"+
     "<th class='num'>تكلفة</th><th class='no-print'>إجراءات</th></tr></thead><tbody>"+
     f.timeEntries.slice().sort(function(a,b){return a.date<b.date?1:-1;}).map(function(te){
       var p=projectById(te.projectId)||{code:"?",name:"?"};
-      return "<tr><td>"+esc(te.date)+"</td><td>"+esc(p.code+" "+p.name)+"</td><td>"+
+      return "<tr><td>"+esc(fmtDateDMY(te.date))+"</td><td>"+esc(p.code+" "+p.name)+"</td><td>"+
         esc(te.task)+"</td><td>"+esc(te.person)+"</td><td class='num'>"+fmt(te.hours)+
         "</td><td>"+(te.billable==="yes"?"نعم":"لا")+"</td><td class='num'>"+
         fmt(te.billable==="yes"?te.hours*te.rate:0)+"</td><td class='num'>"+
@@ -1423,9 +1492,9 @@ function render(){
         esc(te.id)+"'>حذف</button></td></tr>"; }).join("")+"</tbody>";
   var bsCls={"تجاوز":"over","في خطر":"part","قريب من السقف":"part","ضمن الموازنة":"paid","بلا موازنة":"open"};
   $("budgetTable").innerHTML="<thead><tr><th>المشروع</th><th class='num'>العقد</th>"+
-    "<th class='num'>موازنة تكلفة</th><th class='num'>فعلي</th><th class='num'>متبقي</th>"+
+    "<th class='num'>التكلفة المخططة تكلفة</th><th class='num'>فعلي</th><th class='num'>متبقي</th>"+
     "<th class='num'>استهلاك %</th><th class='num'>ساعات موازنة/فعلي</th>"+
-    "<th class='num'>إنجاز %</th><th class='num'>تكلفة متوقعة</th>"+
+    "<th class='num'>نسبة الإنجاز التقديرية %</th><th class='num'>تكلفة متوقعة</th>"+
     "<th class='num'>هامش متوقع</th><th>الحالة</th></tr></thead><tbody>"+
     (rows.length?rows.map(function(s){ var p=s.project;
       return "<tr><td><b>"+esc(p.code+" "+p.name)+"</b><br><span class='muted'>"+esc(p.client)+
@@ -1436,20 +1505,20 @@ function render(){
         fmt(s.completionPct)+"%</td><td class='num'>"+fmt(s.forecastCost)+
         "</td><td class='num'>"+fmt(s.forecastMargin)+"</td><td><span class='pill "+
         (bsCls[s.budgetState]||"open")+"'>"+esc(s.budgetState)+"</span></td></tr>"; }).join("")
-      :"<tr><td colspan='11'>لا مشاريع ضمن الفلاتر.</td></tr>")+"</tbody>";
+      :"<tr><td colspan='11'>لا توجد مشاريع مطابقة للفلاتر الحالية.</td></tr>")+"</tbody>";
 
   var wa=wipAging(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones);
   $("wipAge").innerHTML=wa.length?wa.slice(0,8).map(function(x){
-      return barRow(x.project.code+" "+x.project.name+" — أقدم قيد "+x.oldest,
+      return barRow(x.project.code+" "+x.project.name+" — أقدم قيد في "+fmtDateDMY(x.oldest),
         x.wip,Math.max.apply(null,wa.map(function(y){return y.wip;}).concat([1])),
         x.ageDays>60?"neg":(x.ageDays>30?"warn":"good")," ("+x.ageDays+" يوم)"); }).join("")
-    :'<p class="muted">لا WIP غير مفوتر ضمن الفلاتر.</p>';
+    :'<p class="muted">لا عمل منفذ لم تصدر به فاتورة ضمن الفلاتر.</p>';
 
   var clients=clientStatements(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones);
   $("clientTable").innerHTML="<thead><tr><th>العميل</th><th class='num'>مشاريع</th>"+
     "<th class='num'>مفوتر</th><th class='num'>AR</th><th class='num'>هامش</th>"+
-    "<th class='num'>هامش %</th><th class='num'>جاهز للفوترة</th>"+
-    "<th class='num'>أقدم تأخير</th><th class='num'>تأخير مرجح</th></tr></thead><tbody>"+
+    "<th class='num'>هامش %</th><th class='num'>الجاهز للفوترة</th>"+
+    "<th class='num'>أقدم تأخير (يوم)</th><th class='num'>متوسط التأخير المرجح</th></tr></thead><tbody>"+
     (clients.length?clients.map(function(g){
       return "<tr><td><b>"+esc(g.client)+"</b>"+(g.clientCode?"<br><span class='muted'>"+
         esc(g.clientCode)+"</span>":"")+"</td><td class='num'>"+g.projects+
@@ -1458,25 +1527,25 @@ function render(){
         "%</td><td class='num'>"+fmt(g.readyToBill)+"</td><td class='num'>"+
         g.oldestOverdueDays+" يوم</td><td class='num'>"+fmt(g.weightedOverdueDays)+
         " يوم</td></tr>"; }).join("")
-      :"<tr><td colspan='9'>لا عملاء ضمن الفلاتر.</td></tr>")+"</tbody>";
+      :"<tr><td colspan='9'>لا يوجد عملاء مطابقون للفلاتر الحالية.</td></tr>")+"</tbody>";
 
   var msCls={"متأخرة":"over","جاهزة للفوترة":"part","قريبة":"part","مفوترة":"paid","مخططة":"open","ملغاة":"stop"};
   $("milestonesTable").innerHTML="<thead><tr><th>المشروع / العميل</th><th>المرحلة</th>"+
-    "<th>الموعد</th><th class='num'>المبلغ</th><th>الحالة</th><th>مشتقة</th>"+
+    "<th>الموعد</th><th class='num'>المبلغ</th><th>الحالة</th><th>الحالة الفعلية</th>"+
     "<th class='no-print'>إجراءات</th></tr></thead><tbody>"+
     ((f.milestones||[]).length?f.milestones.slice()
       .sort(function(a,b){return a.due<b.due?-1:1;}).map(function(m){
         var p=projectById(m.projectId)||{code:"?",name:"?",client:"?"};
         var derived=milestoneState(m,f.asOf);
         return "<tr><td><b>"+esc(p.code+" "+p.name)+"</b><br><span class='muted'>"+
-          esc(p.client)+"</span></td><td>"+esc(m.title)+"</td><td>"+esc(m.due)+
+          esc(p.client)+"</span></td><td>"+esc(m.title)+"</td><td>"+esc(fmtDateDMY(m.due))+
           "</td><td class='num'>"+fmt(m.amount)+"</td><td>"+esc(m.status)+
           "</td><td><span class='pill "+(msCls[derived]||"open")+"'>"+esc(derived)+
           "</span></td><td class='no-print'><button type='button' class='small ghost' "+
           "data-edit-milestone='"+esc(m.id)+"'>تعديل</button> "+
           "<button type='button' class='small danger' data-del-milestone='"+
           esc(m.id)+"'>حذف</button></td></tr>"; }).join("")
-      :"<tr><td colspan='7'>لا مراحل بعد — أضف مرحلة فوترة من النموذج أعلاه.</td></tr>")+"</tbody>";
+      :"<tr><td colspan='7'>لا توجد مراحل بعد. أضف مرحلة فوترة من النموذج في الأعلى.</td></tr>")+"</tbody>";
 
   var fu=collectionFollowUps(f.projects,f.invoices,f.asOf);
   $("followTable").innerHTML="<thead><tr><th>الفاتورة</th><th>العميل / المشروع</th>"+
@@ -1487,11 +1556,11 @@ function render(){
         "</b><br><span class='muted'>"+esc(x.project.code+" "+x.project.name)+
         "</span></td><td class='num'>"+fmt(x.balance)+"</td><td class='num'>"+
         x.overdueDays+" يوم</td><td>"+esc(x.invoice.followOwner||"—")+"</td><td>"+
-        esc(x.invoice.nextActionDate||"—")+"</td><td>"+esc(x.invoice.promiseDate||"—")+
+        esc(fmtDateDMY(x.invoice.nextActionDate)||"—")+"</td><td>"+esc(fmtDateDMY(x.invoice.promiseDate)||"—")+
         "</td><td><span class='pill "+(x.promiseBroken?"over":(x.followDue?"part":"open"))+"'>"+
         (x.promiseBroken?"وعد مكسور":(x.followDue?"خطوة مستحقة":"مجدولة"))+
         "</span></td><td>"+esc(x.invoice.followNote||"")+"</td></tr>"; }).join("")
-      :"<tr><td colspan='9'>لا متابعات تحصيل مسجلة على فواتير مفتوحة.</td></tr>")+"</tbody>";
+      :"<tr><td colspan='9'>لا توجد متابعات تحصيل مسجلة على فواتير مفتوحة.</td></tr>")+"</tbody>";
   bindRowButtons();
 }
 function fillSelect(sel,values,allLabel){
@@ -1529,7 +1598,7 @@ function bindRowButtons(){
       $("projectForm").scrollIntoView({behavior:"smooth"}); }; });
   document.querySelectorAll("[data-del-project]").forEach(function(b){
     b.onclick=function(){ var id=b.getAttribute("data-del-project");
-      if(!confirm("حذف المشروع وفواتيره وساعاته ومراحله؟"))return;
+      if(!confirm("هل تريد حذف هذا المشروع وكل فواتيره وساعاته ومراحله؟ لا يمكن التراجع عن الحذف."))return;
       state.projects=state.projects.filter(function(p){return p.id!==id;});
       state.invoices=state.invoices.filter(function(i){return i.projectId!==id;});
       state.timeEntries=state.timeEntries.filter(function(t){return t.projectId!==id;});
@@ -1585,8 +1654,8 @@ $("projectForm").addEventListener("submit",function(e){ e.preventDefault();
     directCosts:num("pDirect"),start:$("pStart").value,end:$("pEnd").value,
     budgetCost:num("pBudgetCost"),budgetHours:num("pBudgetHours")};
   var v=validateProject(p,state.projects,p.id);
-  if(v.errors.length){ alert("لا يمكن الحفظ:\n"+v.errors.join("\n")); return; }
-  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nحفظ رغم ذلك؟")) return;
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
   var ix=state.projects.findIndex(function(x){return x.id===p.id;});
   if(ix>=0) state.projects[ix]=p; else state.projects.push(p);
   if(state.mode!=="sample") state.mode="real";
@@ -1600,8 +1669,8 @@ $("invoiceForm").addEventListener("submit",function(e){ e.preventDefault();
     followOwner:$("iOwner").value.trim(),nextActionDate:$("iNext").value,
     promiseDate:$("iPromise").value,followNote:$("iNote").value.trim()};
   var v=validateInvoice(inv,state.projects,state.invoices,inv.id);
-  if(v.errors.length){ alert("لا يمكن الحفظ:\n"+v.errors.join("\n")); return; }
-  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nحفظ رغم ذلك؟")) return;
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
   var ix=state.invoices.findIndex(function(x){return x.id===inv.id;});
   if(ix>=0) state.invoices[ix]=inv; else state.invoices.push(inv);
   if(state.mode!=="sample") state.mode="real";
@@ -1613,8 +1682,8 @@ $("timeForm").addEventListener("submit",function(e){ e.preventDefault();
     task:$("tTask").value.trim(),person:$("tPerson").value.trim(),hours:num("tHours"),
     billable:$("tBillable").value,rate:num("tRate"),costRate:num("tCostRate")};
   var v=validateTimeEntry(te,state.projects);
-  if(v.errors.length){ alert("لا يمكن الحفظ:\n"+v.errors.join("\n")); return; }
-  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nحفظ رغم ذلك؟")) return;
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
   var ix=state.timeEntries.findIndex(function(x){return x.id===te.id;});
   if(ix>=0) state.timeEntries[ix]=te; else state.timeEntries.push(te);
   if(state.mode!=="sample") state.mode="real";
@@ -1626,8 +1695,8 @@ $("milestoneForm").addEventListener("submit",function(e){ e.preventDefault();
     title:$("mTitle").value.trim(),due:$("mDue").value,
     amount:num("mAmount"),status:$("mStatus").value};
   var v=validateMilestone(m,state.projects,state.milestones,m.id);
-  if(v.errors.length){ alert("لا يمكن الحفظ:\n"+v.errors.join("\n")); return; }
-  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nحفظ رغم ذلك؟")) return;
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
   var ix=(state.milestones||[]).findIndex(function(x){return x.id===m.id;});
   if(ix>=0) state.milestones[ix]=m; else state.milestones.push(m);
   if(state.mode!=="sample") state.mode="real";
@@ -1652,7 +1721,7 @@ $("btnExportProjects").onclick=function(){
     "retainer_received","retainer_applied","direct_costs","budget_cost","budget_hours","start","end"];
   var lines=[head.join(",")].concat(state.projects.map(function(p){
     return [p.code,p.name,p.client,p.clientCode||"",p.type,p.status,p.contractValue,p.hourlyRate,
-      p.retainerReceived,p.retainerApplied,p.directCosts,p.budgetCost||0,p.budgetHours||0,p.start,p.end]
+      p.retainerReceived,p.retainerApplied,p.directCosts,p.budgetCost||0,p.budgetHours||0,fmtDateDMY(p.start),fmtDateDMY(p.end)]
       .map(csvCell).join(","); }));
   download("projects.csv",lines.join("\n")); };
 $("btnExportInvoices").onclick=function(){
@@ -1660,22 +1729,22 @@ $("btnExportInvoices").onclick=function(){
     "follow_owner","next_action_date","promise_date","follow_note"];
   var lines=[head.join(",")].concat(state.invoices.map(function(inv){
     var p=projectById(inv.projectId)||{};
-    return [inv.number,p.code||"",p.client||"",inv.issue,inv.due,inv.amount,
-      inv.collected,invoiceBalance(inv),inv.followOwner||"",inv.nextActionDate||"",
-      inv.promiseDate||"",inv.followNote||""].map(csvCell).join(","); }));
+    return [inv.number,p.code||"",p.client||"",fmtDateDMY(inv.issue),fmtDateDMY(inv.due),inv.amount,
+      inv.collected,invoiceBalance(inv),inv.followOwner||"",fmtDateDMY(inv.nextActionDate),
+      fmtDateDMY(inv.promiseDate),inv.followNote||""].map(csvCell).join(","); }));
   download("invoices.csv",lines.join("\n")); };
 $("btnExportTime").onclick=function(){
   var head=["project_code","date","task","person","hours","billable","rate","cost_rate"];
   var lines=[head.join(",")].concat(state.timeEntries.map(function(te){
     var p=projectById(te.projectId)||{};
-    return [p.code||"",te.date,te.task,te.person,te.hours,
+    return [p.code||"",fmtDateDMY(te.date),te.task,te.person,te.hours,
       te.billable==="yes"?"yes":"no",te.rate,te.costRate].map(csvCell).join(","); }));
   download("time-entries.csv",lines.join("\n")); };
 $("btnExportMilestones").onclick=function(){
   var head=["project_code","milestone","milestone_due","milestone_amount","milestone_status"];
   var lines=[head.join(",")].concat((state.milestones||[]).map(function(m){
     var p=projectById(m.projectId)||{};
-    return [p.code||"",m.title,m.due,m.amount,m.status].map(csvCell).join(","); }));
+    return [p.code||"",m.title,fmtDateDMY(m.due),m.amount,m.status].map(csvCell).join(","); }));
   download("milestones.csv",lines.join("\n")); };
 function downloadBlob(blob,name){
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
@@ -1686,27 +1755,27 @@ $("btnExportExcel").onclick=function(){
   downloadBlob(new Blob(["\ufeff"+buildExcelXml(state,asOf)],
     {type:"application/vnd.ms-excel;charset=utf-8"}),
     "projectledger-report-"+asOf+".xls");
-  ioMsg("تم تصدير تقرير Excel منسق (ملخص/مشاريع/فواتير/ساعات/أعمار/كشوف عملاء/مراحل/موازنة/متابعة) ✓"); };
+  ioMsg("تم تنزيل تقرير Excel منسق (ملخص/مشاريع/فواتير/ساعات/أعمار/كشوف عملاء/مراحل/موازنة/متابعة) ✓"); };
 $("btnBackup").onclick=function(){
   downloadBlob(new Blob([JSON.stringify(makeBackup(state),null,2)],
     {type:"application/json;charset=utf-8"}),
     "projectledger-backup-"+todayISO()+".json");
-  ioMsg("تم تنزيل نسخة JSON الاحتياطية ✓"); };
+  ioMsg("تم تنزيل النسخة الاحتياطية JSON."); };
 $("btnRestore").onclick=function(){ $("fileRestore").click(); };
 $("fileRestore").addEventListener("change",function(e){
   var file=e.target.files[0]; e.target.value=""; if(!file)return;
   file.text().then(function(text){
     var data; try{ data=JSON.parse(text); }
-    catch(err){ ioMsg("ملف JSON غير صالح.",true); return; }
+    catch(err){ ioMsg("هذا الملف ليس ملف JSON صالحا.",true); return; }
     var res=validateBackup(data);
-    if(!res.ok){ ioMsg("رفض الاستعادة: "+res.errors.join(" · "),true); return; }
+    if(!res.ok){ ioMsg("لم تتم الاستعادة: "+res.errors.join(" · "),true); return; }
     if(!confirm("استعادة "+res.projects.length+" مشروعًا و"+res.invoices.length+
       " فاتورة و"+res.timeEntries.length+" قيد ساعات و"+res.milestones.length+
       " مرحلة واستبدال الحالية؟")) return;
     state={projects:res.projects,invoices:res.invoices,timeEntries:res.timeEntries,
       milestones:res.milestones,asOf:res.asOf||todayISO(),mode:res.mode};
     $("fAsOf").value=state.asOf; save();refreshOptions();render();
-    ioMsg("تمت استعادة النسخة الاحتياطية ✓");
+    ioMsg("تمت استعادة النسخة الاحتياطية بنجاح.");
   }); });
 $("btnGuide").onclick=function(){
   var panel=$("guidePanel"), open=panel.hidden;
@@ -1716,24 +1785,31 @@ $("btnGuide").onclick=function(){
 /* --- import Excel/CSV with preview + numbered errors --- */
 var pendingImport=null;
 function rowsFromSpreadsheetML(text){
-  var doc=new DOMParser().parseFromString(text,"text/xml"), rows=[];
-  doc.querySelectorAll("Row").forEach(function(r){
-    var cells=[];
-    r.querySelectorAll("Cell").forEach(function(c){
-      var idx=c.getAttribute("ss:Index")||c.getAttribute("Index");
-      if(idx) while(cells.length<Number(idx)-1) cells.push("");
-      var d=c.querySelector("Data"); cells.push(d?d.textContent:"");
+  var doc=new DOMParser().parseFromString(text,"text/xml");
+  var sheets=doc.querySelectorAll("Worksheet");
+  if(!sheets.length) throw new Error("الملف لا يحتوي ورقة عمل. احفظه بصيغة xlsx أو CSV ثم حاول مرة أخرى.");
+  return Array.prototype.map.call(sheets,function(ws){
+    var rows=[];
+    ws.querySelectorAll("Row").forEach(function(r){
+      var cells=[];
+      r.querySelectorAll("Cell").forEach(function(c){
+        var idx=c.getAttribute("ss:Index")||c.getAttribute("Index");
+        if(idx) while(cells.length<Number(idx)-1) cells.push("");
+        var d=c.querySelector("Data"); cells.push(d?d.textContent:"");
+        var merge=Number(c.getAttribute("ss:MergeAcross")||c.getAttribute("MergeAcross")||0);
+        for(var k=0;k<merge;k++) cells.push("");
+      });
+      if(cells.some(function(c){return String(c).trim()!=="";})) rows.push(cells);
     });
-    if(cells.some(function(c){return String(c).trim()!=="";})) rows.push(cells);
+    return rows;
   });
-  return [rows];
 }
 function unzipEntries(buf){
   var dv=new DataView(buf), u8=new Uint8Array(buf), entries={};
   var eocd=-1;
   for(var i=u8.length-22;i>=Math.max(0,u8.length-66000);i--)
     if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
-  if(eocd<0) throw new Error("ملف xlsx غير صالح.");
+  if(eocd<0) throw new Error("هذا الملف ليس ملف Excel صالحا بصيغة .xlsx. تأكد من الملف أو احفظه من جديد بصيغة .xlsx أو CSV.");
   var count=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true);
   for(var n=0;n<count;n++){
     if(dv.getUint32(off,true)!==0x02014b50) break;
@@ -1750,7 +1826,7 @@ function unzipEntries(buf){
 function inflateEntry(entry){
   if(entry.method===0) return Promise.resolve(entry.data);
   if(entry.method!==8||typeof DecompressionStream==="undefined")
-    return Promise.reject(new Error("المتصفح لا يدعم فك ضغط xlsx — احفظ الملف CSV أو .xls."));
+    return Promise.reject(new Error("المتصفح لا يستطيع فتح ملف .xlsx. احفظ الملف بصيغة CSV من Excel ثم استورده."));
   return new Response(new Blob([entry.data]).stream()
     .pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()
     .then(function(b){return new Uint8Array(b);});
@@ -1758,8 +1834,9 @@ function inflateEntry(entry){
 function sheetsFromXlsx(buf){
   var entries=unzipEntries(buf);
   var names=Object.keys(entries)
-    .filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort();
-  if(!names.length) throw new Error("ملف xlsx لا يحتوي ورقة عمل.");
+    .filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);})
+    .sort(function(a,b){return Number(a.match(/sheet(\d+)/)[1])-Number(b.match(/sheet(\d+)/)[1]);});
+  if(!names.length) throw new Error("ملف Excel لا يحتوي أي ورقة عمل.");
   var sharedP=entries["xl/sharedStrings.xml"]
     ? inflateEntry(entries["xl/sharedStrings.xml"]).then(function(b){
         var doc=new DOMParser().parseFromString(new TextDecoder().decode(b),"text/xml");
@@ -1777,9 +1854,10 @@ function sheetsFromXlsx(buf){
           var m=(c.getAttribute("r")||"").match(/^[A-Z]+/), col=0;
           if(m){ for(var i=0;i<m[0].length;i++) col=col*26+(m[0].charCodeAt(i)-64); col--; }
           while(cells.length<col) cells.push("");
-          var t=c.getAttribute("t"), v=c.querySelector("v"), is=c.querySelector("is t"), val="";
+          var t=c.getAttribute("t"), v=c.querySelector("v"), val="";
           if(t==="s"&&v) val=shared[Number(v.textContent)]||"";
-          else if(is) val=is.textContent;
+          else if(c.querySelector("is")) val=Array.prototype.map.call(
+            c.querySelectorAll("is t"),function(x){return x.textContent;}).join("");
           else if(v) val=v.textContent;
           cells[col]=val;
         });
@@ -1801,7 +1879,7 @@ function showImportPreview(result,fileName){
     '</strong> · قيود ساعات: <strong>'+nT+'</strong> · مراحل: <strong>'+nM+
     '</strong> · أخطاء: <strong>'+errs.length+
     '</strong> · تحذيرات: <strong>'+warns.length+'</strong></p>'
-    +(errs.length?'<p><strong>الأخطاء المرقمة (هذه الصفوف ستُتخطى):</strong></p><ol>'
+    +(errs.length?'<p><strong>الأخطاء حسب رقم الصف (هذه الصفوف لن تستورد):</strong></p><ol>'
       +errs.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+"</ol>":"")
     +(warns.length?'<p><strong>تحذيرات:</strong></p><ol>'
       +warns.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+"</ol>":"")
@@ -1811,8 +1889,8 @@ function showImportPreview(result,fileName){
         "</td><td>"+esc(p.client)+"</td><td>"+esc(p.status)+
         '</td><td class="num">'+fmt(p.contractValue)+"</td></tr>";}).join("")
       +"</tbody></table></div>":"")
-    +'<p class="muted">التطبيق يستبدل المجموعات الموجودة في الملف فقط (مشاريع/فواتير/ساعات) ويبقي الباقي. '
-    +'إن استُبدلت المشاريع دون فواتير/ساعات في الملف تُمسح الفواتير والساعات المرتبطة. نزّل نسخة JSON أولًا إن احتجت الرجوع.</p>'
+    +'<p class="muted">عند اعتماد الاستيراد ستستبدل البيانات الموجودة في الملف فقط، وتبقى باقي البيانات كما هي. '
+    +'إذا استوردت مشاريع جديدة دون فواتير وساعات في الملف نفسه، ستحذف الفواتير والساعات المرتبطة بالمشاريع القديمة. نزل تنزيل نسخة احتياطية JSON أولا إذا أردت الرجوع.</p>'
     +'<div class="toolbar"><button type="button" class="gold" id="importApply"'
     +((nP+nI+nT+nM)?"":" disabled")+'>تطبيق الاستيراد</button>'
     +'<button type="button" class="ghost" id="importCancel">إلغاء</button></div></section>';
@@ -1841,13 +1919,15 @@ $("btnImport").onclick=function(){ $("fileImport").click(); };
 $("fileImport").addEventListener("change",function(e){
   var file=e.target.files[0]; e.target.value=""; if(!file)return;
   var name=file.name.toLowerCase();
-  function fail(err){ ioMsg("فشل قراءة الملف: "+err.message,true); }
+  function fail(err){ ioMsg("لم تتم قراءة الملف: "+err.message,true); }
   if(name.slice(-5)===".xlsx"){
     file.arrayBuffer().then(sheetsFromXlsx)
       .then(function(sheets){ showImportPreview(importSheets(sheets,state.projects),file.name); })
       .catch(fail);
   } else {
     file.text().then(function(text){
+      if(name.slice(-4)===".xls"&&!/<Workbook|urn:schemas-microsoft-com:office:spreadsheet/.test(text))
+        throw new Error("هذا ملف Excel قديم بصيغة .xls لا يستطيع التطبيق قراءته. افتحه في Excel واحفظه بصيغة .xlsx أو CSV ثم استورده.");
       var sheets=/<Workbook|urn:schemas-microsoft-com:office:spreadsheet/.test(text)
         ? rowsFromSpreadsheetML(text) : [parseCsvRows(text)];
       showImportPreview(importSheets(sheets,state.projects),file.name);
@@ -1868,43 +1948,43 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
     var st=computeState(state.projects,state.invoices,state.timeEntries,asOf,state.milestones);
     var html="";
     if(kind==="aging"){
-      html="<h2>تقرير أعمار الذمم المدينة — حتى "+esc(asOf)+"</h2>"
+      html="<h2>تقرير المبالغ المستحقة على العملاء حسب مدة التأخير — حتى "+esc(asOf)+"</h2>"
         +'<div class="table-wrap"><table><thead><tr><th>الفئة</th><th class="num">فواتير</th>'
         +'<th class="num">الرصيد</th></tr></thead><tbody>'
         +BUCKETS.map(function(b){return "<tr><td>"+esc(b)+'</td><td class="num">'+
           st.agingCount[b]+'</td><td class="num">'+fmt(st.aging[b])+"</td></tr>";}).join("")
-        +'</tbody></table></div><p><strong>إجمالي AR: '+fmt(st.totals.ar)+" ج</strong></p>";
+        +'</tbody></table></div><p><strong>إجمالي المستحق على العملاء: '+fmt(st.totals.ar)+" ج</strong></p>";
     } else if(kind==="client"){
       var rows=clientStatements(state.projects,state.invoices,state.timeEntries,asOf,state.milestones);
       html="<h2>كشوف العملاء — حتى "+esc(asOf)+"</h2>"
         +'<div class="table-wrap"><table><thead><tr><th>العميل</th><th>الكود</th>'
         +'<th class="num">مشاريع</th><th class="num">عقود</th><th class="num">مفوتر</th>'
-        +'<th class="num">محصّل</th><th class="num">AR</th><th class="num">WIP</th>'
+        +'<th class="num">محصل</th><th class="num">AR</th><th class="num">WIP</th>'
         +'<th class="num">متأخر</th></tr></thead><tbody>'
         +(rows.length?rows.map(function(g){return "<tr><td>"+esc(g.client)+"</td><td>"+
           esc(g.clientCode)+'</td><td class="num">'+g.projects+'</td><td class="num">'+
           fmt(g.contract)+'</td><td class="num">'+fmt(g.billed)+'</td><td class="num">'+
           fmt(g.collected)+'</td><td class="num">'+fmt(g.ar)+'</td><td class="num">'+
           fmt(g.wip)+'</td><td class="num">'+fmt(g.overdueAmount)+"</td></tr>";}).join("")
-          :'<tr><td colspan="9">لا عملاء بعد.</td></tr>')
+          :'<tr><td colspan="9">لا يوجد عملاء بعد.</td></tr>')
         +"</tbody></table></div>";
     } else if(kind==="milestones"){
       var byId2={}; state.projects.forEach(function(p){byId2[p.id]=p;});
-      html="<h2>مراحل الفوترة والموازنة مقابل الفعلي — حتى "+esc(asOf)+"</h2>"
+      html="<h2>مراحل الفوترة والتكلفة المخططة مقابل الفعلي — حتى "+esc(asOf)+"</h2>"
         +'<div class="table-wrap"><table><thead><tr><th>المشروع</th><th>المرحلة</th>'
-        +'<th>الموعد</th><th class="num">المبلغ</th><th>الحالة المشتقة</th></tr></thead><tbody>'
+        +'<th>الموعد</th><th class="num">المبلغ</th><th>الحالة الفعلية</th></tr></thead><tbody>'
         +((state.milestones||[]).length?state.milestones.slice()
           .sort(function(a,b){return a.due<b.due?-1:1;}).map(function(m){
             var p=byId2[m.projectId]||{};
             return "<tr><td>"+esc((p.code||"")+" "+(p.name||""))+"</td><td>"+esc(m.title)+
-            "</td><td>"+esc(m.due)+'</td><td class="num">'+fmt(m.amount)+"</td><td>"+
+            "</td><td>"+esc(fmtDateDMY(m.due))+'</td><td class="num">'+fmt(m.amount)+"</td><td>"+
             esc(milestoneState(m,asOf))+"</td></tr>"; }).join("")
-          :'<tr><td colspan="5">لا مراحل بعد.</td></tr>')
-        +'</tbody></table></div><p><strong>جاهز للفوترة: '+fmt(st.totals.msReady)+
-        " ج · مراحل متأخرة: "+fmt(st.totals.msOverdue)+" ج</strong></p>"
+          :'<tr><td colspan="5">لا توجد مراحل بعد.</td></tr>')
+        +'</tbody></table></div><p><strong>المراحل منجزة جاهزة للفوترة في مشروع '+fmt(st.totals.msReady)+
+        " ج · مراحل فات موعدها في مشروع "+fmt(st.totals.msOverdue)+" ج</strong></p>"
         +'<div class="table-wrap"><table><thead><tr><th>المشروع</th>'
         +'<th class="num">موازنة</th><th class="num">فعلي</th><th class="num">متبقي</th>'
-        +'<th class="num">إنجاز %</th><th class="num">هامش متوقع</th><th>حالة</th></tr></thead><tbody>'
+        +'<th class="num">نسبة الإنجاز التقديرية %</th><th class="num">هامش متوقع</th><th>حالة</th></tr></thead><tbody>'
         +state.projects.map(function(p){ var s=st.byProject[p.id];
             return "<tr><td>"+esc(p.code+" "+p.name)+'</td><td class="num">'+fmt(s.budgetCost)+
             '</td><td class="num">'+fmt(s.cost)+'</td><td class="num">'+fmt(s.budgetRemaining)+
@@ -1920,10 +2000,10 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
         +(fu2.length?fu2.map(function(x){
             return "<tr><td>"+esc(x.invoice.number)+"</td><td>"+esc(x.project.client)+
             '</td><td class="num">'+fmt(x.balance)+"</td><td>"+esc(x.invoice.followOwner||"—")+
-            "</td><td>"+esc(x.invoice.nextActionDate||"—")+"</td><td>"+
-            esc(x.invoice.promiseDate||"—")+"</td><td>"+
+            "</td><td>"+esc(fmtDateDMY(x.invoice.nextActionDate)||"—")+"</td><td>"+
+            esc(fmtDateDMY(x.invoice.promiseDate)||"—")+"</td><td>"+
             (x.promiseBroken?"وعد مكسور":(x.followDue?"خطوة مستحقة":"مجدولة"))+"</td></tr>"; }).join("")
-          :'<tr><td colspan="7">لا متابعات مسجلة.</td></tr>')
+          :'<tr><td colspan="7">لا توجد متابعات تحصيل مسجلة.</td></tr>')
         +"</tbody></table></div>";
     } else {
       var f=filtered();
@@ -1931,8 +2011,8 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
       html="<h2>كشف المشاريع — حتى "+esc(asOf)+"</h2>"
         +'<div class="table-wrap"><table><thead><tr><th>الكود</th><th>المشروع / العميل</th>'
         +'<th>الحالة</th><th class="num">العقد</th><th class="num">مفوتر</th>'
-        +'<th class="num">محصّل</th><th class="num">AR</th><th class="num">WIP</th>'
-        +'<th class="num">مقدم محتجز</th><th class="num">هامش</th></tr></thead><tbody>'
+        +'<th class="num">محصل</th><th class="num">AR</th><th class="num">WIP</th>'
+        +'<th class="num">متبقي الدفعة المقدمة</th><th class="num">هامش</th></tr></thead><tbody>'
         +(list.length?list.map(function(p){ var s=st.byProject[p.id];
             return "<tr><td>"+esc(p.code)+"</td><td><b>"+esc(p.name)+"</b><br>"+
             esc(p.client)+"</td><td>"+esc(p.status)+'</td><td class="num">'+fmt(s.contract)+
@@ -1940,7 +2020,7 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
             '</td><td class="num">'+fmt(s.ar)+'</td><td class="num">'+fmt(s.wip)+
             '</td><td class="num">'+fmt(s.retainerHeld)+'</td><td class="num">'+
             fmt(s.margin)+" ("+fmt(s.marginPct)+"%)</td></tr>"; }).join("")
-          :'<tr><td colspan="10">لا مشاريع بعد.</td></tr>')
+          :'<tr><td colspan="10">لا توجد مشاريع بعد.</td></tr>')
         +"</tbody></table></div>";
     }
     printReport(html);
@@ -1948,15 +2028,15 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
 });
 $("btnPrint").onclick=function(){ window.print(); };
 $("btnReset").onclick=function(){
-  if(!confirm("تحميل بيانات SAMPLE التجريبية المُعلَّمة واستبدال البيانات الحالية؟ نزّل نسخة JSON أولًا إن احتجتها."))return;
+  if(!confirm("هل تريد تجربة بيانات SAMPLE واستبدال البيانات الحالية؟ نزل تنزيل نسخة احتياطية JSON أولا إذا كنت تحتاج البيانات الحالية."))return;
   state=seedData(todayISO()); $("fAsOf").value=todayISO();
   save();refreshOptions();render();
-  ioMsg("تم تحميل بيانات SAMPLE التجريبية. امسحها قبل إدخال بياناتك الفعلية."); };
+  ioMsg("تم تجربة بيانات SAMPLE. امسحها قبل إدخال بياناتك الفعلية."); };
 $("btnClear").onclick=function(){
-  if(!confirm("مسح كل البيانات نهائيًا من هذا المتصفح؟ نزّل نسخة JSON أولًا إن احتجتها."))return;
-  var typed=prompt("للتأكيد النهائي اكتب: مسح");
+  if(!confirm("هل تريد مسح كل البيانات نهائيا من هذا المتصفح؟ نزل تنزيل نسخة احتياطية JSON أولا إذا كنت تحتاجها."))return;
+  var typed=prompt("للتأكيد النهائي اكتب كلمة: مسح");
   if(typed===null||typed.trim()!=="مسح"){
-    ioMsg("تم إلغاء المسح — لم يُحذف شيء."); return; }
+    ioMsg("تم إلغاء المسح، ولم يحذف أي شيء."); return; }
   state={projects:[],invoices:[],timeEntries:[],milestones:[],asOf:todayISO(),mode:"empty"};
   $("fAsOf").value=todayISO();
   save();refreshOptions();render();
