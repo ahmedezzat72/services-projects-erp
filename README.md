@@ -4,9 +4,11 @@
 
 > الصورة أعلاه **رسم توضيحي (illustration) مولّد من قيم SAMPLE، وليست لقطة شاشة** من التطبيق.
 
-**وعد النظام:** شركة خدمات أو مكتب استشاري صغير يرى في شاشة واحدة: قيمة عقوده، ما فُوتر وحُصّل، ذممه المدينة موزعة على فئات أعمار، العمل تحت التنفيذ غير المفوتر (WIP)، الدفعات المقدمة المحتجزة، الساعات القابلة للفوترة ونسبة استغلالها، وهامش كل مشروع — وكل رقم يتحرك مع الفلاتر، وفحوصات صفرية تثبت أن الفرق **0.00**.
+**وعد النظام:** شركة خدمات أو مكتب استشاري صغير يرى في شاشة واحدة: قيمة عقوده، ما فُوتر وحُصّل، ذممه المدينة موزعة على فئات أعمار، العمل تحت التنفيذ غير المفوتر (WIP)، الدفعات المقدمة المحتجزة، الساعات القابلة للفوترة ونسبة استغلالها، وهامش كل مشروع، ومراحل فوترة جاهزة/متأخرة، وموازنة مقابل فعلي وتوقع إتمام، ومتابعة تحصيل بمسؤول ووعد سداد، وربحية عميل — وكل رقم يتحرك مع الفلاتر، وفحوصات صفرية تثبت أن الفرق **0.00**.
 
-> **الإصدار 2 — 2026-12-27 (للاستخدام الفعلي):** يفتح التطبيق فارغًا لبياناتك، وبياناتك المحفوظة سابقًا في المتصفح تبقى كما هي. بيانات SAMPLE اختيارية للتجربة ومُعلَّمة. مسح كلي بتأكيد مزدوج وكتابة «مسح»، استيراد Excel (.xlsx/.xls)/CSV بعناوين عربية أو إنجليزية للمشاريع والفواتير والساعات مع معاينة وأخطاء مرقمة بالصف، تصدير تقرير Excel منسق محليًا بدون CDN، نسخة JSON احتياطية واستعادة بتحقق كامل، تقارير طباعة (كشف مشروع/أعمار ذمم/كشوف عملاء)، دليل استخدام عربي داخل التطبيق، وتحقق صارم (كود مشروع وعميل وفاتورة فريد، تواريخ صالحة، محصّل لا يتجاوز الفاتورة، تحذير تجاوز المفوتر للعقد). البيانات محلية في المتصفح وغير مضمونة — احتفظ بنسخ JSON.
+> **الإصدار 3 — 2026-12-29 (للاستخدام الفعلي):** مراحل فوترة (مخططة/منجزة جاهزة للفوترة/مفوترة/ملغاة بتنبيه تأخير وقرب)، موازنة تكلفة وساعات مقابل الفعلي مع نسبة إنجاز إدارية وتكلفة متوقعة وهامش متوقع وتنبيهات سقف/خطر/تجاوز، متابعة تحصيل لكل فاتورة (مسؤول/خطوة تالية/وعد سداد/وعد مكسور، بلا إرسال)، ربحية عملاء بهامش % وتأخير مرجح، عمر WIP، ووضع ليلي محفوظ. بيانات v2 ونسخ JSON v2 ترحل بلا فقد.
+>
+> **الإصدار 2 — 2026-12-27:** يفتح التطبيق فارغًا لبياناتك، وبياناتك المحفوظة سابقًا في المتصفح تبقى كما هي. بيانات SAMPLE اختيارية للتجربة ومُعلَّمة. مسح كلي بتأكيد مزدوج وكتابة «مسح»، استيراد Excel (.xlsx/.xls)/CSV بعناوين عربية أو إنجليزية للمشاريع والفواتير والساعات مع معاينة وأخطاء مرقمة بالصف، تصدير تقرير Excel منسق محليًا بدون CDN، نسخة JSON احتياطية واستعادة بتحقق كامل، تقارير طباعة (كشف مشروع/أعمار ذمم/كشوف عملاء)، دليل استخدام عربي داخل التطبيق، وتحقق صارم (كود مشروع وعميل وفاتورة فريد، تواريخ صالحة، محصّل لا يتجاوز الفاتورة، تحذير تجاوز المفوتر للعقد). البيانات محلية في المتصفح وغير مضمونة — احتفظ بنسخ JSON.
 
 ## لمن هذا النظام؟
 
@@ -30,11 +32,16 @@
 | 🧾 الفواتير والتحصيل | فواتير بسداد جزئي أو كامل، حالات: مسددة/جزئية/مفتوحة/متأخرة |
 | ⏳ أعمار الذمم | AR في فئات: غير مستحق، 1–30، 31–60، 61–90، أكثر من 90 — مقابل تاريخ «كما في» قابل للتعديل |
 | 🔔 التنبيهات | فواتير متأخرة، هامش منخفض (<15%)، WIP مرتفع (>25% من العقد)، مقدم شارف على الاستهلاك أو استُهلك |
-| ✅ الفحوصات الصفرية | 6 فحوصات مطابقة يجب أن تظهر 0.00 دائمًا |
+| 🚩 مراحل الفوترة | مبلغ وموعد وحالة لكل مرحلة، جاهز للفوترة ومتأخر وقريب وتقدم مراحل |
+| 🎯 موازنة مقابل فعلي | استهلاك وانحراف ومتبقي، إنجاز إداري وتكلفة متوقعة وهامش متوقع وحالة موازنة |
+| 📞 متابعة التحصيل | مسؤول وخطوة تالية ووعد سداد ووعد مكسور — قائمة عمل محلية بلا إرسال |
+| 👥 ربحية العملاء | هامش عميل ونسبته، جاهز للفوترة، أقدم تأخير وتأخير مرجح بالمبلغ |
+| 🌙 وضع ليلي | زر تبديل محفوظ في المتصفح |
+| ✅ الفحوصات الصفرية | 9 فحوصات مطابقة يجب أن تظهر 0.00 دائمًا |
 
 **فلاتر موحّدة:** بحث، عميل، حالة مشروع، نوع مشروع، وتاريخ أعمار — تحدّث المؤشرات والرسوم (CSS نقية، أشرطة نسبية مرنة) والجداول معًا. كذلك: تصدير/استيراد CSV، طباعة A4 أفقي، إعادة بيانات SAMPLE، ومسح كامل.
 
-البيانات التجريبية: **12 مشروعًا** (استشارات/تنفيذ/دعم شهري/تدريب/تصميم)، **45 قيد ساعات ومهام**، **18 فاتورة** بسداد جزئي وتواريخ استحقاق موزعة على كل فئات الأعمار. تواريخ البذرة نسبية ليوم الفتح حتى تبقى الأعمار حيّة دائمًا.
+البيانات التجريبية: **12 مشروعًا** (استشارات/تنفيذ/دعم شهري/تدريب/تصميم) بموازنات تكلفة وساعات، **21 مرحلة فوترة**، **45 قيد ساعات ومهام**، **18 فاتورة** بمتابعة تحصيل على المفتوحة بسداد جزئي وتواريخ استحقاق موزعة على كل فئات الأعمار. تواريخ البذرة نسبية ليوم الفتح حتى تبقى الأعمار حيّة دائمًا.
 
 ## لقطات / معاينة
 
@@ -74,13 +81,17 @@ python3 tests/run_tests.py
 
 | الشيت | المحتوى |
 |---|---|
-| شرح | الغرض والمنطق والافتراضات وبداية فترة جديدة |
-| مشاريع-عقود | مدخلات العقود (30 صفًا بصفوف احتياطية) + مفوتر/AR/WIP/هامش بـ SUMIFS حية |
+| الرئيسية | روابط لكل الشيتات ومؤشرات مختصرة — ابدأ من هنا |
+| مشاريع-عقود | مدخلات العقود والموازنات (30 صفًا بصفوف احتياطية) + مفوتر/AR/WIP/هامش/موازنة بـ SUMIFS حية |
+| مراحل-فوترة | 60 صف مرحلة بحالة مشتقة (جاهزة/متأخرة/قريبة) |
 | ساعات-مهام | 90 صف قيد ساعات بقيمة فوترة وتكلفة حية |
-| فواتير-تحصيل | 60 صف فاتورة بمتبقي/تأخير/فئة عمر/حالة حية |
+| فواتير-تحصيل | 60 صف فاتورة بمتبقي/تأخير/فئة عمر/حالة ومتابعة تحصيل ووعد مكسور |
+| موازنة-مقابل-فعلي | موازنة وفعلي ومتبقي وإنجاز وتوقع وحالة لكل مشروع |
+| ربحية-عملاء | هامش كل عميل ونسبته وجاهز للفوترة |
 | أعمار AR | تاريخ «كما في» + فئات الأعمار بـ SUMIFS/COUNTIFS |
-| لوحة | مؤشرات حية: عقود/مفوتر/AR/WIP/مقدم/استغلال/هامش/متأخرات |
-| فحوصات | 6 فروق صفرية يجب أن تكون 0.00 |
+| لوحة | مؤشرات حية تشمل جاهز للفوترة ومتبقي الموازنة ووعود مكسورة |
+| فحوصات | 9 فروق صفرية يجب أن تكون 0.00 |
+| شرح | الدليل أخيرًا: الغرض والمنطق والافتراضات وبداية فترة جديدة |
 
 إعدادات طباعة A4 أفقي، تجميد صفوف العناوين، فلاتر على الجداول، وقوائم تحقق (نوع/حالة/قابلة للفوترة).
 
@@ -92,6 +103,9 @@ python3 tests/run_tests.py
 4. المقدم المحتجز + المطبق − المستلم = **0.00**
 5. مجموع هوامش المشاريع − (المفوتر − التكلفة) = **0.00**
 6. ساعات قابلة + غير قابلة − إجمالي الساعات = **0.00**
+7. مراحل مخططة + جاهزة + مفوترة − إجمالي المراحل (بدون ملغاة) = **0.00**
+8. متبقي موازنة المشاريع المموازنة − (موازنتها − تكلفتها) = **0.00**
+9. مجموع هامش العملاء − هامش المشاريع = **0.00**
 
 الاختبارات الآلية تتحقق منها في منطق الويب وفي المصنف بعد إعادة حساب LibreOffice، إضافة إلى فحوصات التجاوب (viewport، نقاط التحول، أهداف اللمس، خط الإدخال، safe-area).
 
@@ -112,4 +126,4 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**ProjectLedger** is a single-file Arabic RTL web app plus a 7-sheet Excel workbook for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; six zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. Version 2 (2026-12-27) is for real use: empty start (existing saved data preserved), optional labelled SAMPLE, wipe with double confirmation, Excel/CSV import with preview and numbered row errors, local formatted Excel export (no CDN), validated JSON backup/restore, print reports, Arabic in-app guide, and strict validation. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
+**ProjectLedger** is a single-file Arabic RTL web app plus an 11-sheet Excel workbook (Home first, guide last) for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; nine zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. Version 3 (2026-12-29) adds billing milestones (planned/done-ready-to-bill/invoiced/cancelled), budget-vs-actual with completion and forecast cost/margin, collection follow-up (owner/next step/payment promise, no sending), client profitability with weighted overdue days, WIP aging, and a persisted dark mode; v2 data and backups migrate without loss. Version 2 (2026-12-27) is for real use: empty start (existing saved data preserved), optional labelled SAMPLE, wipe with double confirmation, Excel/CSV import with preview and numbered row errors, local formatted Excel export (no CDN), validated JSON backup/restore, print reports, Arabic in-app guide, and strict validation. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
