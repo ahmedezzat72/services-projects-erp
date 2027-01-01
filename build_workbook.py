@@ -64,6 +64,21 @@ RAW_MILESTONES = [
     (10,"متابعة التنفيذ",28,30000,"مخططة"),
     (9,"نماذج الفواتير",20,20000,"مخططة"),(9,"نماذج التقارير",50,15000,"مخططة"),
 ]
+# number,projectIdx,title,requester,approver,reqOff,decOff,amount,budgetDelta,status
+RAW_CHANGE_ORDERS = [
+    ("CO-01",0,"إضافة تقرير شهري للمجلس","قائد مشروع","مدير العميل",-50,-45,25000,12000,"معتمد"),
+    ("CO-02",1,"لوحة متابعة إضافية للفروع","محاسب","مدير العميل",-30,-25,12000,6000,"معتمد"),
+    ("CO-03",4,"تخفيض نطاق دراسة السوق","قائد مشروع","مدير العميل",-20,-18,-8000,-3000,"معتمد"),
+    ("CO-04",7,"مراجعة إضافية لموازنات الأقسام","محاسب",None,-6,None,18000,9000,"مقترح"),
+    ("CO-05",10,"تحليل إضافي لمنتجات موسمية","محلل","مدير العميل",-40,-35,15000,7000,"مرفوض"),
+    ("CO-06",2,"دعم إضافي في إقفال الشهر","محاسب",None,-4,None,9000,4000,"مقترح"),
+]
+# projectIdx,title,startOff,endOff,included,rollover,overageRate
+RAW_RETAINERS = [
+    (2,"دعم محاسبي شهري — فترة حالية (SAMPLE)",-25,5,40,4,650),
+    (8,"دعم إقفال ربع سنوي — فترة حالية (SAMPLE)",-20,10,30,0,750),
+    (0,"استشارات تقارير — ساعات مدفوعة مقدما (SAMPLE)",-15,15,20,2,900),
+]
 RAW_INVOICES = [
     ("INV-1001", 0, -75, -45, 55000, 55000), ("INV-1002", 0, -42, -12, 40000, 15000),
     ("INV-1003", 1, -125, -95, 35000, 20000), ("INV-1004", 1, -75, -45, 25000, 0),
@@ -85,7 +100,7 @@ def seed_time_entries():
     for i, r in enumerate(RAW_PROJECTS):
         bh, nb = r[10], r[11]
         if bh > 0:
-            a, b = round(bh * 0.45), round(bh * 0.35)
+            a, b = int(bh * 0.45 + 0.5), int(bh * 0.35 + 0.5)  # JS Math.round parity
             for j, h in enumerate([a, b, bh - a - b]):
                 entries.append((f"TE-{seq:03d}", r[0], off(-70 + j * 28 + i % 9),
                                 TASKS[(i + j) % len(TASKS)], ROLES[(i + j) % len(ROLES)],
@@ -118,17 +133,24 @@ CENTER = Alignment(horizontal="center", vertical="center", wrap_text=True)
 RIGHT = Alignment(horizontal="right", vertical="center", wrap_text=True)
 
 P_ROWS = 30    # project capacity (12 seed + spare)
+CO_ROWS = 40   # change-order capacity
+RT_ROWS = 30   # retainer capacity
 M_ROWS = 60    # milestone capacity
 T_ROWS = 90    # time-entry capacity
 I_ROWS = 60    # invoice capacity
 P_FIRST, T_FIRST, I_FIRST, M_FIRST = 3, 3, 3, 3
+CO_FIRST, RT_FIRST = 3, 3
 P_LAST = P_FIRST + P_ROWS - 1
 T_LAST = T_FIRST + T_ROWS - 1
 I_LAST = I_FIRST + I_ROWS - 1
 M_LAST = M_FIRST + M_ROWS - 1
+CO_LAST = CO_FIRST + CO_ROWS - 1
+RT_LAST = RT_FIRST + RT_ROWS - 1
 SH_HOME, SH_GUIDE = "الرئيسية", "شرح"
 SH_P, SH_T, SH_I, SH_A, SH_D, SH_C = "مشاريع-عقود", "ساعات-مهام", "فواتير-تحصيل", "أعمار المستحقات", "لوحة", "فحوصات"
 SH_M, SH_B, SH_CL = "مراحل-فوترة", "موازنة-مقابل-فعلي", "ربحية-عملاء"
+SH_CO, SH_RT = "أوامر-تغيير", "ساعات-مدفوعة-مقدما"
+SH_WIP, SH_UT, SH_CLO = "أعمار-العمل-غير-المفوتر", "استغلال-المنفذين", "إغلاق-المشاريع"
 
 
 def setup_sheet(ws, title, widths):
@@ -179,19 +201,22 @@ def build(out_path):
     setup_sheet(ws, "ProjectLedger — دفتر المشاريع والخدمات (SAMPLE)", [34, 110])
     lines = [
         ("الغرض", "متابعة مشاريع الخدمات: عقود، ساعات قابلة للفوترة، فواتير وتحصيل، عمل منفذ لم تصدر به فاتورة، دفعات مقدمة، هامش مشروع، والمبالغ المستحقة على العملاء حسب مدة التأخير. فحوصات المطابقة يجب أن تكون نتيجتها 0.00 دائما."),
-        ("البيانات", "الصفوف الموجودة بيانات SAMPLE خيالية للتوضيح فقط. امسح الخلايا الصفراء وأدخل بياناتك الفعلية. تواريخ البيانات التجريبية محسوبة من يوم إنشاء الملف، وتظهر بصيغة يوم/شهر/سنة. الإصدار 3 — 29/12/2026."),
+        ("البيانات", "الصفوف الموجودة بيانات SAMPLE خيالية للتوضيح فقط. امسح الخلايا الصفراء وأدخل بياناتك الفعلية. تواريخ البيانات التجريبية محسوبة من يوم إنشاء الملف، وتظهر بصيغة يوم/شهر/سنة. الإصدار 4 — 01/01/2027."),
         ("مراحل الفوترة والتكلفة المخططة", "لكل مرحلة فوترة مبلغ وموعد وحالة، والمرحلة المنجزة التي لم تصدر بها فاتورة هي الجاهزة للفوترة. ولكل مشروع تكلفة مخططة وساعات مخططة تقارن بالفعلي، مع نسبة إنجاز تقديرية وتكلفة نهائية متوقعة وهامش متوقع. هذا مؤشر إداري للمتابعة فقط."),
         ("متابعة التحصيل وربحية العملاء", "لكل فاتورة مسؤول عن المتابعة وموعد خطوة تالية وتاريخ وعد بالسداد، وتظهر وعود السداد التي فاتت. وورقة ربحية العملاء تعرض هامش كل عميل ونسبته. هذا الملف لا يرسل أي تذكيرات."),
         ("الاستخدام الفعلي", "تطبيق الويب يفتح فارغا لتدخل بياناتك، وبيانات SAMPLE اختيارية، وفيه استيراد Excel وCSV بمعاينة وأخطاء مرقمة برقم الصف، ونسخة احتياطية JSON، وتقارير للطباعة. في هذا الملف امسح الخلايا الصفراء فقط ثم ابدأ الإدخال."),
         ("الألوان", "الخلية الصفراء للإدخال اليدوي. الخلية الزرقاء فيها معادلة، فلا تكتب فوقها حتى لا تمسح المعادلة."),
         ("المستحق على العملاء", "الذمم المدينة = المفوتر − المحصل."),
-        ("قيمة العمل المنفذ", "الساعات القابلة للفوترة × سعر فوترة الساعة، وبحد أقصى قيمة العقد لكل مشروع."),
+        ("قيمة العمل المنفذ", "الساعات القابلة للفوترة × سعر فوترة الساعة، وبحد أقصى قيمة العقد المعدلة (الأصلية + أوامر التغيير المعتمدة) لكل مشروع."),
         ("العمل غير المفوتر والفواتير الزائدة", "العمل الذي لم تصدر به فاتورة = قيمة العمل المنفذ − مبلغ الفواتير الصادرة، ولا يقل عن صفر. والفواتير الزائدة = مبلغ الفواتير الصادرة − قيمة العمل المنفذ، ولا تقل عن صفر."),
         ("الدفعة المقدمة", "متبقي الدفعة المقدمة = الدفعة المستلمة − المبلغ المخصوم منها على الفواتير."),
         ("الهامش", "تكلفة المشروع = كل الساعات × تكلفة الساعة + التكاليف المباشرة. هامش الربح = مبلغ الفواتير الصادرة − تكلفة المشروع، ونسبة الهامش = هامش الربح ÷ مبلغ الفواتير الصادرة."),
         ("نسبة الساعات القابلة للفوترة", "نسبة الساعات القابلة للفوترة = الساعات القابلة للفوترة ÷ إجمالي الساعات."),
         ("أعمار المستحقات", "من أيام التأخير عن الاستحقاق حتى تاريخ «كما في» في شيت أعمار المستحقات على العملاء، على الأرصدة المتبقية فقط: غير مستحق / 1-30 / 31-60 / 61-90 / أكثر من 90."),
         ("فترة جديدة", "امسح الخلايا الصفراء فقط في أوراق المشاريع والساعات والفواتير ثم ابدأ الإدخال. المعادلات الزرقاء جاهزة أيضا في الصفوف الاحتياطية. ولا تنس تحديث تاريخ الحساب."),
+        ("أوامر التغيير", "الأمر المعتمد فقط يغير قيمة العقد المعدلة في ورقة المشاريع، والمقترح والمرفوض والملغي لا يغيرون أي رقم. المعتمد يجب أن يختلف عن الطالب، وعمود التنبيه في ورقة أوامر التغيير يظهر أي اعتماد ذاتي. الإصدار 4 — 01/01/2027."),
+        ("الساعات المدفوعة مقدما", "المستخدم هو الساعات القابلة للفوترة على المشروع داخل الفترة. المتبقي = المشمولة + المرحلة − المستخدمة ولا يقل عن صفر، والزيادة تقيم بسعر ساعة الزيادة. معدل الاستهلاك = نسبة المستخدمة مقسومة على نسبة الفترة المنقضية حتى تاريخ الحساب، وفوق 1 يعني نفادا قبل نهاية الفترة."),
+        ("أعمار العمل غير المفوتر والإغلاق", "الفواتير تغطي أقدم ساعات قابلة للفوترة أولا، والجزء غير المفوتر من كل قيد في عمود ورقة الساعات يوزع على فئات القدم ومجموعها يساوي إجمالي العمل غير المفوتر. ورقة إغلاق المشاريع تعرض موانع الإكمال: عمل غير مفوتر، مراحل جاهزة، متبقي دفعة مقدمة، أوامر تغيير مقترحة. المستحق على العميل تنبيه متابعة فقط."),
         ("النطاق الصادق", "هذا نموذج عملي وتعليمي صممه محاسب. لا يحسب الضرائب ولا يعد الإقرارات، وليس إقفالا شهريا كاملا. تطبيق الويب بني بمساعدة الذكاء الاصطناعي."),
         ("المصمم", "أحمد عزت أحمد — تقارير مالية / P&L / تسوية إيرادات / أنظمة Excel — القاهرة وعن بعد (Cairo & Remote)."),
     ]
@@ -212,7 +237,7 @@ def build(out_path):
     setup_sheet(ws, "المشاريع والعقود — الخلايا الصفراء للإدخال والزرقاء للمعادلات (SAMPLE)",
                 [9, 30, 28, 13, 11, 14, 12, 14, 14, 13, 12, 12,
                  14, 14, 14, 15, 14, 14, 14, 14, 14, 10, 14, 14, 12, 12,
-                 14, 12, 14, 11, 11, 14, 14, 15])
+                 14, 12, 14, 11, 11, 14, 14, 15, 15, 15, 15])
     header_row(ws, ["الكود", "المشروع", "العميل", "النوع", "الحالة", "قيمة العقد",
                     "سعر ساعة الفوترة", "دفعة مقدمة مستلمة", "المخصوم من الدفعة المقدمة", "تكاليف مباشرة",
                     "البداية", "النهاية", "مفوتر", "محصل", "المستحق على العملاء", "قيمة ساعات قابلة للفوترة",
@@ -220,7 +245,8 @@ def build(out_path):
                     "الهامش", "هامش %", "متبقي الدفعة المقدمة", "المتبقي من العقد",
                     "ساعات قابلة للفوترة", "إجمالي الساعات", "التكلفة المخططة في الموازنة", "الساعات المخططة في الموازنة",
                     "متبقي التكلفة المخططة", "نسبة الصرف من المخطط %", "نسبة الإنجاز التقديرية %", "التكلفة النهائية المتوقعة",
-                    "الهامش المتوقع", "حالة التكلفة المخططة"])
+                    "الهامش المتوقع", "حالة التكلفة المخططة", "أوامر تغيير معتمدة",
+                    "قيمة العقد المعدلة", "أوامر تغيير مقترحة"])
     for i in range(P_ROWS):
         row = P_FIRST + i
         seed = RAW_PROJECTS[i] if i < len(RAW_PROJECTS) else None
@@ -235,14 +261,14 @@ def build(out_path):
             14: f'=IF($A{row}="","",SUMIFS(\'{SH_I}\'!$G${I_FIRST}:$G${I_LAST},\'{SH_I}\'!$B${I_FIRST}:$B${I_LAST},$A{row}))',
             15: f'=IF($A{row}="","",M{row}-N{row})',
             16: f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$J${T_FIRST}:$J${T_LAST},\'{SH_T}\'!$B${T_FIRST}:$B${T_LAST},$A{row}))',
-            17: f'=IF($A{row}="","",MIN(F{row},P{row}))',
+            17: f'=IF($A{row}="","",MIN(AJ{row},P{row}))',
             18: f'=IF($A{row}="","",MAX(Q{row}-M{row},0))',
             19: f'=IF($A{row}="","",MAX(M{row}-Q{row},0))',
             20: f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$K${T_FIRST}:$K${T_LAST},\'{SH_T}\'!$B${T_FIRST}:$B${T_LAST},$A{row})+J{row})',
             21: f'=IF($A{row}="","",M{row}-T{row})',
             22: f'=IF($A{row}="","",IF(M{row}=0,0,U{row}/M{row}))',
             23: f'=IF($A{row}="","",H{row}-I{row})',
-            24: f'=IF($A{row}="","",F{row}-M{row})',
+            24: f'=IF($A{row}="","",AJ{row}-M{row})',
             25: f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$F${T_FIRST}:$F${T_LAST},\'{SH_T}\'!$B${T_FIRST}:$B${T_LAST},$A{row},\'{SH_T}\'!$G${T_FIRST}:$G${T_LAST},"نعم"))',
             26: f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$F${T_FIRST}:$F${T_LAST},\'{SH_T}\'!$B${T_FIRST}:$B${T_LAST},$A{row}))',
         }
@@ -255,9 +281,9 @@ def build(out_path):
         bf = {
             29: f'=IF($A{row}="","",AA{row}-T{row})',
             30: f'=IF($A{row}="","",IF(AA{row}=0,0,T{row}/AA{row}))',
-            31: f'=IF($A{row}="","",IF(F{row}=0,0,MIN(1,Q{row}/F{row})))',
+            31: f'=IF($A{row}="","",IF(AJ{row}<=0,0,MIN(1,Q{row}/AJ{row})))',
             32: f'=IF($A{row}="","",IF(AA{row}=0,T{row},T{row}+(1-AE{row})*AA{row}))',
-            33: f'=IF($A{row}="","",F{row}-AF{row})',
+            33: f'=IF($A{row}="","",AJ{row}-AF{row})',
             34: f'=IF($A{row}="","",IF(AA{row}=0,"بلا موازنة",IF(T{row}>AA{row},"تجاوز",'
                 f'IF(AF{row}>AA{row},"في خطر",IF(AD{row}>=0.9,"قريب من السقف","ضمن الموازنة")))))',
         }
@@ -265,6 +291,13 @@ def build(out_path):
             put(ws, row, col, formula, fill=FORMULA_FILL,
                 fmt=PCT if col in (30, 31) else (None if col == 34 else MONEY),
                 align=CENTER if col == 34 else RIGHT)
+        cof = {
+            35: f'=IF($A{row}="","",SUMIFS(\'{SH_CO}\'!$H${CO_FIRST}:$H${CO_LAST},\'{SH_CO}\'!$A${CO_FIRST}:$A${CO_LAST},$A{row},\'{SH_CO}\'!$J${CO_FIRST}:$J${CO_LAST},"معتمد"))',
+            36: f'=IF($A{row}="","",F{row}+AI{row})',
+            37: f'=IF($A{row}="","",SUMIFS(\'{SH_CO}\'!$H${CO_FIRST}:$H${CO_LAST},\'{SH_CO}\'!$A${CO_FIRST}:$A${CO_LAST},$A{row},\'{SH_CO}\'!$J${CO_FIRST}:$J${CO_LAST},"مقترح"))',
+        }
+        for col, formula in cof.items():
+            put(ws, row, col, formula, fill=FORMULA_FILL, fmt=MONEY)
     dv_type = DataValidation(type="list", formula1='"استشارات,تنفيذ,دعم شهري,تدريب,تصميم"',
                              allow_blank=True)
     dv_status = DataValidation(type="list", formula1='"قيد التنفيذ,مكتمل,متوقف,مقترح"',
@@ -280,10 +313,10 @@ def build(out_path):
     # I costRate | J billableValue K cost
     ws = wb.create_sheet(SH_T)
     setup_sheet(ws, "الساعات والمهام — الخلايا الصفراء للإدخال والزرقاء للمعادلات (SAMPLE)",
-                [10, 11, 12, 30, 15, 10, 12, 13, 13, 15, 14])
+                [10, 11, 12, 30, 15, 10, 12, 13, 13, 15, 14, 16])
     header_row(ws, ["الكود", "كود المشروع", "التاريخ", "المهمة", "من نفذ العمل (الدور)",
                     "الساعات", "هل الساعات قابلة للفوترة؟", "سعر فوترة الساعة (ج)", "تكلفة الساعة",
-                    "قيمة الفوترة", "التكلفة"])
+                    "قيمة الفوترة", "التكلفة", "الجزء غير المفوتر"])
     entries = seed_time_entries()
     for i in range(T_ROWS):
         row = T_FIRST + i
@@ -292,10 +325,23 @@ def build(out_path):
         for col, v in enumerate(vals, 1):
             fmt = DATEF if col == 3 else (MONEY if col in (6, 8, 9) else None)
             put(ws, row, col, v, fill=INPUT_FILL, fmt=fmt)
-        put(ws, row, 10, f'=IF($A{row}="","",IF(G{row}="نعم",F{row}*H{row},0))',
-            fill=FORMULA_FILL, fmt=MONEY)
-        put(ws, row, 11, f'=IF($A{row}="","",F{row}*I{row})',
-            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 10, f'=IF($A{row}="",0,IF(G{row}="نعم",F{row}*H{row},0))',
+            fill=FORMULA_FILL, fmt='#,##0.00;-#,##0.00;""')
+        put(ws, row, 11, f'=IF($A{row}="",0,F{row}*I{row})',
+            fill=FORMULA_FILL, fmt='#,##0.00;-#,##0.00;""')
+        # FIFO unbilled portion: cumulative billable value for this project up
+        # to this row (rows are chronological per project), capped at the
+        # revised contract, less billed, minus the same for the previous rows.
+        cum = (f'SUMPRODUCT(($B${T_FIRST}:$B${T_LAST}=$B{row})*'
+               f'(ROW($B${T_FIRST}:$B${T_LAST})<=ROW())*$J${T_FIRST}:$J${T_LAST})')
+        rev = (f'IFERROR(INDEX(\'{SH_P}\'!$AJ${P_FIRST}:$AJ${P_LAST},'
+               f'MATCH($B{row},\'{SH_P}\'!$A${P_FIRST}:$A${P_LAST},0)),0)')
+        bil = (f'IFERROR(INDEX(\'{SH_P}\'!$M${P_FIRST}:$M${P_LAST},'
+               f'MATCH($B{row},\'{SH_P}\'!$A${P_FIRST}:$A${P_LAST},0)),0)')
+        put(ws, row, 12,
+            f'=IF($A{row}="",0,MAX(MIN({cum},{rev})-{bil},0)'
+            f'-MAX(MIN({cum}-J{row},{rev})-{bil},0))',
+            fill=FORMULA_FILL, fmt='#,##0.00;-#,##0.00;""')
     dv_bill = DataValidation(type="list", formula1='"نعم,لا"', allow_blank=True)
     ws.add_data_validation(dv_bill)
     dv_bill.add(f"G{T_FIRST}:G{T_LAST}")
@@ -418,6 +464,14 @@ def build(out_path):
         ("الهامش المتوقع عند إتمام المشروع", f'=SUM({P}!$AG${P_FIRST}:$AG${P_LAST})', MONEY, "قيمة العقود − التكلفة النهائية المتوقعة"),
         ("وعود سداد فاتت (عدد)",
          f'=COUNTIFS(\'{SH_I}\'!$P${I_FIRST}:$P${I_LAST},"وعد مكسور")', '0', "وعد بالسداد فات موعده وما زال هناك مبلغ متبق"),
+        ("أوامر تغيير معتمدة", f'=SUM({P}!$AI${P_FIRST}:$AI${P_LAST})', MONEY, "المعتمدة فقط تغير قيمة العقد"),
+        ("قيمة العقود المعدلة", f'=SUM({P}!$AJ${P_FIRST}:$AJ${P_LAST})', MONEY, "الأصلية + أوامر التغيير المعتمدة"),
+        ("أوامر تغيير مقترحة بلا قرار", f'=SUM({P}!$AK${P_FIRST}:$AK${P_LAST})', MONEY, "لا تغير أي رقم حتى تعتمد"),
+        ("ساعات مدفوعة مقدما متبقية", f'=SUM(\'{SH_RT}\'!$K${RT_FIRST}:$K${RT_LAST})', MONEY, "ساعات"),
+        ("ساعات زيادة عن المشمول", f'=SUM(\'{SH_RT}\'!$L${RT_FIRST}:$L${RT_LAST})', MONEY, "ساعات"),
+        ("قيمة الزيادة", f'=SUM(\'{SH_RT}\'!$M${RT_FIRST}:$M${RT_LAST})', MONEY, "الزيادة × سعر ساعة الزيادة"),
+        ("عمل غير مفوتر أكثر من 90 يوما", f'=\'{SH_WIP}\'!C9', MONEY, "أقدم فئة قدم للعمل غير المفوتر"),
+        ("مشاريع فيها موانع إغلاق", f'=COUNTIF(\'{SH_CLO}\'!$I${P_FIRST}:$I${P_LAST},"غير جاهز")', '0', "موانع تمنع الإكمال"),
     ]
     # rows start at 3; B-references above assume: 3 count,4 contract,5 billed,
     # 6 collected,7 AR,8 earned,9 WIP,10 over,11 held,12 remaining,13 billH,
@@ -453,6 +507,22 @@ def build(out_path):
          f"={D}!B24-({D}!B23-SUMIFS({P}!$T${P_FIRST}:$T${P_LAST},{P}!$AA${P_FIRST}:$AA${P_LAST},\">0\"))"),
         ("9. هامش العملاء − هامش المشاريع",
          f"=SUM('{SH_CL}'!$G$3:$G$22)-{D}!B17"),
+        ("10. قيمة العقود المعدلة − (الأصلية + أوامر التغيير المعتمدة)",
+         f"={D}!B28-({D}!B4+{D}!B27)"),
+        ("11. أوامر معتمدة + مقترحة + مرفوضة + ملغاة − إجمالي أوامر التغيير",
+         f"=SUMIFS('{SH_CO}'!$H${CO_FIRST}:$H${CO_LAST},'{SH_CO}'!$J${CO_FIRST}:$J${CO_LAST},\"معتمد\")"
+         f"+SUMIFS('{SH_CO}'!$H${CO_FIRST}:$H${CO_LAST},'{SH_CO}'!$J${CO_FIRST}:$J${CO_LAST},\"مقترح\")"
+         f"+SUMIFS('{SH_CO}'!$H${CO_FIRST}:$H${CO_LAST},'{SH_CO}'!$J${CO_FIRST}:$J${CO_LAST},\"مرفوض\")"
+         f"+SUMIFS('{SH_CO}'!$H${CO_FIRST}:$H${CO_LAST},'{SH_CO}'!$J${CO_FIRST}:$J${CO_LAST},\"ملغي\")"
+         f"-SUM('{SH_CO}'!$H${CO_FIRST}:$H${CO_LAST})"),
+        ("12. مجموع فئات قدم العمل غير المفوتر − إجمالي العمل غير المفوتر",
+         f"='{SH_WIP}'!C10-{D}!B9"),
+        ("13. متبقي الساعات المدفوعة مقدما − الزيادة − (المشمولة + المرحلة − المستخدمة)",
+         f"=SUM('{SH_RT}'!$K${RT_FIRST}:$K${RT_LAST})-SUM('{SH_RT}'!$L${RT_FIRST}:$L${RT_LAST})"
+         f"-(SUM('{SH_RT}'!$E${RT_FIRST}:$E${RT_LAST})+SUM('{SH_RT}'!$F${RT_FIRST}:$F${RT_LAST})"
+         f"-SUM('{SH_RT}'!$J${RT_FIRST}:$J${RT_LAST}))"),
+        ("14. مجموع ساعات المنفذين − إجمالي الساعات",
+         f"=SUM('{SH_UT}'!$D$3:$D$14)-{D}!B14"),
     ]
     for i, (label, formula) in enumerate(checks):
         row = 3 + i
@@ -504,7 +574,7 @@ def build(out_path):
     for i in range(P_ROWS):
         row, prow = P_FIRST + i, P_FIRST + i
         refs = [f"='{SH_P}'!A{prow}", f"='{SH_P}'!B{prow}", f"='{SH_P}'!C{prow}",
-                f"='{SH_P}'!F{prow}", f"='{SH_P}'!AA{prow}", f"='{SH_P}'!T{prow}",
+                f"='{SH_P}'!AJ{prow}", f"='{SH_P}'!AA{prow}", f"='{SH_P}'!T{prow}",
                 f"='{SH_P}'!AC{prow}", f"='{SH_P}'!AD{prow}", f"='{SH_P}'!AE{prow}",
                 f"='{SH_P}'!AF{prow}", f"='{SH_P}'!AG{prow}", f"='{SH_P}'!AH{prow}"]
         for col, formula in enumerate(refs, 1):
@@ -518,7 +588,7 @@ def build(out_path):
     ws = wb.create_sheet(SH_CL)
     setup_sheet(ws, "ربحية العملاء: اسم العميل في الخلية الصفراء، وباقي الأعمدة معادلات (SAMPLE)",
                 [32, 11, 14, 14, 14, 14, 14, 10, 14])
-    header_row(ws, ["العميل", "عدد المشاريع", "قيمة العقود", "مبلغ الفواتير", "المبلغ المحصل", "المستحق على العملاء",
+    header_row(ws, ["العميل", "عدد المشاريع", "قيمة العقود المعدلة", "مبلغ الفواتير", "المبلغ المحصل", "المستحق على العملاء",
                     "هامش الربح", "نسبة الهامش %", "الجاهز للفوترة"])
     clients = []
     for r in RAW_PROJECTS:
@@ -529,7 +599,7 @@ def build(out_path):
         put(ws, row, 1, clients[i] if i < len(clients) else None, fill=INPUT_FILL)
         put(ws, row, 2, f'=IF($A{row}="","",COUNTIF(\'{SH_P}\'!$C${P_FIRST}:$C${P_LAST},$A{row}))',
             fill=FORMULA_FILL, fmt='0', align=CENTER)
-        for col, pcol in [(3, "F"), (4, "M"), (5, "N"), (6, "O"), (7, "U")]:
+        for col, pcol in [(3, "AJ"), (4, "M"), (5, "N"), (6, "O"), (7, "U")]:
             put(ws, row, col,
                 f'=IF($A{row}="","",SUMIFS(\'{SH_P}\'!${pcol}${P_FIRST}:${pcol}${P_LAST},'
                 f'\'{SH_P}\'!$C${P_FIRST}:$C${P_LAST},$A{row}))',
@@ -543,16 +613,191 @@ def build(out_path):
             fill=FORMULA_FILL, fmt=MONEY)
     ws.sheet_properties.tabColor = GOLD
 
+
+    # ===== أوامر-تغيير =====
+    # A projectCode B number C title D requester E approver F requested
+    # G decision H amount I budgetDelta J status K self-approval flag
+    ws = wb.create_sheet(SH_CO)
+    setup_sheet(ws, "أوامر التغيير — المعتمد فقط يغير قيمة العقد المعدلة (SAMPLE)",
+                [11, 13, 32, 15, 15, 12, 12, 15, 16, 12, 22])
+    header_row(ws, ["كود المشروع", "رقم أمر التغيير", "عنوان التغيير", "طالب التغيير",
+                    "معتمد التغيير", "تاريخ الطلب", "تاريخ القرار", "مبلغ التغيير",
+                    "تغير التكلفة المخططة", "حالة أمر التغيير", "تنبيه الاعتماد"])
+    for i in range(CO_ROWS):
+        row = CO_FIRST + i
+        seed = RAW_CHANGE_ORDERS[i] if i < len(RAW_CHANGE_ORDERS) else None
+        if seed:
+            proj = RAW_PROJECTS[seed[1]]
+            vals = [proj[0], seed[0], seed[2], seed[3], seed[4], off(seed[5]),
+                    off(seed[6]) if seed[6] is not None else None, seed[7], seed[8], seed[9]]
+        else:
+            vals = [None] * 10
+        for col, v in enumerate(vals, 1):
+            fmt = DATEF if col in (6, 7) else (MONEY if col in (8, 9) else None)
+            put(ws, row, col, v, fill=INPUT_FILL, fmt=fmt,
+                align=CENTER if col == 10 else RIGHT)
+        put(ws, row, 11,
+            f'=IF($A{row}="","",IF(AND(J{row}="معتمد",OR(E{row}="",E{row}=D{row})),'
+            f'"✗ اعتماد ذاتي أو بلا معتمد",IF(J{row}="معتمد","✓ معتمد","—")))',
+            fill=FORMULA_FILL, align=CENTER)
+    dv_co = DataValidation(type="list", formula1='"مقترح,معتمد,مرفوض,ملغي"',
+                           allow_blank=True)
+    ws.add_data_validation(dv_co)
+    dv_co.add(f"J{CO_FIRST}:J{CO_LAST}")
+    ws.sheet_properties.tabColor = PLUM
+
+    # ===== ساعات-مدفوعة-مقدما =====
+    # A projectCode B title C start D end E included F rollover G overageRate
+    # H allowance I elapsed% J used K remaining L overageHours M overageValue
+    # N burnRate O status
+    ws = wb.create_sheet(SH_RT)
+    setup_sheet(ws, "استهلاك الساعات المدفوعة مقدما — معدل الاستهلاك فوق 1 يعني نفادا مبكرا (SAMPLE)",
+                [11, 36, 12, 12, 12, 12, 14, 13, 11, 12, 12, 12, 14, 13, 22])
+    header_row(ws, ["كود المشروع", "عنوان الاتفاق", "بداية الفترة", "نهاية الفترة",
+                    "ساعات مشمولة", "ساعات مرحلة", "سعر ساعة الزيادة",
+                    "المشمولة + المرحلة", "نسبة الفترة المنقضية %", "ساعات مستخدمة",
+                    "ساعات متبقية", "ساعات زيادة", "قيمة الزيادة", "معدل الاستهلاك", "الحالة"])
+    for i in range(RT_ROWS):
+        row = RT_FIRST + i
+        seed = RAW_RETAINERS[i] if i < len(RAW_RETAINERS) else None
+        if seed:
+            proj = RAW_PROJECTS[seed[0]]
+            vals = [proj[0], seed[1], off(seed[2]), off(seed[3]), seed[4], seed[5], seed[6]]
+        else:
+            vals = [None] * 7
+        for col, v in enumerate(vals, 1):
+            fmt = DATEF if col in (3, 4) else (MONEY if col in (5, 6, 7) else None)
+            put(ws, row, col, v, fill=INPUT_FILL, fmt=fmt)
+        put(ws, row, 8, f'=IF($A{row}="","",E{row}+F{row})', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 9,
+            f'=IF($A{row}="","",MIN(1,MAX(0,({A}!$B$3-C{row}+1)/MAX(1,D{row}-C{row}+1))))',
+            fill=FORMULA_FILL, fmt=PCT)
+        put(ws, row, 10,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$F${T_FIRST}:$F${T_LAST},'
+            f'\'{SH_T}\'!$B${T_FIRST}:$B${T_LAST},$A{row},'
+            f'\'{SH_T}\'!$G${T_FIRST}:$G${T_LAST},"نعم",'
+            f'\'{SH_T}\'!$C${T_FIRST}:$C${T_LAST},">="&C{row},'
+            f'\'{SH_T}\'!$C${T_FIRST}:$C${T_LAST},"<="&D{row}))',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 11, f'=IF($A{row}="","",MAX(H{row}-J{row},0))',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 12, f'=IF($A{row}="","",MAX(J{row}-H{row},0))',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 13, f'=IF($A{row}="","",L{row}*G{row})',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 14,
+            f'=IF($A{row}="","",IF(OR(H{row}=0,I{row}=0),0,(J{row}/H{row})/I{row}))',
+            fill=FORMULA_FILL, fmt='0.00')
+        put(ws, row, 15,
+            f'=IF($A{row}="","",IF(L{row}>0,"زيادة عن المشمول",'
+            f'IF({A}!$B$3>D{row},"انتهت الفترة",'
+            f'IF(N{row}>1,"استهلاك أسرع من الفترة","ضمن المشمول"))))',
+            fill=FORMULA_FILL, align=CENTER)
+    ws.sheet_properties.tabColor = PLUM
+
+    # ===== أعمار-العمل-غير-المفوتر =====
+    ws = wb.create_sheet(SH_WIP)
+    setup_sheet(ws, "العمل غير المفوتر حسب قدمه — الفواتير تغطي الأقدم أولا (SAMPLE)",
+                [26, 16, 20, 44])
+    put(ws, 3, 1, "تاريخ الحساب من ورقة أعمار المستحقات", fill=PatternFill("solid", fgColor="F6ECD7"))
+    put(ws, 3, 3, f"='{SH_A}'!B3", fill=FORMULA_FILL, fmt=DATEF, align=CENTER)
+    header_row(ws, ["فئة قدم العمل غير المفوتر", "عدد القيود", "القيمة غير المفوترة", "ملاحظة"], row=5)
+    wip_buckets = [("حتى 30 يوما", f'">="&{A}!$B$3-30', None, "حديث — فوتر في الدورة العادية"),
+                   ("31-60 يوما", f'">="&{A}!$B$3-60', f'"<"&{A}!$B$3-30', "تابع سبب التأخير"),
+                   ("61-90 يوما", f'">="&{A}!$B$3-90', f'"<"&{A}!$B$3-60', "اسأل قائد المشروع"),
+                   ("أكثر من 90 يوما", None, f'"<"&{A}!$B$3-90', "الأقدم — قرار فوترة أو شطب")]
+    for i, (label, lo, hi, note) in enumerate(wip_buckets):
+        row = 6 + i
+        crit = f'\'{SH_T}\'!$L${T_FIRST}:$L${T_LAST},">0"'
+        if lo:
+            crit += f',\'{SH_T}\'!$C${T_FIRST}:$C${T_LAST},{lo}'
+        if hi:
+            crit += f',\'{SH_T}\'!$C${T_FIRST}:$C${T_LAST},{hi}'
+        put(ws, row, 1, label, fill=PatternFill("solid", fgColor="F6ECD7"), align=CENTER)
+        put(ws, row, 2, f'=COUNTIFS({crit})', fill=FORMULA_FILL, fmt='0', align=CENTER)
+        put(ws, row, 3, f'=SUMIFS(\'{SH_T}\'!$L${T_FIRST}:$L${T_LAST},{crit})',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 4, note)
+    put(ws, 10, 1, "إجمالي العمل غير المفوتر", fill=PatternFill("solid", fgColor="F6ECD7"), align=CENTER)
+    put(ws, 10, 2, "=SUM(B6:B9)", fill=FORMULA_FILL, fmt='0', align=CENTER)
+    put(ws, 10, 3, "=SUM(C6:C9)", fill=FORMULA_FILL, fmt=MONEY)
+    ws.sheet_properties.tabColor = GOLD
+
+    # ===== استغلال-المنفذين =====
+    ws = wb.create_sheet(SH_UT)
+    setup_sheet(ws, "استغلال كل منفذ: اسم المنفذ في الخلية الصفراء وباقي الأعمدة معادلات (SAMPLE)",
+                [20, 16, 16, 14, 14, 16, 16])
+    header_row(ws, ["المنفذ", "ساعات قابلة للفوترة", "ساعات غير قابلة للفوترة",
+                    "إجمالي الساعات", "نسبة القابلة %", "قيمة الفوترة", "التكلفة"])
+    for i in range(12):
+        row = 3 + i
+        put(ws, row, 1, ROLES[i] if i < len(ROLES) else None, fill=INPUT_FILL)
+        put(ws, row, 2,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$F${T_FIRST}:$F${T_LAST},'
+            f'\'{SH_T}\'!$E${T_FIRST}:$E${T_LAST},$A{row},'
+            f'\'{SH_T}\'!$G${T_FIRST}:$G${T_LAST},"نعم"))', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 3,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$F${T_FIRST}:$F${T_LAST},'
+            f'\'{SH_T}\'!$E${T_FIRST}:$E${T_LAST},$A{row},'
+            f'\'{SH_T}\'!$G${T_FIRST}:$G${T_LAST},"لا"))', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 4, f'=IF($A{row}="","",B{row}+C{row})', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 5, f'=IF($A{row}="","",IF(D{row}=0,0,B{row}/D{row}))',
+            fill=FORMULA_FILL, fmt=PCT)
+        put(ws, row, 6,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$J${T_FIRST}:$J${T_LAST},'
+            f'\'{SH_T}\'!$E${T_FIRST}:$E${T_LAST},$A{row}))', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 7,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_T}\'!$K${T_FIRST}:$K${T_LAST},'
+            f'\'{SH_T}\'!$E${T_FIRST}:$E${T_LAST},$A{row}))', fill=FORMULA_FILL, fmt=MONEY)
+    ws.sheet_properties.tabColor = GOLD
+
+    # ===== إغلاق-المشاريع =====
+    ws = wb.create_sheet(SH_CLO)
+    setup_sheet(ws, "قائمة إغلاق المشاريع: الموانع تمنع الإكمال والمستحق تنبيه متابعة (SAMPLE)",
+                [9, 30, 13, 16, 16, 16, 16, 16, 14])
+    header_row(ws, ["الكود", "المشروع", "الحالة", "عمل غير مفوتر", "مراحل جاهزة للفوترة",
+                    "متبقي دفعة مقدمة", "أوامر تغيير مقترحة", "مستحق على العميل (تنبيه)",
+                    "جاهز للإغلاق"])
+    for i in range(P_ROWS):
+        row, prow = P_FIRST + i, P_FIRST + i
+        put(ws, row, 1, f'=IF(\'{SH_P}\'!$A{prow}="","",\'{SH_P}\'!A{prow})',
+            fill=FORMULA_FILL)
+        put(ws, row, 2, f'=IF($A{row}="","",\'{SH_P}\'!B{prow})', fill=FORMULA_FILL)
+        put(ws, row, 3, f'=IF($A{row}="","",\'{SH_P}\'!E{prow})',
+            fill=FORMULA_FILL, align=CENTER)
+        put(ws, row, 4, f'=IF($A{row}="","",\'{SH_P}\'!R{prow})',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 5,
+            f'=IF($A{row}="","",SUMIFS(\'{SH_M}\'!$F${M_FIRST}:$F${M_LAST},'
+            f'\'{SH_M}\'!$A${M_FIRST}:$A${M_LAST},$A{row},'
+            f'\'{SH_M}\'!$G${M_FIRST}:$G${M_LAST},"منجزة"))', fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 6, f'=IF($A{row}="","",\'{SH_P}\'!W{prow})',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 7,
+            f'=IF($A{row}="","",COUNTIFS(\'{SH_CO}\'!$A${CO_FIRST}:$A${CO_LAST},$A{row},'
+            f'\'{SH_CO}\'!$J${CO_FIRST}:$J${CO_LAST},"مقترح"))',
+            fill=FORMULA_FILL, fmt='0', align=CENTER)
+        put(ws, row, 8, f'=IF($A{row}="","",\'{SH_P}\'!O{prow})',
+            fill=FORMULA_FILL, fmt=MONEY)
+        put(ws, row, 9,
+            f'=IF($A{row}="","",IF(AND(D{row}<=0,E{row}<=0,F{row}<=0,G{row}=0),'
+            f'"جاهز","غير جاهز"))', fill=FORMULA_FILL, align=CENTER)
+    ws.sheet_properties.tabColor = "2E7D5B"
+
     # ===== الرئيسية (Home) أولًا =====
     ws = wb.create_sheet(SH_HOME, 0)
-    setup_sheet(ws, "ProjectLedger — الرئيسية (SAMPLE) — الإصدار 3 — 29/12/2026", [38, 22, 60])
+    setup_sheet(ws, "ProjectLedger — الرئيسية (SAMPLE) — الإصدار 4 — 01/01/2027", [38, 22, 60])
     put(ws, 2, 1, "ابدأ من هنا. الخلايا الصفراء للإدخال، والزرقاء فيها معادلات فلا تكتب فوقها. امسح بيانات SAMPLE من الخلايا الصفراء وأدخل بياناتك الفعلية. التواريخ بصيغة يوم/شهر/سنة.",
         fill=PatternFill("solid", fgColor="F6ECD7"))
     ws.merge_cells("A2:C2")
     links = [(SH_P, "المشاريع والعقود والتكلفة المخططة"), (SH_M, "مراحل الفوترة"),
              (SH_T, "الساعات والمهام"), (SH_I, "الفواتير ومتابعة التحصيل"),
+             (SH_CO, "أوامر التغيير وقيمة العقد المعدلة"),
+             (SH_RT, "استهلاك الساعات المدفوعة مقدما"),
              (SH_B, "التكلفة المخططة مقابل الفعلي"), (SH_CL, "ربحية العملاء"),
-             (SH_A, "أعمار المستحقات على العملاء"), (SH_D, "لوحة المؤشرات"),
+             (SH_A, "أعمار المستحقات على العملاء"),
+             (SH_WIP, "العمل غير المفوتر حسب قدمه"), (SH_UT, "استغلال كل منفذ"),
+             (SH_CLO, "قائمة إغلاق المشاريع"), (SH_D, "لوحة المؤشرات"),
              (SH_C, "فحوصات المطابقة"), (SH_GUIDE, "الدليل والشرح")]
     r = 4
     for name, desc in links:
@@ -566,14 +811,17 @@ def build(out_path):
                             ("المستحق على العملاء", f"='{SH_D}'!B7", MONEY),
                             ("عمل منفذ لم تصدر به فاتورة", f"='{SH_D}'!B9", MONEY),
                             ("الجاهز للفوترة من المراحل المنجزة", f"='{SH_D}'!B21", MONEY),
-                            ("متبقي التكلفة المخططة", f"='{SH_D}'!B24", MONEY)]:
+                            ("متبقي التكلفة المخططة", f"='{SH_D}'!B24", MONEY),
+                            ("قيمة العقود المعدلة", f"='{SH_D}'!B28", MONEY),
+                            ("ساعات مدفوعة مقدما متبقية", f"='{SH_D}'!B30", MONEY)]:
         put(ws, r, 1, label, fill=PatternFill("solid", fgColor="F6ECD7"))
         put(ws, r, 2, ref, fill=FORMULA_FILL, fmt=fmt)
         r += 1
     ws.sheet_properties.tabColor = GOLD
 
     # ترتيب نهائي: الرئيسية أولا والدليل أخيرا
-    order = [SH_HOME, SH_P, SH_M, SH_T, SH_I, SH_B, SH_CL, SH_A, SH_D, SH_C, SH_GUIDE]
+    order = [SH_HOME, SH_P, SH_M, SH_T, SH_I, SH_CO, SH_RT, SH_B, SH_CL, SH_A,
+             SH_WIP, SH_UT, SH_CLO, SH_D, SH_C, SH_GUIDE]
     wb._sheets = [wb[n] for n in order]
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"

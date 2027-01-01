@@ -53,14 +53,19 @@ check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
 check("localStorage persistence", "localStorage" in html)
 check("CSV export/import present",
       "btnExportProjects" in html and "fileImport" in html and "parseCsvRows" in html)
-check("v3 real-use markers",
-      all(x in html for x in ["الإصدار 3 — 29/12/2026","modeBar","btnExportExcel",
+check("v4 real-use markers",
+      all(x in html for x in ["الإصدار 4 — 01/01/2027","modeBar","btnExportExcel",
       "btnBackup","btnRestore","guidePanel","importPreview","data-report",
       "validateProject","validateInvoice","validateTimeEntry","importSheets",
       "validateBackup","buildExcelXml","clientStatements","fInvStatus",
       "milestoneForm","milestonesTable","budgetTable","clientTable","followTable",
       "validateMilestone","collectionFollowUps","wipAging","migrateState",
-      "btnTheme",'data-theme="dark"',"btnExportMilestones","pBudgetCost","iPromise"])
+      "btnTheme",'data-theme="dark"',"btnExportMilestones","pBudgetCost","iPromise",
+      "changeOrderForm","retainerForm","changeOrdersTable","retainersTable",
+      "wipBuckets","utilTable","closureTable","validateChangeOrder",
+      "validateRetainer","retainerBurndowns","wipAgingBuckets",
+      "personUtilization","closureReadiness","btnExportChangeOrders",
+      "btnExportRetainers","لا يمكن إكمال المشروع"])
       and 'mode:"empty"' in html and "اكتب كلمة: مسح" in html)
 check("no shadda in app/readme/workbook text", "ّ" not in html+readme+build_src+preview)
 check("dates shown day/month/year in app", "29/12/2026" in html and "fmtDateDMY" in html
@@ -70,7 +75,8 @@ check("dark mode persisted + no CDN theme",
 check("CRUD forms present", all(x in html for x in
       ["projectForm", "invoiceForm", "timeForm", "milestoneForm",
        "data-edit-project", "data-del-invoice", "data-edit-time",
-       "data-edit-milestone", "data-del-milestone"]))
+       "data-edit-milestone", "data-del-milestone", "changeOrderForm",
+       "retainerForm", "data-edit-change-order", "data-del-retainer"]))
 check("print styles present", "@media print" in html and "@page" in html)
 
 # ---------- responsive markers ----------
@@ -91,9 +97,10 @@ check("fluid chart bars", "max-width:100%" in html and ".bar-fill" in html)
 check("fluid type (clamp)", "clamp(" in html)
 
 # ---------- README / preview / CSV ----------
-check("README v3 real-use + live link",
+check("README v4 real-use + live link",
       "https://ahmedezzat72.github.io/services-projects-erp/" in readme
-      and "الإصدار 3 — 29/12/2026" in readme and "يبدأ فارغا" in readme
+      and "الإصدار 4 — 01/01/2027" in readme and "يبدأ فارغا" in readme
+      and "أوامر التغيير" in readme and "الساعات المدفوعة مقدما" in readme
       and "مراحل" in readme and "التكلفة المخططة" in readme
       and "يوم/شهر/سنة" in readme)
 check("README portfolio + GitHub links",
@@ -149,10 +156,10 @@ const seed = seedData("2026-12-26");
 out.nProjects = seed.projects.length;
 out.nInvoices = seed.invoices.length;
 out.nTime = seed.timeEntries.length;
-const st = computeState(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones);
+const st = computeState(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones, seed.changeOrders, seed.retainers);
 out.tot = st.totals; out.aging = st.aging; out.agingCount = st.agingCount;
 out.nMs = seed.milestones.length;
-out.checks = zeroChecks(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones)
+out.checks = zeroChecks(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones, seed.changeOrders, seed.retainers)
   .map(c => c.value);
 out.buckets = ["2026-12-27","2026-12-26","2026-12-25","2026-11-26","2026-11-25",
                "2026-10-27","2026-10-26","2026-09-27","2026-09-26"]
@@ -212,22 +219,30 @@ out.imp = {p:imp.projects.length, i:imp.invoices.length, t:imp.timeEntries.lengt
   errs:imp.errors, contract:imp.projects[0].contractValue};
 // v2: backup round-trip + rejection
 const bk = makeBackup({projects:seed.projects,invoices:seed.invoices,
-  timeEntries:seed.timeEntries,milestones:seed.milestones,asOf:"2026-12-26",mode:"sample"});
+  timeEntries:seed.timeEntries,milestones:seed.milestones,
+  changeOrders:seed.changeOrders,retainers:seed.retainers,asOf:"2026-12-26",mode:"sample"});
 const rt = validateBackup(JSON.parse(JSON.stringify(bk)));
 out.backup = {ok:rt.ok, p:rt.projects.length, i:rt.invoices.length, t:rt.timeEntries.length,
-  m:rt.milestones.length, version:bk.version,
+  m:rt.milestones.length, co:rt.changeOrders.length, rt:rt.retainers.length,
+  version:bk.version,
   bad:validateBackup({app:"other"}).ok,
   v2ok:validateBackup({app:"services-projects-erp",version:2,projects:seed.projects,
-    invoices:seed.invoices,timeEntries:seed.timeEntries}).ok};
+    invoices:seed.invoices,timeEntries:seed.timeEntries}).ok,
+  v3ok:validateBackup({app:"services-projects-erp",version:3,projects:seed.projects,
+    invoices:seed.invoices,timeEntries:seed.timeEntries,milestones:seed.milestones}).ok};
 const xml = buildExcelXml({projects:seed.projects,invoices:seed.invoices,
-  timeEntries:seed.timeEntries,milestones:seed.milestones}, "2026-12-26");
+  timeEntries:seed.timeEntries,milestones:seed.milestones,
+  changeOrders:seed.changeOrders,retainers:seed.retainers}, "2026-12-26");
 out.xml = {sheets:(xml.match(/<Worksheet /g)||[]).length,
   hasClient:xml.includes("كشوف العملاء"), hasAging:xml.includes("أعمار المستحقات"),
   hasMs:xml.includes("مراحل الفوترة"), hasBudget:xml.includes("التكلفة المخططة مقابل الفعلية"),
-  hasFollow:xml.includes("متابعة التحصيل")};
-out.clients = clientStatements(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones)
+  hasFollow:xml.includes("متابعة التحصيل"),
+  hasCo:xml.includes("أوامر التغيير"), hasRt:xml.includes("الساعات المدفوعة مقدما"),
+  hasWipAge:xml.includes("أعمار العمل غير المفوتر"),
+  hasUtil:xml.includes("استغلال المنفذين"), hasClosure:xml.includes("إغلاق المشاريع")};
+out.clients = clientStatements(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones, seed.changeOrders)
   .reduce((a,g)=>a+g.ar,0);
-out.clientMargin = clientStatements(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones)
+out.clientMargin = clientStatements(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones, seed.changeOrders)
   .reduce((a,g)=>a+g.margin,0);
 // v3: milestone validation + derived states + import
 out.valMs = validateMilestone({projectId:seed.projects[0].id,title:"",due:"2026-13-01",
@@ -246,11 +261,13 @@ out.impMs = {m:impMs.milestones.length, errs:impMs.errors.length};
 out.fuBroken = collectionFollowUps(seed.projects, seed.invoices, "2026-12-26")
   .filter(x=>x.promiseBroken).length;
 out.wipOldest = wipAging(seed.projects, seed.invoices, seed.timeEntries, "2026-12-26", seed.milestones)[0].ageDays;
+out.nCo = seed.changeOrders.length; out.nRt = seed.retainers.length;
 out.budgetStates = Object.values(st.byProject).map(s=>s.budgetState);
 const migrated = migrateState(JSON.parse(JSON.stringify(
   {projects:[{id:"a",code:"A"}],invoices:[{id:"i"}],timeEntries:[]})));
 out.migrated = {ms:migrated.milestones.length, budget:migrated.projects[0].budgetCost,
-  owner:migrated.invoices[0].followOwner};
+  owner:migrated.invoices[0].followOwner,
+  co:migrated.changeOrders.length, rt:migrated.retainers.length};
 
 // dates: DMY + ISO + Excel serial + Arabic month, display DMY
 out.dateParse = [parseDateLoose("29/12/2026"), parseDateLoose("2026-12-29"),
@@ -282,10 +299,12 @@ function sheetsFromXmlForTest(xmlText){
 }
 const rtImp = importSheets(sheetsFromXmlForTest(xml), []);
 const rtSt = computeState(rtImp.projects||[], rtImp.invoices||[],
-  rtImp.timeEntries||[], "2026-12-26", rtImp.milestones||[]);
+  rtImp.timeEntries||[], "2026-12-26", rtImp.milestones||[],
+  rtImp.changeOrders||[], rtImp.retainers||[]);
 out.roundTrip = {errs:rtImp.errors, p:(rtImp.projects||[]).length,
   i:(rtImp.invoices||[]).length, t:(rtImp.timeEntries||[]).length,
-  m:(rtImp.milestones||[]).length, tot:rtSt.totals,
+  m:(rtImp.milestones||[]).length, co:(rtImp.changeOrders||[]).length,
+  rt:(rtImp.retainers||[]).length, tot:rtSt.totals,
   follow:(rtImp.invoices||[]).filter(x=>x.followOwner||x.promiseDate).length,
   firstStart:rtImp.projects && rtImp.projects[0] && rtImp.projects[0].start,
   types:(rtImp.projects||[]).every(x=>typeof x.contractValue==="number")
@@ -295,6 +314,57 @@ out.xmlTyped = {dateStyle:xml.includes('ss:Format="dd/mm/yyyy"'),
   number:xml.includes('ss:Type="Number">180000'),
   noTextIsoDate:!/<Data ss:Type="String">\d{4}-\d{2}-\d{2}/.test(xml),
   titleDmy:xml.includes("حتى 26/12/2026")};
+
+// v4: change orders, retainer burn-down, WIP buckets, closure, utilisation
+out.v4 = {};
+const wb4 = wipAgingBuckets(seed.projects, seed.invoices, seed.timeEntries,
+  "2026-12-26", seed.milestones, seed.changeOrders);
+out.v4.wipBuckets = wb4.buckets; out.v4.wipCounts = wb4.counts;
+const rb4 = retainerBurndowns(seed.projects, seed.timeEntries, seed.retainers, "2026-12-26");
+out.v4.rbTot = rb4.totals;
+out.v4.rbRows = rb4.rows.map(x => ({code:x.project.code, used:x.used,
+  rem:x.remaining, over:x.overageHours, overVal:x.overageValue, burn:x.burnRate}));
+out.v4.pu = personUtilization(seed.timeEntries)
+  .map(g => ({person:g.person, total:g.totalHours, util:g.utilization}));
+const cr4 = closureReadiness(seed.projects, seed.invoices, seed.timeEntries,
+  "2026-12-26", seed.milestones, seed.changeOrders, seed.retainers);
+out.v4.ready = cr4.filter(x => x.ready).map(x => x.project.code);
+out.v4.blocked = cr4.filter(x => !x.ready).length;
+// self-approval rejected; approved by another person accepted; pending no effect
+out.v4.selfApprove = validateChangeOrder({number:"CO-99",projectId:seed.projects[0].id,
+  title:"x",requester:"محاسب",approver:"محاسب",requestedDate:"2026-12-01",
+  decisionDate:"2026-12-02",amount:1000,budgetDelta:0,status:"معتمد"},
+  seed.projects, seed.changeOrders, null).errors;
+out.v4.noApprover = validateChangeOrder({number:"CO-98",projectId:seed.projects[0].id,
+  title:"x",requester:"محاسب",approver:"",requestedDate:"2026-12-01",
+  decisionDate:"2026-12-02",amount:1000,budgetDelta:0,status:"معتمد"},
+  seed.projects, seed.changeOrders, null).errors.length;
+out.v4.dupCo = validateChangeOrder({number:"co-01",projectId:seed.projects[0].id,
+  title:"x",requester:"a",approver:"b",requestedDate:"2026-12-01",
+  decisionDate:"2026-12-02",amount:1000,budgetDelta:0,status:"معتمد"},
+  seed.projects, seed.changeOrders, null).errors.length;
+out.v4.rtBad = validateRetainer({projectId:seed.projects[0].id,title:"x",
+  periodStart:"2026-12-10",periodEnd:"2026-12-01",includedHours:-5,
+  rolloverHours:0,overageRate:0}, seed.projects, seed.retainers, null).errors.length;
+// Arabic import of change orders + retainers with numbered errors
+const imp4 = importSheets([
+  [["كود المشروع","رقم أمر التغيير","عنوان التغيير","طالب التغيير","معتمد التغيير",
+    "تاريخ الطلب","تاريخ القرار","مبلغ التغيير","حالة أمر التغيير"],
+   ["P01","CO-50","تغيير مستورد","محاسب","مدير العميل","01/12/2026","02/12/2026","7000","معتمد"],
+   ["P01","CO-51","اعتماد ذاتي","محاسب","محاسب","01/12/2026","02/12/2026","1000","معتمد"]],
+  [["كود المشروع","عنوان الساعات المدفوعة مقدما","بداية الفترة","نهاية الفترة",
+    "ساعات مشمولة","ساعات مرحلة","سعر ساعة الزيادة"],
+   ["P03","اتفاق مستورد","01/12/2026","31/12/2026","40","4","650"],
+   ["ZZZ","خاطئ","01/12/2026","31/12/2026","10","0","0"]]
+], seed.projects);
+out.v4.imp = {co:imp4.changeOrders.length, rt:imp4.retainers.length,
+  errs:imp4.errors};
+// old WIP lands in >90 bucket (synthetic, FIFO)
+const oldP = [{id:"op",code:"OP",name:"old",client:"c",type:"تنفيذ",status:"قيد التنفيذ",
+  contractValue:100000,hourlyRate:1000,retainerReceived:0,retainerApplied:0,directCosts:0}];
+const oldTe = [{id:"ot",projectId:"op",date:"2026-08-01",task:"t",person:"محاسب",
+  hours:10,billable:"yes",rate:1000,costRate:300}];
+out.v4.oldWip = wipAgingBuckets(oldP, [], oldTe, "2026-12-26", [], []).buckets;
 console.log(JSON.stringify(out));
 """
     with tempfile.TemporaryDirectory() as td:
@@ -314,7 +384,7 @@ console.log(JSON.stringify(out));
                         "retainerApplied": 133000, "retainerHeld": 82000,
                         "billableHours": 1169, "nonBillableHours": 191,
                         "totalHours": 1360, "utilization": 85.96,
-                        "remainingToBill": 492000, "overdueAmount": 142000,
+                        "remainingToBill": 521000, "overdueAmount": 142000,
                         "overdueCount": 6}
             for k, v in expected.items():
                 check(f"seed total {k}={v}", t[k] == v, f"got {t[k]}")
@@ -322,7 +392,7 @@ console.log(JSON.stringify(out));
                 "غير مستحق": 39000, "1-30": 37000, "31-60": 25000,
                 "61-90": 40000, "أكثر من 90": 40000}, str(o["aging"]))
             check("seed zero checks all 0.00",
-                  len(o["checks"]) == 9 and all(v == 0 for v in o["checks"]),
+                  len(o["checks"]) == 14 and all(v == 0 for v in o["checks"]),
                   str(o["checks"]))
             check("v3 seed milestones ready/overdue/budget",
                   o["nMs"] == 21 and t["msReady"] == 145000
@@ -358,16 +428,21 @@ console.log(JSON.stringify(out));
             check("v2 import numbered row errors",
                   len(o["imp"]["errs"]) == 2
                   and all("صف" in e for e in o["imp"]["errs"]), str(o["imp"]["errs"]))
-            check("v3 JSON backup round-trip + v2 accepted + foreign rejection",
+            check("v4 JSON backup round-trip + v2/v3 accepted + foreign rejection",
                   o["backup"]["ok"] and o["backup"]["p"] == 12
                   and o["backup"]["i"] == 18 and o["backup"]["t"] == 45
-                  and o["backup"]["m"] == 21 and o["backup"]["version"] == 3
-                  and o["backup"]["v2ok"] and o["backup"]["bad"] is False,
+                  and o["backup"]["m"] == 21 and o["backup"]["co"] == 6
+                  and o["backup"]["rt"] == 3 and o["backup"]["version"] == 4
+                  and o["backup"]["v2ok"] and o["backup"]["v3ok"]
+                  and o["backup"]["bad"] is False,
                   str(o["backup"]))
-            check("v3 Excel XML 9 sheets incl milestones/budget/followup",
-                  o["xml"]["sheets"] == 9 and o["xml"]["hasClient"]
+            check("v4 Excel XML 14 sheets incl change orders/retainers/closure",
+                  o["xml"]["sheets"] == 14 and o["xml"]["hasClient"]
                   and o["xml"]["hasAging"] and o["xml"]["hasMs"]
-                  and o["xml"]["hasBudget"] and o["xml"]["hasFollow"], str(o["xml"]))
+                  and o["xml"]["hasBudget"] and o["xml"]["hasFollow"]
+                  and o["xml"]["hasCo"] and o["xml"]["hasRt"]
+                  and o["xml"]["hasWipAge"] and o["xml"]["hasUtil"]
+                  and o["xml"]["hasClosure"], str(o["xml"]))
             check("v3 milestone validation + over-contract warning",
                   o["valMs"] >= 4 and o["valMsWarn"] >= 1, str(o["valMs"]))
             check("v3 milestone derived states", o["msStates"] ==
@@ -379,10 +454,12 @@ console.log(JSON.stringify(out));
                   f"{o['fuBroken']} {o['wipOldest']}")
             check("v3 budget states include overrun/at-risk",
                   "تجاوز" in o["budgetStates"], str(o["budgetStates"]))
-            check("v3 client margin ties + migration defaults",
+            check("v4 client margin ties + migration defaults",
                   o["clientMargin"] == 116130 and o["migrated"]["ms"] == 0
                   and o["migrated"]["budget"] == 0
-                  and o["migrated"]["owner"] == "", str(o["migrated"]))
+                  and o["migrated"]["owner"] == ""
+                  and o["migrated"]["co"] == 0 and o["migrated"]["rt"] == 0,
+                  str(o["migrated"]))
             check("v2 client statements AR ties to total",
                   o["clients"] == 181000, str(o["clients"]))
             check("date parsing DMY/ISO/serial/Arabic month + DMY display",
@@ -397,7 +474,8 @@ console.log(JSON.stringify(out));
                   str(o["semi"]))
             rt2 = o["roundTrip"]
             check("Excel export re-imports cleanly (counts, no errors)",
-                  (rt2["p"], rt2["i"], rt2["t"], rt2["m"]) == (12, 18, 45, 21)
+                  (rt2["p"], rt2["i"], rt2["t"], rt2["m"], rt2["co"], rt2["rt"])
+                  == (12, 18, 45, 21, 6, 3)
                   and not rt2["errs"], str(rt2["errs"][:4]))
             check("Excel round-trip totals preserved",
                   rt2["tot"]["contract"] == 1194000
@@ -406,6 +484,9 @@ console.log(JSON.stringify(out));
                   and rt2["tot"]["ar"] == 181000
                   and rt2["tot"]["budgetCost"] == 753000
                   and rt2["tot"]["msReady"] == 145000
+                  and rt2["tot"]["revisedContract"] == 1223000
+                  and rt2["tot"]["approvedChange"] == 29000
+                  and rt2["tot"]["pendingChange"] == 27000
                   and rt2["tot"]["totalHours"] == 1360, str(rt2["tot"]))
             check("Excel round-trip follow-up fields + typed numbers/dates",
                   rt2["follow"] >= 1 and rt2["types"]
@@ -413,6 +494,42 @@ console.log(JSON.stringify(out));
                   str(rt2))
             check("Excel export typed date/number cells dd/mm/yyyy",
                   all(o["xmlTyped"].values()), str(o["xmlTyped"]))
+            v4 = o["v4"]
+            check("v4 seed change orders approved/pending/revised",
+                  o["nCo"] == 6 and o["nRt"] == 3
+                  and t["approvedChange"] == 29000 and t["pendingChange"] == 27000
+                  and t["revisedContract"] == 1223000 and t["coTotal"] == 71000,
+                  str(t))
+            check("v4 WIP aging buckets sum to WIP (FIFO)",
+                  v4["wipBuckets"] == {"حتى 30 يوما": 126190, "31-60 يوما": 39610,
+                                       "61-90 يوما": 0, "أكثر من 90 يوما": 0}
+                  and sum(v4["wipBuckets"].values()) == 165800,
+                  str(v4["wipBuckets"]))
+            check("v4 old synthetic WIP lands in >90 bucket",
+                  v4["oldWip"]["أكثر من 90 يوما"] == 10000, str(v4["oldWip"]))
+            check("v4 retainer burn-down totals + overage",
+                  v4["rbTot"] == {"included": 90, "rollover": 6, "used": 81,
+                                  "remaining": 21, "overageHours": 6,
+                                  "overageValue": 5400, "count": 3}
+                  and any(r["code"] == "P01" and r["over"] == 6
+                          and r["overVal"] == 5400 for r in v4["rbRows"]),
+                  str(v4["rbTot"]))
+            check("v4 utilisation by person sums to total hours",
+                  sum(g["total"] for g in v4["pu"]) == 1360
+                  and len(v4["pu"]) == 4, str(v4["pu"]))
+            check("v4 closure readiness ready/blocked",
+                  v4["ready"] == ["P04", "P07", "P10", "P12"]
+                  and v4["blocked"] == 8, str(v4["ready"]))
+            check("v4 self-approval + missing approver + dup CO rejected",
+                  len(v4["selfApprove"]) >= 1 and v4["noApprover"] >= 1
+                  and v4["dupCo"] >= 1, str(v4["selfApprove"]))
+            check("v4 retainer validation catches period/hours",
+                  v4["rtBad"] >= 2, str(v4["rtBad"]))
+            check("v4 Arabic import CO/retainer + numbered errors",
+                  v4["imp"]["co"] == 1 and v4["imp"]["rt"] == 1
+                  and len(v4["imp"]["errs"]) == 2
+                  and all("صف" in e for e in v4["imp"]["errs"]),
+                  str(v4["imp"]))
 
 # ---------- workbook structure ----------
 from openpyxl import load_workbook
@@ -420,9 +537,11 @@ xlsx = ROOT / "services-projects-erp.xlsx"
 check("workbook exists", xlsx.exists())
 wb = load_workbook(xlsx)
 expected_sheets = ["الرئيسية", "مشاريع-عقود", "مراحل-فوترة", "ساعات-مهام",
-                   "فواتير-تحصيل", "موازنة-مقابل-فعلي", "ربحية-عملاء",
-                   "أعمار المستحقات", "لوحة", "فحوصات", "شرح"]
-check("11 Arabic sheets Home first guide last",
+                   "فواتير-تحصيل", "أوامر-تغيير", "ساعات-مدفوعة-مقدما",
+                   "موازنة-مقابل-فعلي", "ربحية-عملاء", "أعمار المستحقات",
+                   "أعمار-العمل-غير-المفوتر", "استغلال-المنفذين", "إغلاق-المشاريع",
+                   "لوحة", "فحوصات", "شرح"]
+check("16 Arabic sheets Home first guide last",
       wb.sheetnames == expected_sheets, str(wb.sheetnames))
 check("home links to sheets + back-to-home links",
       wb["الرئيسية"]["A4"].hyperlink is not None
@@ -440,7 +559,9 @@ for name in expected_sheets:
           ws.page_setup.orientation == "landscape"
           and str(ws.page_setup.paperSize) == str(ws.PAPERSIZE_A4))
 for name in ["مشاريع-عقود", "مراحل-فوترة", "ساعات-مهام", "فواتير-تحصيل",
-             "موازنة-مقابل-فعلي", "ربحية-عملاء", "لوحة", "فحوصات"]:
+             "أوامر-تغيير", "ساعات-مدفوعة-مقدما", "موازنة-مقابل-فعلي",
+             "ربحية-عملاء", "أعمار-العمل-غير-المفوتر", "استغلال-المنفذين",
+             "إغلاق-المشاريع", "لوحة", "فحوصات"]:
     ws = wb[name]
     check(f"freeze panes: {name}", bool(ws.freeze_panes))
     check(f"auto filter: {name}", bool(ws.auto_filter.ref))
@@ -452,14 +573,15 @@ formulas = " ".join(str(c.value) for row in wb["مشاريع-عقود"].iter_row
                     for c in row if isinstance(c.value, str)
                     and c.value.startswith("="))
 check("project SUMIFS formulas", formulas.count("SUMIFS") >= 30)
-check("earned cap MIN + WIP MAX formulas",
-      "MIN(F3,P3)" in formulas and "MAX(Q3-M3,0)" in formulas)
+check("earned cap MIN revised + WIP MAX formulas",
+      "MIN(AJ3,P3)" in formulas and "MAX(Q3-M3,0)" in formulas)
 check("spare project rows have formulas", isinstance(ws["M32"].value, str)
       and ws["M32"].value.startswith("="))
 check("data validations present",
       len(wb["مشاريع-عقود"].data_validations.dataValidation) >= 2
       and len(wb["ساعات-مهام"].data_validations.dataValidation) >= 1
-      and len(wb["مراحل-فوترة"].data_validations.dataValidation) >= 1)
+      and len(wb["مراحل-فوترة"].data_validations.dataValidation) >= 1
+      and len(wb["أوامر-تغيير"].data_validations.dataValidation) >= 1)
 aging_f = " ".join(str(c.value) for row in wb["أعمار المستحقات"].iter_rows()
                    for c in row if isinstance(c.value, str))
 check("aging SUMIFS/COUNTIFS", "SUMIFS" in aging_f and "COUNTIFS" in aging_f)
@@ -486,7 +608,7 @@ if soffice:
         if converted.exists():
             wb2 = load_workbook(converted, data_only=True)
             vals = [wb2["فحوصات"].cell(row=rw, column=2).value
-                    for rw in range(3, 12)]
+                    for rw in range(3, 17)]
             check("recalculated zero checks = 0",
                   all(v is not None and abs(v) < 0.005 for v in vals), str(vals))
             dash = wb2["لوحة"]
@@ -502,6 +624,20 @@ if soffice:
                   and abs(dash["B23"].value - 753000) < 0.01
                   and abs(dash["B24"].value - 167130) < 0.01,
                   f"{dash['B21'].value} {dash['B23'].value} {dash['B24'].value}")
+            check("recalculated v4 dashboard revised/retainer/blocked",
+                  abs(dash["B27"].value - 29000) < 0.01
+                  and abs(dash["B28"].value - 1223000) < 0.01
+                  and abs(dash["B29"].value - 27000) < 0.01
+                  and abs(dash["B30"].value - 21) < 0.01
+                  and abs(dash["B31"].value - 6) < 0.01
+                  and abs(dash["B32"].value - 5400) < 0.01
+                  and dash["B34"].value == 8,
+                  f"{dash['B27'].value} {dash['B28'].value} {dash['B30'].value} "
+                  f"{dash['B32'].value} {dash['B34'].value}")
+            check("recalculated v4 WIP aging total + utilisation hours",
+                  abs(wb2["أعمار-العمل-غير-المفوتر"]["C10"].value - 165800) < 0.01
+                  and abs(sum(wb2["استغلال-المنفذين"].cell(row=rw, column=4).value or 0
+                              for rw in range(3, 7)) - 1360) < 0.01)
             errors = []
             for ws2 in wb2.worksheets:
                 for row in ws2.iter_rows():

@@ -4,8 +4,10 @@
 
 > الصورة أعلاه **رسم توضيحي (illustration) مولد من قيم SAMPLE، وليست لقطة شاشة** من التطبيق.
 
-**ماذا يفعل هذا النظام؟** تابع في شاشة واحدة قيمة العقود، وما تمت فوترته وتحصيله، والمبالغ المستحقة على العملاء موزعة حسب مدة التأخير، والعمل الذي تم تنفيذه ولم تصدر به فاتورة بعد (WIP)، ومتبقي الدفعات المقدمة، والساعات القابلة للفوترة ونسبتها إلى إجمالي الساعات، وهامش ربح كل مشروع، ومراحل الفوترة الجاهزة والمتأخرة، والتكلفة المخططة مقابل الفعلية مع توقع تكلفة الإتمام، ومتابعة التحصيل، وربحية كل عميل. تتحدث كل الأرقام عند تغيير الفلاتر، وفحوصات المطابقة يجب أن تكون نتيجتها **0.00** دائما. التواريخ تظهر بصيغة يوم/شهر/سنة مثل 29/12/2026.
+**ماذا يفعل هذا النظام؟** تابع في شاشة واحدة قيمة العقود، وما تمت فوترته وتحصيله، والمبالغ المستحقة على العملاء موزعة حسب مدة التأخير، والعمل الذي تم تنفيذه ولم تصدر به فاتورة بعد (WIP) موزعا حسب قدمه، ومتبقي الدفعات المقدمة، واستهلاك الساعات المدفوعة مقدما، وأوامر التغيير وقيمة العقد المعدلة، وقائمة إغلاق المشروع، واستغلال كل منفذ، والساعات القابلة للفوترة ونسبتها إلى إجمالي الساعات، وهامش ربح كل مشروع، ومراحل الفوترة الجاهزة والمتأخرة، والتكلفة المخططة مقابل الفعلية مع توقع تكلفة الإتمام، ومتابعة التحصيل، وربحية كل عميل. تتحدث كل الأرقام عند تغيير الفلاتر، وفحوصات المطابقة يجب أن تكون نتيجتها **0.00** دائما. التواريخ تظهر بصيغة يوم/شهر/سنة مثل 29/12/2026.
 
+> **الإصدار 4 — 01/01/2027:** أوامر تغيير برقم وطالب ومعتمد مختلف عن الطالب وتاريخي طلب وقرار ومبلغ قد يكون سالبا عند تخفيض النطاق؛ الأمر المعتمد فقط يغير قيمة العقد المعدلة (الأصلية + المعتمدة) التي تستخدم في حد قيمة العمل المنفذ والمتبقي من العقد والهامش المتوقع، والمقترح والمرفوض والملغي لا يغيرون أي رقم. واستهلاك الساعات المدفوعة مقدما لكل اتفاق: ساعات مشمولة ومرحلة ومستخدمة داخل الفترة ومتبقية وزيادة تقيم بسعر ساعة الزيادة ومعدل استهلاك يقارن نسبة المستخدمة بنسبة الفترة المنقضية. والعمل غير المفوتر موزع على فئات قدم (حتى 30 يوما، و31-60، و61-90، وأكثر من 90) على أساس أن الفواتير تغطي أقدم ساعات أولا ومجموع الفئات يساوي إجمالي العمل غير المفوتر. وقائمة إغلاق لكل مشروع تمنع تغيير الحالة إلى مكتمل ما دام فيه عمل غير مفوتر أو مراحل جاهزة للفوترة أو متبقي دفعة مقدمة أو أوامر تغيير مقترحة، والمستحق على العميل تنبيه متابعة فقط. وتقرير استغلال كل منفذ. بيانات الإصدارات السابقة ونسخها الاحتياطية تعمل كما هي دون فقد، والنسخة الاحتياطية الجديدة بالإصدار 4.
+>
 > **الإصدار 3 — 29/12/2026:** مراحل فوترة (مخططة، أو منجزة وجاهزة للفوترة، أو تمت فوترتها، أو ملغاة) مع تنبيهات التأخير، وتكلفة مخططة وساعات مخططة تقارن بالفعلي مع نسبة إنجاز تقديرية وتكلفة نهائية متوقعة وهامش متوقع، ومتابعة تحصيل لكل فاتورة (مسؤول، وخطوة تالية، ووعد بالسداد) دون إرسال أي رسائل، وربحية كل عميل مع متوسط التأخير المرجح بالمبلغ، ووضع ليلي يحفظ اختيارك. بيانات الإصدار السابق ونسخه الاحتياطية تعمل كما هي دون فقد.
 >
 > **الإصدار 2 — 27/12/2026:** يفتح التطبيق فارغا لتدخل بياناتك، وبياناتك المحفوظة من قبل في المتصفح تبقى كما هي. بيانات SAMPLE اختيارية للتجربة ومعلنة بوضوح. فيه استيراد Excel وCSV بعناوين أعمدة بالعربية أو الإنجليزية مع معاينة وأخطاء مرقمة برقم الصف، وتنزيل تقرير Excel منسق يجهز في متصفحك، ونسخة احتياطية JSON واستعادة بعد التحقق الكامل، وتقارير للطباعة، ودليل استخدام بالعربية داخل التطبيق.
@@ -37,13 +39,18 @@
 | 📞 متابعة التحصيل | مسؤول وخطوة تالية ووعد بالسداد لكل فاتورة، ووعود السداد التي فاتت تظهر أولا. قائمة عمل داخل التطبيق فقط، ولا يرسل أي رسائل |
 | 👥 ربحية العملاء | هامش ربح كل عميل ونسبته، والجاهز للفوترة، وأقدم تأخير، ومتوسط التأخير مرجحا بالمبلغ |
 | 🌙 الوضع الليلي | زر للتبديل بين الوضعين النهاري والليلي، ويحفظ اختيارك في المتصفح |
-| ✅ فحوصات المطابقة | 9 فحوصات يجب أن تكون نتيجة كل منها 0.00 دائما |
+| 📝 أوامر التغيير | رقم وطالب ومعتمد مختلف عن الطالب ومبلغ موجب أو سالب؛ المعتمد فقط يغير قيمة العقد المعدلة |
+| 🔋 الساعات المدفوعة مقدما | مشمولة ومرحلة ومستخدمة ومتبقية وزيادة بسعرها ومعدل استهلاك مقابل نسبة الفترة المنقضية |
+| 🕰️ أعمار العمل غير المفوتر | فئات قدم حتى 30 و31-60 و61-90 وأكثر من 90 يوما، ومجموعها يساوي إجمالي العمل غير المفوتر |
+| 🔒 إغلاق المشاريع | موانع الإكمال لكل مشروع، وتمنع تغيير الحالة إلى مكتمل حتى تعالج |
+| 👤 استغلال المنفذين | ساعات كل منفذ القابلة وغير القابلة ونسبتها وقيمة فوترته وتكلفته |
+| ✅ فحوصات المطابقة | 14 فحصا يجب أن تكون نتيجة كل منها 0.00 دائما |
 
 **الفلاتر:** البحث، والعميل، وحالة المشروع، ونوع المشروع، وحالة الفاتورة، وتاريخ حساب أعمار المستحقات. عند تغييرها تتحدث المؤشرات والرسوم والجداول معا. وفي التطبيق أيضا استيراد وتنزيل CSV وExcel، وطباعة، وتجربة بيانات SAMPLE، ومسح كل البيانات.
 
 **التواريخ والأرقام في الاستيراد والتصدير:** اكتب التاريخ بصيغة يوم/شهر/سنة مثل 29/12/2026. يقبل الاستيراد أيضا التاريخ بصيغة سنة-شهر-يوم، وخلايا التاريخ الحقيقية في Excel. وفي تقرير Excel المنزل تكون التواريخ خلايا تاريخ حقيقية منسقة يوم/شهر/سنة، والأرقام أرقاما حقيقية لا نصا، ويمكنك إعادة استيراد التقرير نفسه دون أن تتغير الإجماليات.
 
-البيانات التجريبية فيها **12 مشروعا** بأنواع مختلفة، ولكل مشروع تكلفة مخططة وساعات مخططة، و**21 مرحلة فوترة**، و**45 قيد ساعات**، و**18 فاتورة** بعضها مسدد جزئيا وتواريخ استحقاقها موزعة على كل فئات التأخير. تواريخ البيانات التجريبية محسوبة من يوم فتح التطبيق حتى تبقى فئات التأخير صحيحة دائما.
+البيانات التجريبية فيها **12 مشروعا** بأنواع مختلفة، ولكل مشروع تكلفة مخططة وساعات مخططة، و**21 مرحلة فوترة**، و**45 قيد ساعات**، و**18 فاتورة** بعضها مسدد جزئيا وتواريخ استحقاقها موزعة على كل فئات التأخير، و**6 أوامر تغيير** (3 معتمدة صافيها 29,000 ج فتصبح قيمة العقود المعدلة 1,223,000 ج، و2 مقترحة بقيمة 27,000 ج لا تغير أي رقم، و1 مرفوض)، و**3 اتفاقات ساعات مدفوعة مقدما** (مشمولة 90 ساعة ومرحلة 6 ومستخدمة 81 ومتبقية 21 وزيادة 6 ساعات بقيمة 5,400 ج). تواريخ البيانات التجريبية محسوبة من يوم فتح التطبيق حتى تبقى فئات التأخير صحيحة دائما.
 
 ## لقطات / معاينة
 
@@ -71,12 +78,14 @@ python3 tests/run_tests.py
 ## طريقة الحساب والافتراضات
 
 - **المستحق على العملاء** = مبلغ الفواتير الصادرة − المبلغ المحصل.
-- **قيمة العمل المنفذ** = الساعات القابلة للفوترة × سعر فوترة الساعة، **وبحد أقصى قيمة العقد** لكل مشروع.
+- **قيمة العقد المعدلة** = قيمة العقد الأصلية + أوامر التغيير المعتمدة فقط. **قيمة العمل المنفذ** = الساعات القابلة للفوترة × سعر فوترة الساعة، **وبحد أقصى قيمة العقد المعدلة** لكل مشروع.
 - **العمل المنفذ الذي لم تصدر به فاتورة (WIP)** = قيمة العمل المنفذ − مبلغ الفواتير الصادرة، ولا يقل عن صفر. و**الفواتير الزائدة على قيمة العمل المنفذ** = مبلغ الفواتير الصادرة − قيمة العمل المنفذ، ولا تقل عن صفر. لذلك لا يظهر الرقمان معا لمشروع واحد.
 - **متبقي الدفعة المقدمة** = الدفعة المقدمة المستلمة − المبلغ المخصوم منها على الفواتير.
 - **تكلفة المشروع** = كل الساعات (القابلة للفوترة وغير القابلة) × تكلفة الساعة + التكاليف المباشرة. **هامش الربح** = مبلغ الفواتير الصادرة − تكلفة المشروع، و**نسبة الهامش** = هامش الربح ÷ مبلغ الفواتير الصادرة.
 - **نسبة الساعات القابلة للفوترة** = الساعات القابلة للفوترة ÷ إجمالي الساعات.
 - **فئة التأخير** تحسب من تاريخ استحقاق الفاتورة حتى تاريخ الحساب الذي اخترته، وعلى المبلغ المتبقي فقط: غير مستحقة بعد، أو من 1 إلى 30 يوما، أو من 31 إلى 60، أو من 61 إلى 90، أو أكثر من 90 يوما.
+- **متبقي الساعات المدفوعة مقدما** = المشمولة + المرحلة − المستخدمة داخل الفترة، ولا يقل عن صفر؛ وما زاد فهو زيادة تقيم بسعر ساعة الزيادة. **معدل الاستهلاك** = نسبة الساعات المستخدمة ÷ نسبة الفترة المنقضية حتى تاريخ الحساب.
+- **أعمار العمل غير المفوتر:** الفواتير تغطي أقدم ساعات قابلة للفوترة أولا، والجزء غير المفوتر من كل قيد يوضع في فئة قدمه حتى تاريخ الحساب.
 - كل فاتورة وقيد ساعات مرتبط بمشروع واحد، وهذا تبسيط مقصود لسهولة الاستخدام. واسم العميل يكتب في بيانات المشروع.
 
 ## أوراق ملف Excel المرافق
@@ -92,7 +101,12 @@ python3 tests/run_tests.py
 | ربحية-عملاء | هامش ربح كل عميل ونسبته والجاهز للفوترة |
 | أعمار المستحقات | تاريخ حساب الأعمار وفئات التأخير بمعادلات حية |
 | لوحة | مؤشرات حية تشمل الجاهز للفوترة ومتبقي التكلفة المخططة ووعود السداد التي فاتت |
-| فحوصات | 9 فحوصات مطابقة يجب أن تكون نتيجة كل منها 0.00 |
+| فحوصات | 14 فحص مطابقة يجب أن تكون نتيجة كل منها 0.00 |
+| أوامر-تغيير | 40 صفا لأوامر التغيير مع تنبيه عند الاعتماد الذاتي أو غياب المعتمد |
+| ساعات-مدفوعة-مقدما | 30 صفا لاتفاقات الساعات مع المستخدم والمتبقي والزيادة ومعدل الاستهلاك بمعادلات حية |
+| أعمار-العمل-غير-المفوتر | فئات قدم العمل غير المفوتر بمعادلات حية على الجزء غير المفوتر من كل قيد ساعات |
+| استغلال-المنفذين | ساعات كل منفذ ونسبتها القابلة للفوترة وقيمة فوترته وتكلفته |
+| إغلاق-المشاريع | موانع إغلاق كل مشروع وحالته: جاهز أو غير جاهز |
 | شرح | الدليل في آخر ورقة: الغرض من الملف وطريقة الحساب والافتراضات وكيف تبدأ فترة جديدة |
 
 الملف مهيأ للطباعة على ورق A4 بالعرض، وصفوف العناوين ثابتة عند التمرير، وعلى الجداول فلاتر، وفيه قوائم اختيار للنوع والحالة وقابلية الفوترة.
@@ -108,6 +122,11 @@ python3 tests/run_tests.py
 7. مراحل مخططة + جاهزة + مفوترة − إجمالي المراحل (بدون ملغاة) = **0.00**
 8. متبقي التكلفة المخططة − (التكلفة المخططة − التكلفة الفعلية للمشاريع ذات التكلفة المخططة) = **0.00**
 9. مجموع هامش العملاء − هامش المشاريع = **0.00**
+10. قيمة العقود المعدلة − (الأصلية + أوامر التغيير المعتمدة) = **0.00**
+11. أوامر معتمدة + مقترحة + مرفوضة + ملغاة − إجمالي أوامر التغيير = **0.00**
+12. مجموع فئات قدم العمل غير المفوتر − إجمالي العمل غير المفوتر = **0.00**
+13. متبقي الساعات المدفوعة مقدما − الزيادة − (المشمولة + المرحلة − المستخدمة) = **0.00**
+14. مجموع ساعات المنفذين − إجمالي الساعات = **0.00**
 
 تتحقق الاختبارات الآلية من هذه الفحوصات في تطبيق الويب وفي ملف Excel بعد إعادة حسابه، وتتحقق أيضا من الاستيراد والتصدير وإعادة الاستيراد دون تغيير الإجماليات، ومن صيغة التواريخ يوم/شهر/سنة، ومن عمل التصميم على مقاسات الشاشات المختلفة.
 
@@ -128,4 +147,4 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**ProjectLedger** is a single-file Arabic RTL web app plus an 11-sheet Excel workbook (Home first, guide last) for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; nine zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. Version 3 (29/12/2026) adds billing milestones (planned/done-ready-to-bill/invoiced/cancelled), budget-vs-actual with completion and forecast cost/margin, collection follow-up (owner/next step/payment promise, no sending), client profitability with weighted overdue days, WIP aging, and a persisted dark mode; v2 data and backups migrate without loss. Version 2 (27/12/2026) is for real use: empty start (existing saved data preserved), optional labelled SAMPLE, wipe with double confirmation, Excel/CSV import with preview and numbered row errors, local formatted Excel export (no CDN), validated JSON backup/restore, print reports, Arabic in-app guide, and strict validation. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
+**ProjectLedger** is a single-file Arabic RTL web app plus a 16-sheet Excel workbook (Home first, guide last) for small services/consulting businesses: contracts, billable hours & tasks, invoices & collections, WIP/unbilled (earned value capped at contract), retainers held, project margin, utilization, and AR aging (not due / 1–30 / 31–60 / 61–90 / 90+) against an editable as-of date. Unified filters (search, client, status, project type) drive KPIs, pure-CSS charts and tables together; CRUD for projects, invoices and time entries; CSV export/import; print styles; localStorage persistence; fourteen zero-difference reconciliation checks that must read 0.00. Fully responsive (phone/tablet/iPad/laptop/desktop, ≥44px touch targets, 16px inputs, safe-area insets, horizontally scrolling tables). Zero external dependencies. Version 4 (01/01/2027) adds change orders (requester and a different approver; only approved orders change the revised contract value that caps earned value), prepaid-hours burn-down (included + rollover − used in period, overage valued at the agreed rate, burn rate versus elapsed period share), FIFO WIP aging buckets reconciling exactly to total WIP, a project closure checklist that blocks marking a project complete while unbilled work, ready milestones, retainer held or pending change orders remain (outstanding AR is a follow-up warning only), and per-person utilisation; earlier data and backups migrate without loss and new backups are version 4. Version 3 (29/12/2026) adds billing milestones (planned/done-ready-to-bill/invoiced/cancelled), budget-vs-actual with completion and forecast cost/margin, collection follow-up (owner/next step/payment promise, no sending), client profitability with weighted overdue days, WIP aging, and a persisted dark mode; v2 data and backups migrate without loss. Version 2 (27/12/2026) is for real use: empty start (existing saved data preserved), optional labelled SAMPLE, wipe with double confirmation, Excel/CSV import with preview and numbered row errors, local formatted Excel export (no CDN), validated JSON backup/restore, print reports, Arabic in-app guide, and strict validation. The web demo was built with AI assistance and designed by accountant Ahmed Ezzat Ahmed (financial reporting / P&L / revenue reconciliation / Excel systems), Cairo & Remote. Live demo: https://ahmedezzat72.github.io/services-projects-erp/ · Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72

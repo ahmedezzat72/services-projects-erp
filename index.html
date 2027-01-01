@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ProjectLedger — دفتر المشاريع والخدمات | v3 للاستخدام الفعلي</title>
-<meta name="description" content="نظام عربي لإدارة مشاريع الخدمات في عملك الفعلي: يبدأ فارغا لتدخل بياناتك، ويتابع العقود ومراحل الفوترة، والتكلفة المخططة مقابل الفعلية، والساعات القابلة للفوترة، والفواتير والتحصيل، والعمل الذي لم تصدر به فاتورة بعد، والدفعات المقدمة، وربحية كل عميل ومشروع، والمبالغ المستحقة على العملاء حسب مدة التأخير. فيه استيراد وتصدير Excel ونسخة احتياطية ووضع ليلي، وبيانات SAMPLE اختيارية للتجربة فقط.">
+<title>ProjectLedger — دفتر المشاريع والخدمات | v4 للاستخدام الفعلي</title>
+<meta name="description" content="نظام عربي لإدارة مشاريع الخدمات في عملك الفعلي: يبدأ فارغا لتدخل بياناتك، ويتابع العقود ومراحل الفوترة، والتكلفة المخططة مقابل الفعلية، والساعات القابلة للفوترة، والفواتير والتحصيل، والعمل الذي لم تصدر به فاتورة بعد موزعا حسب قدمه، والدفعات المقدمة واستهلاك الساعات المدفوعة مقدما، وأوامر التغيير المعتمدة وقيمة العقد المعدلة، وقائمة إغلاق المشروع، واستغلال كل منفذ، وربحية كل عميل ومشروع، والمبالغ المستحقة على العملاء حسب مدة التأخير. فيه استيراد وتصدير Excel ونسخة احتياطية ووضع ليلي، وبيانات SAMPLE اختيارية للتجربة فقط.">
 <style>
 :root{
   --plum:#2b1230; --plum2:#3d1a44; --plum3:#55245f; --gold:#c9a45c; --gold2:#e6c98a;
@@ -219,9 +219,9 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
 <body>
 <header class="hero">
   <div class="wrap">
-    <span class="badge">الإصدار 3 — 29/12/2026</span><span class="badge">للاستخدام الفعلي</span><span class="badge">عربي RTL</span><span class="badge">بدون مكتبات خارجية</span>
+    <span class="badge">الإصدار 4 — 01/01/2027</span><span class="badge">للاستخدام الفعلي</span><span class="badge">عربي RTL</span><span class="badge">بدون مكتبات خارجية</span>
     <h1>ProjectLedger <span class="gold">— دفتر المشاريع والخدمات</span></h1>
-    <p>تابع في شاشة واحدة: قيمة العقود، وما تمت فوترته وتحصيله، والمبالغ المستحقة على العملاء موزعة حسب مدة التأخير، والعمل الذي تم تنفيذه ولم تصدر به فاتورة بعد (WIP)، ومتبقي الدفعات المقدمة، والساعات القابلة للفوترة ونسبتها إلى إجمالي الساعات، وهامش ربح كل مشروع. ويشمل أيضا مراحل الفوترة الجاهزة والمتأخرة، والتكلفة المخططة مقابل الفعلية مع توقع تكلفة الإتمام، ومتابعة التحصيل بمسؤول ووعد سداد، وربحية كل عميل. تتحدث كل الأرقام عند تغيير الفلاتر، وفحوصات المطابقة يجب أن تكون نتيجتها <b>0.00</b> دائما.</p>
+    <p>تابع في شاشة واحدة: قيمة العقود، وما تمت فوترته وتحصيله، والمبالغ المستحقة على العملاء موزعة حسب مدة التأخير، والعمل الذي تم تنفيذه ولم تصدر به فاتورة بعد (WIP)، ومتبقي الدفعات المقدمة، والساعات القابلة للفوترة ونسبتها إلى إجمالي الساعات، وهامش ربح كل مشروع. ويشمل أيضا مراحل الفوترة الجاهزة والمتأخرة، والتكلفة المخططة مقابل الفعلية مع توقع تكلفة الإتمام، ومتابعة التحصيل بمسؤول ووعد سداد، وربحية كل عميل. ويضيف الإصدار 4 أوامر تغيير بمعتمد مختلف عن الطالب لا تغير قيمة العقد إلا بعد الاعتماد، واستهلاك الساعات المدفوعة مقدما مع الساعات المرحلة والزيادة ومعدل الاستهلاك، وأعمار العمل غير المفوتر، وقائمة إغلاق تمنع إكمال مشروع فيه بنود مفتوحة، وتقرير استغلال كل منفذ. تتحدث كل الأرقام عند تغيير الفلاتر، وفحوصات المطابقة يجب أن تكون نتيجتها <b>0.00</b> دائما.</p>
     <p id="modeBar" class="badge" role="status"></p>
     <p class="muted" style="color:#d8c69c">صممه المحاسب أحمد عزت أحمد — تقارير مالية / P&amp;L / تسوية إيرادات / أنظمة Excel — القاهرة وعن بعد (Cairo &amp; Remote). العرض التجريبي على الويب بني بمساعدة الذكاء الاصطناعي.</p>
   </div>
@@ -246,6 +246,8 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <button type="button" id="btnExportInvoices" class="ghost">تصدير الفواتير CSV</button>
     <button type="button" id="btnExportTime" class="ghost">تصدير الساعات CSV</button>
     <button type="button" id="btnExportMilestones" class="ghost">تصدير المراحل CSV</button>
+    <button type="button" id="btnExportChangeOrders" class="ghost">تصدير أوامر التغيير CSV</button>
+    <button type="button" id="btnExportRetainers" class="ghost">تصدير الساعات المدفوعة مقدما CSV</button>
     <button type="button" id="btnTheme" class="ghost" aria-pressed="false">الوضع الليلي</button>
     <button type="button" id="btnImport" class="ghost">استيراد Excel / CSV</button>
     <input id="fileImport" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" aria-label="اختيار ملف Excel أو CSV للاستيراد">
@@ -263,6 +265,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <button type="button" class="ghost" data-report="client">طباعة كشوف العملاء</button>
     <button type="button" class="ghost" data-report="milestones">طباعة المراحل والموازنة</button>
     <button type="button" class="ghost" data-report="followup">طباعة متابعة التحصيل</button>
+    <button type="button" class="ghost" data-report="closure">طباعة الإغلاق والاستغلال</button>
   </div>
   <p class="muted msg" id="ioMsg" role="status"></p>
   <div id="importPreview" aria-live="polite"></div>
@@ -285,6 +288,11 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <li><strong>التكلفة المخططة مقابل الفعلية:</strong> لكل مشروع تكلفة مخططة وساعات مخططة. يعرض التطبيق نسبة ما تم صرفه من المخطط، والفرق، والمتبقي، ونسبة الإنجاز التقديرية (قيمة العمل المنفذ مقسومة على قيمة العقد)، والتكلفة النهائية المتوقعة، والهامش المتوقع. هذا مؤشر إداري للمتابعة فقط، وليس معالجة محاسبية رسمية. يظهر تنبيه عند الوصول إلى 90% من المخطط، وعند تجاوزه، وعندما تكون التكلفة النهائية المتوقعة أعلى من المخطط.</li>
     <li><strong>متابعة التحصيل:</strong> لكل فاتورة مسؤول عن المتابعة، وموعد للخطوة التالية، وتاريخ وعد بالسداد، وملاحظة. قائمة المتابعة تضع وعود السداد التي فاتت أولا، ثم الخطوات المستحقة. التطبيق لا يرسل أي تذكيرات، فالمتابعة مسؤوليتك.</li>
     <li><strong>ربحية العملاء وقدم العمل غير المفوتر:</strong> يعرض التطبيق هامش ربح كل عميل ونسبته، وأقدم تأخير في السداد، ومتوسط التأخير المرجح بالمبلغ. ويعرض أيضا تاريخ أقدم ساعات قابلة للفوترة لم تصدر بها فاتورة بعد، لتعرف منذ متى تأخرت الفوترة.</li>
+    <li><strong>أوامر التغيير:</strong> أي تعديل على نطاق العمل يسجل برقم أمر تغيير وطالب ومعتمد وتاريخين ومبلغ قد يكون موجبا أو سالبا. الأمر المقترح أو المرفوض أو الملغي لا يغير أي رقم. الأمر المعتمد فقط يضاف إلى قيمة العقد الأصلية فتظهر قيمة العقد المعدلة، وهي التي تستخدم في حد قيمة العمل المنفذ والمتبقي من العقد والهامش المتوقع. لا يقبل الاعتماد إذا كان المعتمد هو الطالب نفسه، حتى لا يعتمد الشخص طلبه بنفسه.</li>
+    <li><strong>الساعات المدفوعة مقدما:</strong> لكل اتفاق فترة وساعات مشمولة وساعات مرحلة من فترة سابقة وسعر لساعة الزيادة. الساعات المستخدمة هي الساعات القابلة للفوترة المسجلة على المشروع داخل الفترة. المتبقي = المشمولة + المرحلة − المستخدمة ولا يقل عن صفر، والزيادة هي ما تجاوز ذلك وتقيم بسعر ساعة الزيادة. معدل الاستهلاك = نسبة الساعات المستخدمة مقسومة على نسبة الفترة المنقضية، وإذا زاد على 1 فالاستهلاك أسرع من مرور الفترة وستنفد الساعات قبل نهايتها.</li>
+    <li><strong>أعمار العمل غير المفوتر:</strong> توزع قيمة العمل المنفذ الذي لم تصدر به فاتورة على فئات قدم: حتى 30 يوما، ومن 31 إلى 60، ومن 61 إلى 90، وأكثر من 90 يوما، على أساس أن الفواتير تغطي أقدم ساعات قابلة للفوترة أولا. مجموع الفئات يساوي إجمالي العمل غير المفوتر دائما.</li>
+    <li><strong>إغلاق المشروع:</strong> قائمة الإغلاق تعرض لكل مشروع ما يمنع إغلاقه: عمل منفذ لم تصدر به فاتورة، أو مراحل منجزة جاهزة للفوترة، أو متبقي دفعة مقدمة لم يسو، أو أوامر تغيير ما زالت مقترحة. وجود أي مانع يمنع تغيير حالة المشروع إلى مكتمل من نموذج المشروع. المستحق على العميل يظهر تنبيها للمتابعة ولا يمنع الإغلاق، لأن الفاتورة الأخيرة قد تصدر ويبقى التحصيل جاريا.</li>
+    <li><strong>استغلال المنفذين:</strong> تقرير لكل منفذ أو دور: الساعات القابلة للفوترة وغير القابلة وإجماليها ونسبة القابلة للفوترة وقيمة الفوترة والتكلفة.</li>
     <li><strong>النطاق:</strong> هذا التطبيق لمتابعة العقود والفوترة والتحصيل والساعات وهامش الربح فقط. لا يحسب الضرائب ولا يعد الإقرارات، وليس إقفالا شهريا كاملا. بياناتك محفوظة في متصفحك فقط، فاحتفظ بنسخ احتياطية منها.</li>
   </ol>
 </section>
@@ -428,6 +436,73 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
   <p class="muted">هذه قائمة عمل داخل التطبيق فقط، والتطبيق لا يرسل تذكيرات ولا رسائل.</p>
 </section>
 
+<div class="grid2">
+<section class="card no-print" aria-label="أمر تغيير">
+  <h2 id="changeOrderFormTitle">إضافة / تعديل أمر تغيير</h2>
+  <form class="crud" id="changeOrderForm">
+    <input type="hidden" id="coId">
+    <div><label for="coNumber">رقم أمر التغيير</label><input id="coNumber" required placeholder="CO-07"></div>
+    <div><label for="coProject">المشروع</label><select id="coProject" required></select></div>
+    <div class="wide"><label for="coTitle">عنوان التغيير</label><input id="coTitle" required placeholder="مثال: إضافة تقرير شهري"></div>
+    <div><label for="coRequester">طالب التغيير</label><input id="coRequester" required placeholder="اسم أو دور"></div>
+    <div><label for="coApprover">معتمد التغيير (مختلف عن الطالب)</label><input id="coApprover" placeholder="اسم أو دور"></div>
+    <div><label for="coRequested">تاريخ الطلب</label><input id="coRequested" type="date" required></div>
+    <div><label for="coDecision">تاريخ القرار</label><input id="coDecision" type="date"></div>
+    <div><label for="coAmount">مبلغ التغيير (ج، سالب عند تخفيض النطاق)</label><input id="coAmount" type="number" step="0.01" required></div>
+    <div><label for="coBudgetDelta">تغير التكلفة المخططة (ج)</label><input id="coBudgetDelta" type="number" step="0.01" value="0"></div>
+    <div><label for="coStatus">الحالة</label><select id="coStatus"></select></div>
+    <div><button type="submit" class="gold" style="width:100%">حفظ أمر التغيير</button></div>
+    <div><button type="button" id="coCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
+  </form>
+  <p class="muted">الأمر المعتمد فقط يغير قيمة العقد المعدلة. المقترح والمرفوض والملغي لا يغيرون أي رقم.</p>
+</section>
+<section class="card no-print" aria-label="ساعات مدفوعة مقدما">
+  <h2 id="retainerFormTitle">إضافة / تعديل ساعات مدفوعة مقدما</h2>
+  <form class="crud" id="retainerForm">
+    <input type="hidden" id="rtId">
+    <div><label for="rtProject">المشروع</label><select id="rtProject" required></select></div>
+    <div class="wide"><label for="rtTitle">عنوان الاتفاق</label><input id="rtTitle" required placeholder="مثال: دعم شهري — فترة يناير"></div>
+    <div><label for="rtStart">بداية الفترة</label><input id="rtStart" type="date" required></div>
+    <div><label for="rtEnd">نهاية الفترة</label><input id="rtEnd" type="date" required></div>
+    <div><label for="rtIncluded">ساعات مشمولة</label><input id="rtIncluded" type="number" min="0" step="0.25" required></div>
+    <div><label for="rtRollover">ساعات مرحلة من فترة سابقة</label><input id="rtRollover" type="number" min="0" step="0.25" value="0"></div>
+    <div><label for="rtOverageRate">سعر ساعة الزيادة (ج)</label><input id="rtOverageRate" type="number" min="0" step="0.01" value="0"></div>
+    <div><button type="submit" class="gold" style="width:100%">حفظ الاتفاق</button></div>
+    <div><button type="button" id="rtCancel" class="ghost" style="width:100%">إلغاء التعديل</button></div>
+  </form>
+  <p class="muted">المستخدم هو الساعات القابلة للفوترة على المشروع داخل الفترة. معدل الاستهلاك فوق 1 يعني أن الساعات تنفد قبل نهاية الفترة.</p>
+</section>
+</div>
+
+<section class="card" aria-label="أوامر التغيير">
+  <h2>أوامر التغيير وقيمة العقد المعدلة</h2>
+  <div class="table-wrap"><table id="changeOrdersTable"></table></div>
+  <p class="muted">قيمة العقد المعدلة = قيمة العقد الأصلية + أوامر التغيير المعتمدة فقط.</p>
+</section>
+
+<section class="card" aria-label="استهلاك الساعات المدفوعة مقدما">
+  <h2>استهلاك الساعات المدفوعة مقدما</h2>
+  <div class="table-wrap"><table id="retainersTable"></table></div>
+</section>
+
+<div class="grid2">
+<section class="card" aria-label="أعمار العمل غير المفوتر">
+  <h2>العمل غير المفوتر حسب قدمه</h2>
+  <div id="wipBuckets"></div>
+  <p class="muted">الفواتير تغطي أقدم ساعات قابلة للفوترة أولا، ومجموع الفئات يساوي إجمالي العمل غير المفوتر.</p>
+</section>
+<section class="card" aria-label="استغلال المنفذين">
+  <h2>استغلال كل منفذ</h2>
+  <div class="table-wrap"><table id="utilTable"></table></div>
+</section>
+</div>
+
+<section class="card" aria-label="إغلاق المشاريع">
+  <h2>قائمة إغلاق المشاريع: ما يمنع الإكمال</h2>
+  <div class="table-wrap"><table id="closureTable"></table></div>
+  <p class="muted">الموانع تمنع تغيير الحالة إلى مكتمل. المستحق على العميل تنبيه متابعة فقط ولا يمنع الإغلاق.</p>
+</section>
+
 <section class="card" aria-label="المنطق">
   <h2>طريقة الحساب باختصار</h2>
   <p><b>AR</b> = المفوتر − المحصل. <b>قيمة العمل المنفذ</b> = الساعات القابلة للفوترة × سعر فوترة الساعة،
@@ -438,7 +513,10 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
   تحسب مدة التأخير من تاريخ استحقاق الفاتورة حتى تاريخ الحساب الذي اخترته، وعلى المبلغ المتبقي فقط.
   <b>الجاهز للفوترة</b> =، وقيمتها غير مفوترة. <b>الفرق عن التكلفة المخططة</b> = التكلفة المخططة − الفعلي،
   و<b>التكلفة النهائية المتوقعة</b> = التكلفة الفعلية حتى الآن + نسبة العمل المتبقي من التكلفة المخططة. هذا مؤشر إداري تقديري.
-  <b>وعد السداد الذي فات</b> = وعد بالسداد فات موعده وما زال هناك مبلغ متبق.</p>
+  <b>وعد السداد الذي فات</b> = وعد بالسداد فات موعده وما زال هناك مبلغ متبق.
+  <b>قيمة العقد المعدلة</b> = قيمة العقد الأصلية + أوامر التغيير المعتمدة فقط، وهي حد قيمة العمل المنفذ.
+  <b>متبقي الساعات المدفوعة مقدما</b> = الساعات المشمولة + المرحلة − المستخدمة داخل الفترة، ولا يقل عن صفر، وما زاد فهو زيادة تقيم بسعر ساعة الزيادة.
+  <b>معدل الاستهلاك</b> = نسبة الساعات المستخدمة ÷ نسبة الفترة المنقضية حتى تاريخ الحساب.</p>
 </section>
 
 <section class="card" id="printArea" aria-label="تقرير الطباعة"></section>
@@ -460,6 +538,8 @@ var TYPES=["استشارات","تنفيذ","دعم شهري","تدريب","تص�
 var STATUSES=["قيد التنفيذ","مكتمل","متوقف","مقترح"];
 var MILESTONE_STATUSES=["مخططة","منجزة","مفوترة","ملغاة"];
 var BUCKETS=["غير مستحق","1-30","31-60","61-90","أكثر من 90"];
+var CO_STATUSES=["مقترح","معتمد","مرفوض","ملغي"];
+var WIP_BUCKETS=["حتى 30 يوما","31-60 يوما","61-90 يوما","أكثر من 90 يوما"];
 function r2(n){ return Math.round((Number(n)||0)*100)/100; }
 function parseDay(s){ var p=String(s||"").split("-"); return Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1); }
 function daysBetween(fromISO,toISO){ return Math.round((parseDay(toISO)-parseDay(fromISO))/86400000); }
@@ -483,8 +563,8 @@ function emptyBuckets(){ var o={}; BUCKETS.forEach(function(b){o[b]=0;}); return
 /* Per-project rollup. Earned value = billable hours x rate, capped at contract.
    WIP = max(earned-billed,0); overbilled = max(billed-earned,0).
    Margin = billed - (all hours x cost rate + direct costs). */
-function computeState(projects,invoices,timeEntries,asOfISO,milestones){
-  milestones=milestones||[];
+function computeState(projects,invoices,timeEntries,asOfISO,milestones,changeOrders,retainers){
+  milestones=milestones||[]; changeOrders=changeOrders||[]; retainers=retainers||[];
   var byId={};
   projects.forEach(function(p){
     byId[p.id]={project:p,contract:r2(p.contractValue),billed:0,collected:0,ar:0,
@@ -495,7 +575,9 @@ function computeState(projects,invoices,timeEntries,asOfISO,milestones){
       budgetCost:r2(p.budgetCost),budgetHours:r2(p.budgetHours),budgetRemaining:0,
       budgetUsedPct:0,hoursUsedPct:0,completionPct:0,forecastCost:0,forecastMargin:0,
       budgetState:"بلا موازنة",msTotal:0,msPlanned:0,msReady:0,msInvoiced:0,
-      msCancelled:0,msOverdue:0,msOverdueCount:0,msDueSoon:0,msProgressPct:0};
+      msCancelled:0,msOverdue:0,msOverdueCount:0,msDueSoon:0,msProgressPct:0,
+      approvedChange:0,pendingChange:0,rejectedChange:0,cancelledChange:0,
+      revisedContract:r2(p.contractValue),coCount:0,pendingCoCount:0};
   });
   invoices.forEach(function(inv){
     var s=byId[inv.projectId]; if(!s) return;
@@ -533,30 +615,41 @@ function computeState(projects,invoices,timeEntries,asOfISO,milestones){
     else if(m.status==="منجزة") s.msReady=r2(s.msReady+amt);
     else if(m.status==="مفوترة") s.msInvoiced=r2(s.msInvoiced+amt);
   });
+  changeOrders.forEach(function(co){
+    var s=byId[co.projectId]; if(!s) return;
+    var amt=r2(co.amount); s.coCount++;
+    if(co.status==="معتمد") s.approvedChange=r2(s.approvedChange+amt);
+    else if(co.status==="مقترح"){ s.pendingChange=r2(s.pendingChange+amt); s.pendingCoCount++; }
+    else if(co.status==="مرفوض") s.rejectedChange=r2(s.rejectedChange+amt);
+    else if(co.status==="ملغي") s.cancelledChange=r2(s.cancelledChange+amt);
+  });
   var tot={contract:0,billed:0,collected:0,ar:0,earned:0,wip:0,overbilled:0,cost:0,
     margin:0,marginPct:0,retainerReceived:0,retainerApplied:0,retainerHeld:0,
     billableHours:0,nonBillableHours:0,totalHours:0,billableValue:0,utilization:0,
     remainingToBill:0,overdueAmount:0,overdueCount:0,projectCount:projects.length,
     invoiceCount:0,budgetCost:0,budgetHours:0,budgetedCost:0,budgetRemaining:0,
     forecastCost:0,forecastMargin:0,msTotal:0,msPlanned:0,msReady:0,msInvoiced:0,
-    msCancelled:0,msOverdue:0,msOverdueCount:0,msDueSoon:0};
+    msCancelled:0,msOverdue:0,msOverdueCount:0,msDueSoon:0,
+    revisedContract:0,approvedChange:0,pendingChange:0,rejectedChange:0,
+    cancelledChange:0,coTotal:0,pendingCoCount:0};
   Object.keys(byId).forEach(function(id){
     var s=byId[id];
     s.ar=r2(s.billed-s.collected);
-    s.earned=r2(Math.min(s.contract,s.billableValue));
+    s.revisedContract=r2(s.contract+s.approvedChange);
+    s.earned=r2(Math.min(s.revisedContract,s.billableValue));
     s.wip=r2(Math.max(s.earned-s.billed,0));
     s.overbilled=r2(Math.max(s.billed-s.earned,0));
     s.cost=r2(s.timeCost+s.directCost);
     s.margin=r2(s.billed-s.cost);
     s.marginPct=s.billed?r2(s.margin/s.billed*100):0;
     s.retainerHeld=r2(s.retainerReceived-s.retainerApplied);
-    s.remainingToBill=r2(s.contract-s.billed);
-    s.completionPct=s.contract?r2(Math.min(100,s.earned/s.contract*100)):0;
+    s.remainingToBill=r2(s.revisedContract-s.billed);
+    s.completionPct=s.revisedContract>0?r2(Math.min(100,s.earned/s.revisedContract*100)):0;
     s.budgetRemaining=r2(s.budgetCost-s.cost);
     s.budgetUsedPct=s.budgetCost?r2(s.cost/s.budgetCost*100):0;
     s.hoursUsedPct=s.budgetHours?r2(s.totalHours/s.budgetHours*100):0;
     s.forecastCost=s.budgetCost?r2(s.cost+(100-s.completionPct)/100*s.budgetCost):s.cost;
-    s.forecastMargin=r2(s.contract-s.forecastCost);
+    s.forecastMargin=r2(s.revisedContract-s.forecastCost);
     s.budgetState=!s.budgetCost?"بلا موازنة":(s.cost>s.budgetCost?"تجاوز":
       (s.forecastCost>s.budgetCost?"في خطر":(s.budgetUsedPct>=90?"قريب من السقف":"ضمن الموازنة")));
     s.msProgressPct=s.msTotal?r2((s.msReady+s.msInvoiced)/s.msTotal*100):0;
@@ -565,16 +658,22 @@ function computeState(projects,invoices,timeEntries,asOfISO,milestones){
      "nonBillableHours","totalHours","billableValue","remainingToBill","overdueAmount",
      "overdueCount","invoiceCount","budgetCost","budgetHours","forecastCost",
      "forecastMargin","msTotal","msPlanned","msReady","msInvoiced","msCancelled",
-     "msOverdue","msOverdueCount","msDueSoon"].forEach(function(k){ tot[k]=r2(tot[k]+s[k]); });
+     "msOverdue","msOverdueCount","msDueSoon","revisedContract","approvedChange",
+     "pendingChange","rejectedChange","cancelledChange","pendingCoCount"]
+      .forEach(function(k){ tot[k]=r2(tot[k]+s[k]); });
     if(s.budgetCost>0){ tot.budgetedCost=r2(tot.budgetedCost+s.cost);
       tot.budgetRemaining=r2(tot.budgetRemaining+s.budgetRemaining); }
   });
+  tot.coTotal=r2(tot.approvedChange+tot.pendingChange+tot.rejectedChange+tot.cancelledChange);
   tot.marginPct=tot.billed?r2(tot.margin/tot.billed*100):0;
   tot.utilization=tot.totalHours?r2(tot.billableHours/tot.totalHours*100):0;
   return {byProject:byId,totals:tot,aging:aging,agingCount:agingCount,asOf:asOfISO};
 }
-function zeroChecks(projects,invoices,timeEntries,asOfISO,milestones){
-  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones), t=st.totals;
+function zeroChecks(projects,invoices,timeEntries,asOfISO,milestones,changeOrders,retainers){
+  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones,changeOrders,retainers), t=st.totals;
+  var wb=wipAgingBuckets(projects,invoices,timeEntries,asOfISO,milestones,changeOrders);
+  var rb=retainerBurndowns(projects,timeEntries,retainers||[],asOfISO);
+  var pu=personUtilization(timeEntries);
   var agingSum=BUCKETS.reduce(function(a,b){return r2(a+st.aging[b]);},0);
   var marginSum=Object.keys(st.byProject).reduce(function(a,id){
     return r2(a+st.byProject[id].margin);},0);
@@ -594,8 +693,19 @@ function zeroChecks(projects,invoices,timeEntries,asOfISO,milestones){
     {label:"متبقي التكلفة المخططة − (التكلفة المخططة − التكلفة الفعلية)",
      value:r2(t.budgetRemaining-(t.budgetCost-t.budgetedCost))},
     {label:"مجموع هامش العملاء − هامش المشاريع",
-     value:r2(clientStatements(projects,invoices,timeEntries,asOfISO,milestones)
-       .reduce(function(a,g){return r2(a+g.margin);},0)-t.margin)}
+     value:r2(clientStatements(projects,invoices,timeEntries,asOfISO,milestones,changeOrders)
+       .reduce(function(a,g){return r2(a+g.margin);},0)-t.margin)},
+    {label:"قيمة العقود المعدلة − (الأصلية + أوامر التغيير المعتمدة)",
+     value:r2(t.revisedContract-(t.contract+t.approvedChange))},
+    {label:"أوامر معتمدة + مقترحة + مرفوضة + ملغاة − إجمالي أوامر التغيير",
+     value:r2(t.approvedChange+t.pendingChange+t.rejectedChange+t.cancelledChange-t.coTotal)},
+    {label:"مجموع فئات قدم العمل غير المفوتر − إجمالي العمل غير المفوتر",
+     value:r2(WIP_BUCKETS.reduce(function(a,b){return r2(a+wb.buckets[b]);},0)-t.wip)},
+    {label:"متبقي الساعات المدفوعة مقدما − الزيادة − (المشمولة + المرحلة − المستخدمة)",
+     value:r2(rb.totals.remaining-rb.totals.overageHours-
+       (rb.totals.included+rb.totals.rollover-rb.totals.used))},
+    {label:"مجموع ساعات المنفذين − إجمالي الساعات",
+     value:r2(pu.reduce(function(a,g){return r2(a+g.totalHours);},0)-t.totalHours)}
   ];
 }
 function milestoneState(m,asOfISO){
@@ -633,6 +743,105 @@ function wipAging(projects,invoices,timeEntries,asOfISO,milestones){
       ageDays:dates[0]?daysBetween(dates[0],asOfISO):0});
   });
   return out.sort(function(a,b){return b.ageDays-a.ageDays;});
+}
+/* v4: retainer burn-down. Used = billable hours on the project inside the
+   period. Remaining = max(included+rollover-used,0); overage is the excess,
+   valued at the agreed overage rate. Burn rate = used share / elapsed share. */
+function retainerBurndowns(projects,timeEntries,retainers,asOfISO){
+  var byId={}; projects.forEach(function(p){byId[p.id]=p;});
+  var rows=(retainers||[]).filter(function(r){return byId[r.projectId];}).map(function(r){
+    var used=r2((timeEntries||[]).filter(function(t){
+        return t.projectId===r.projectId&&t.billable==="yes"&&
+          t.date>=r.periodStart&&t.date<=r.periodEnd; })
+      .reduce(function(a,t){return a+(Number(t.hours)||0);},0));
+    var allowance=r2((Number(r.includedHours)||0)+(Number(r.rolloverHours)||0));
+    var remaining=r2(Math.max(allowance-used,0));
+    var overageHours=r2(Math.max(used-allowance,0));
+    var totalDays=Math.max(1,daysBetween(r.periodStart,r.periodEnd)+1);
+    var elapsedDays=Math.min(totalDays,Math.max(0,daysBetween(r.periodStart,asOfISO)+1));
+    var elapsedPct=r2(elapsedDays/totalDays*100);
+    var usedPct=allowance?r2(used/allowance*100):0;
+    var burnRate=elapsedPct>0?r2((usedPct/100)/(elapsedPct/100)):0;
+    var daysLeft=Math.max(0,daysBetween(asOfISO,r.periodEnd));
+    var status=overageHours>0?"زيادة عن المشمول":
+      (asOfISO>r.periodEnd?"انتهت الفترة":
+      (burnRate>1?"استهلاك أسرع من الفترة":(remaining>0?"ضمن المشمول":"نفدت الساعات")));
+    return {retainer:r,project:byId[r.projectId],used:used,allowance:allowance,
+      remaining:remaining,overageHours:overageHours,
+      overageValue:r2(overageHours*(Number(r.overageRate)||0)),
+      usedPct:usedPct,elapsedPct:elapsedPct,burnRate:burnRate,
+      daysLeft:daysLeft,status:status};
+  }).sort(function(a,b){return a.retainer.periodEnd<b.retainer.periodEnd?-1:1;});
+  var totals={included:0,rollover:0,used:0,remaining:0,overageHours:0,overageValue:0,count:rows.length};
+  rows.forEach(function(x){
+    totals.included=r2(totals.included+(Number(x.retainer.includedHours)||0));
+    totals.rollover=r2(totals.rollover+(Number(x.retainer.rolloverHours)||0));
+    totals.used=r2(totals.used+x.used);
+    totals.remaining=r2(totals.remaining+x.remaining);
+    totals.overageHours=r2(totals.overageHours+x.overageHours);
+    totals.overageValue=r2(totals.overageValue+x.overageValue); });
+  return {rows:rows,totals:totals};
+}
+/* v4: WIP aging buckets, FIFO: invoices cover the oldest billable entries
+   first; the unbilled tail is bucketed by entry age. Sums exactly to WIP. */
+function wipAgingBuckets(projects,invoices,timeEntries,asOfISO,milestones,changeOrders){
+  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones,changeOrders);
+  var buckets={}; WIP_BUCKETS.forEach(function(b){buckets[b]=0;});
+  var counts={}; WIP_BUCKETS.forEach(function(b){counts[b]=0;});
+  projects.forEach(function(p){
+    var s=st.byProject[p.id]; if(!s||s.wip<=0) return;
+    var entries=(timeEntries||[]).filter(function(t){
+        return t.projectId===p.id&&t.billable==="yes"; })
+      .slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+    var cum=0;
+    entries.forEach(function(t){
+      var val=(Number(t.hours)||0)*(Number(t.rate)||0);
+      var effCum=Math.min(cum+val,s.revisedContract);
+      var effPrev=Math.min(cum,s.revisedContract);
+      var unbilled=r2(Math.max(effCum-s.billed,0)-Math.max(effPrev-s.billed,0));
+      cum=r2(cum+val);
+      if(unbilled<=0) return;
+      var age=daysBetween(t.date,asOfISO);
+      var b=age<=30?WIP_BUCKETS[0]:(age<=60?WIP_BUCKETS[1]:
+        (age<=90?WIP_BUCKETS[2]:WIP_BUCKETS[3]));
+      buckets[b]=r2(buckets[b]+unbilled); counts[b]++;
+    });
+  });
+  return {buckets:buckets,counts:counts,total:st.totals.wip};
+}
+/* v4: utilisation by person/role. */
+function personUtilization(timeEntries){
+  var map={};
+  (timeEntries||[]).forEach(function(t){
+    var who=String(t.person||"").trim()||"غير محدد";
+    if(!map[who]) map[who]={person:who,billableHours:0,nonBillableHours:0,
+      totalHours:0,billableValue:0,cost:0,utilization:0,entries:0};
+    var g=map[who], h=Number(t.hours)||0;
+    g.entries++; g.totalHours=r2(g.totalHours+h);
+    if(t.billable==="yes"){ g.billableHours=r2(g.billableHours+h);
+      g.billableValue=r2(g.billableValue+h*(Number(t.rate)||0)); }
+    else g.nonBillableHours=r2(g.nonBillableHours+h);
+    g.cost=r2(g.cost+h*(Number(t.costRate)||0));
+  });
+  return Object.keys(map).map(function(k){ var g=map[k];
+      g.utilization=g.totalHours?r2(g.billableHours/g.totalHours*100):0; return g; })
+    .sort(function(a,b){return b.totalHours-a.totalHours;});
+}
+/* v4: closure readiness. Blockers stop a move to مكتمل; AR is a warning. */
+function closureReadiness(projects,invoices,timeEntries,asOfISO,milestones,changeOrders,retainers){
+  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones,changeOrders,retainers);
+  return projects.map(function(p){
+    var s=st.byProject[p.id], blockers=[], warnings=[];
+    if(s.wip>0) blockers.push("عمل منفذ لم تصدر به فاتورة: "+s.wip);
+    if(s.msReady>0) blockers.push("مراحل منجزة جاهزة للفوترة: "+s.msReady);
+    if(s.retainerHeld>0) blockers.push("متبقي دفعة مقدمة لم يسو: "+s.retainerHeld);
+    if(s.pendingCoCount>0) blockers.push("أوامر تغيير مقترحة بلا قرار: "+s.pendingCoCount);
+    if(s.ar>0) warnings.push("مستحق على العميل للمتابعة: "+s.ar);
+    if(s.overdueAmount>0) warnings.push("منه متأخر: "+s.overdueAmount);
+    return {project:p,blockers:blockers,warnings:warnings,
+      ready:blockers.length===0,wip:s.wip,readyToBill:s.msReady,
+      retainerHeld:s.retainerHeld,pendingCoCount:s.pendingCoCount,ar:s.ar};
+  });
 }
 function seedData(todayISO){
   function off(days){ var t=new Date(parseDay(todayISO)+days*86400000);
@@ -723,8 +932,31 @@ function seedData(todayISO){
   ];
   var milestones=msRaw.map(function(r,i){ return {id:"ms"+(i+1),
     projectId:"pr"+(r[0]+1),title:r[1],due:off(r[2]),amount:r[3],status:r[4]}; });
+  /* number,projectIdx,title,requester,approver,reqOff,decOff,amount,budgetDelta,status */
+  var coRaw=[
+    ["CO-01",0,"إضافة تقرير شهري للمجلس","قائد مشروع","مدير العميل",-50,-45,25000,12000,"معتمد"],
+    ["CO-02",1,"لوحة متابعة إضافية للفروع","محاسب","مدير العميل",-30,-25,12000,6000,"معتمد"],
+    ["CO-03",4,"تخفيض نطاق دراسة السوق","قائد مشروع","مدير العميل",-20,-18,-8000,-3000,"معتمد"],
+    ["CO-04",7,"مراجعة إضافية لموازنات الأقسام","محاسب","",-6,"",18000,9000,"مقترح"],
+    ["CO-05",10,"تحليل إضافي لمنتجات موسمية","محلل","مدير العميل",-40,-35,15000,7000,"مرفوض"],
+    ["CO-06",2,"دعم إضافي في إقفال الشهر","محاسب","",-4,"",9000,4000,"مقترح"]
+  ];
+  var changeOrders=coRaw.map(function(r,i){ return {id:"co"+(i+1),number:r[0],
+    projectId:"pr"+(r[1]+1),title:r[2],requester:r[3],approver:r[4],
+    requestedDate:off(r[5]),decisionDate:r[6]===""?"":off(r[6]),
+    amount:r[7],budgetDelta:r[8],status:r[9]}; });
+  /* projectIdx,title,startOff,endOff,included,rollover,overageRate */
+  var rtRaw=[
+    [2,"دعم محاسبي شهري — فترة حالية (SAMPLE)",-25,5,40,4,650],
+    [8,"دعم إقفال ربع سنوي — فترة حالية (SAMPLE)",-20,10,30,0,750],
+    [0,"استشارات تقارير — ساعات مدفوعة مقدما (SAMPLE)",-15,15,20,2,900]
+  ];
+  var retainers=rtRaw.map(function(r,i){ return {id:"rt"+(i+1),
+    projectId:"pr"+(r[0]+1),title:r[1],periodStart:off(r[2]),periodEnd:off(r[3]),
+    includedHours:r[4],rolloverHours:r[5],overageRate:r[6]}; });
   return {projects:projects,invoices:invoices,timeEntries:timeEntries,
-    milestones:milestones,asOf:todayISO,mode:"sample"};
+    milestones:milestones,changeOrders:changeOrders,retainers:retainers,
+    asOf:todayISO,mode:"sample"};
 }
 
 /* ===== v2 real-use: validation, import mapping, backup, Excel export (pure) ===== */
@@ -867,6 +1099,62 @@ function validateMilestone(m,projects,milestones,selfId){
   }
   return {errors:errors,warnings:warnings};
 }
+function validateChangeOrder(co,projects,changeOrders,selfId){
+  var errors=[],warnings=[];
+  var proj=(projects||[]).filter(function(x){return x.id===co.projectId;})[0];
+  if(!proj) errors.push("المشروع غير موجود");
+  if(!String(co.number||"").trim()) errors.push("رقم أمر التغيير مطلوب");
+  if(!String(co.title||"").trim()) errors.push("عنوان التغيير مطلوب");
+  if(!String(co.requester||"").trim()) errors.push("طالب التغيير مطلوب");
+  if(CO_STATUSES.indexOf(co.status)<0) errors.push("حالة أمر تغيير غير معروفة: "+co.status);
+  if(!isFinite(Number(co.amount))||Number(co.amount)===0)
+    errors.push("مبلغ التغيير يجب أن يكون رقما غير صفري (سالب عند تخفيض النطاق)");
+  if(co.budgetDelta!=null&&co.budgetDelta!==""&&!isFinite(Number(co.budgetDelta)))
+    errors.push("تغير التكلفة المخططة يجب أن يكون رقما");
+  if(!isValidDate(co.requestedDate)) errors.push("تاريخ الطلب غير صالح");
+  if(co.decisionDate&&!isValidDate(co.decisionDate)) errors.push("تاريخ القرار غير صالح");
+  if(isValidDate(co.requestedDate)&&isValidDate(co.decisionDate)&&co.decisionDate<co.requestedDate)
+    errors.push("تاريخ القرار قبل تاريخ الطلب");
+  if(co.status==="معتمد"){
+    if(!String(co.approver||"").trim()) errors.push("المعتمد مطلوب لاعتماد أمر التغيير");
+    else if(normCode(co.approver)===normCode(co.requester))
+      errors.push("لا يجوز أن يعتمد طالب التغيير طلبه بنفسه: المعتمد يجب أن يختلف عن الطالب");
+    if(!co.decisionDate) errors.push("تاريخ الاعتماد مطلوب للأمر المعتمد");
+  }
+  (changeOrders||[]).forEach(function(x){
+    if(x.id!==selfId&&normCode(x.number)===normCode(co.number)&&normCode(co.number))
+      errors.push("رقم أمر التغيير مكرر: "+co.number); });
+  if(proj&&co.status==="معتمد"){
+    var approved=(changeOrders||[]).filter(function(x){
+      return x.projectId===proj.id&&x.id!==selfId&&x.status==="معتمد"; })
+      .reduce(function(a,x){return a+(Number(x.amount)||0);},0);
+    var revised=r2((Number(proj.contractValue)||0)+approved+(Number(co.amount)||0));
+    if(revised<0) errors.push("قيمة العقد المعدلة ستصبح سالبة: "+revised);
+    else if(revised===0) warnings.push("قيمة العقد المعدلة ستصبح صفرا");
+  }
+  return {errors:errors,warnings:warnings};
+}
+function validateRetainer(rt,projects,retainers,selfId){
+  var errors=[],warnings=[];
+  var proj=(projects||[]).filter(function(x){return x.id===rt.projectId;})[0];
+  if(!proj) errors.push("المشروع غير موجود");
+  if(!String(rt.title||"").trim()) errors.push("عنوان الاتفاق مطلوب");
+  if(!isValidDate(rt.periodStart)) errors.push("بداية الفترة غير صالحة");
+  if(!isValidDate(rt.periodEnd)) errors.push("نهاية الفترة غير صالحة");
+  if(isValidDate(rt.periodStart)&&isValidDate(rt.periodEnd)&&rt.periodEnd<rt.periodStart)
+    errors.push("نهاية الفترة قبل بدايتها");
+  [["الساعات المشمولة",rt.includedHours],["الساعات المرحلة",rt.rolloverHours||0],
+   ["سعر ساعة الزيادة",rt.overageRate||0]].forEach(function(f){
+    if(!isFinite(Number(f[1]))||Number(f[1])<0) errors.push(f[0]+" يجب أن تكون رقما غير سالب"); });
+  if(Number(rt.includedHours)===0&&Number(rt.rolloverHours||0)===0)
+    warnings.push("لا ساعات مشمولة ولا مرحلة في هذا الاتفاق");
+  (retainers||[]).forEach(function(x){
+    if(x.id!==selfId&&x.projectId===rt.projectId&&isValidDate(rt.periodStart)&&
+       isValidDate(rt.periodEnd)&&rt.periodStart<=x.periodEnd&&x.periodStart<=rt.periodEnd)
+      warnings.push("فترة متداخلة مع اتفاق آخر على المشروع نفسه: "+x.title+
+        " — الساعات المستخدمة ستحسب في الاتفاقين"); });
+  return {errors:errors,warnings:warnings};
+}
 var HEADER_ALIASES={
   code:["code","project_code","project code","الكود","كود المشروع"],
   name:["name","project","project_name","اسم المشروع","المشروع"],
@@ -902,7 +1190,22 @@ var HEADER_ALIASES={
   followOwner:["follow_owner","collection_owner","مسؤول المتابعة","owner","المسؤول","مسؤول التحصيل"],
   nextAction:["next_action_date","next_action","موعد الخطوة التالية","الخطوة التالية","تاريخ الخطوة التالية"],
   promiseDate:["promise_date","تاريخ وعد السداد","وعد السداد","وعد السداد","تاريخ الوعد"],
-  followNote:["follow_note","ملاحظة متابعة","note","ملاحظة","ملاحظات المتابعة"]
+  followNote:["follow_note","ملاحظة متابعة","note","ملاحظة","ملاحظات المتابعة"],
+  coNumber:["change_number","change_order_number","رقم أمر التغيير","رقم التغيير"],
+  coTitle:["change_title","change_order","عنوان التغيير","أمر التغيير","التغيير"],
+  coRequester:["requester","طالب التغيير","الطالب"],
+  coApprover:["approver","معتمد التغيير","المعتمد"],
+  coRequested:["requested_date","تاريخ الطلب","تاريخ طلب التغيير"],
+  coDecision:["decision_date","تاريخ القرار","تاريخ الاعتماد"],
+  coAmount:["change_amount","مبلغ التغيير","قيمة التغيير"],
+  coBudgetDelta:["budget_delta","تغير التكلفة المخططة","تغير الموازنة"],
+  coStatus:["change_status","حالة أمر التغيير","حالة التغيير"],
+  rtTitle:["retainer_title","عنوان الساعات المدفوعة مقدما","عنوان الاتفاق","اتفاق الساعات"],
+  rtStart:["period_start","بداية الفترة","بداية فترة الساعات"],
+  rtEnd:["period_end","نهاية الفترة","نهاية فترة الساعات"],
+  rtIncluded:["included_hours","ساعات مشمولة","الساعات المشمولة"],
+  rtRollover:["rollover_hours","ساعات مرحلة","الساعات المرحلة"],
+  rtOverageRate:["overage_rate","سعر ساعة الزيادة","سعر الزيادة"]
 };
 function normHeaderText(x){
   return arToEnDigits(x).trim().toLowerCase()
@@ -1047,8 +1350,62 @@ function rowsToMilestones(rows,projects){
   }
   return {milestones:out,errors:errors,warnings:warnings};
 }
+function rowsToChangeOrders(rows,projects){
+  var found=findHeader(rows,["coNumber","coAmount"]);
+  if(!found||(found.idx.projectCode==null&&found.idx.code==null)) return null;
+  var out=[],errors=[],warnings=[];
+  for(var r=found.headAt+1;r<found.rows.length;r++){
+    var get=cellGetter(found.rows[r],found.idx), line=r+1;
+    var code=arToEnDigits(get("projectCode")||get("code"));
+    var proj=projectByCode(projects,code);
+    var co={id:"imp-co-"+line,number:arToEnDigits(get("coNumber")),
+      projectId:proj?proj.id:"",title:get("coTitle"),
+      requester:get("coRequester"),approver:get("coApprover"),
+      requestedDate:parseDateLoose(get("coRequested")),
+      decisionDate:parseDateLoose(get("coDecision")),
+      amount:parseNumberLoose(get("coAmount")),
+      budgetDelta:parseNumberLoose(get("coBudgetDelta"))||0,
+      status:get("coStatus")||"مقترح"};
+    var errs=[];
+    if(!proj) errs.push("كود مشروع غير موجود: "+code);
+    if(get("coRequested")&&!co.requestedDate) errs.push("تاريخ الطلب غير صالح: "+DATE_HINT);
+    if(get("coDecision")&&!co.decisionDate) errs.push("تاريخ القرار غير صالح: "+DATE_HINT);
+    var v=validateChangeOrder(co,projects,out,null);
+    errs=errs.concat(v.errors.filter(function(e){return e!=="المشروع غير موجود";}));
+    if(errs.length) errors.push("أوامر تغيير صف "+line+": "+errs.join("؛ "));
+    else { out.push(co); v.warnings.forEach(function(w){warnings.push("أوامر تغيير صف "+line+": "+w);}); }
+  }
+  return {changeOrders:out,errors:errors,warnings:warnings};
+}
+function rowsToRetainers(rows,projects){
+  var found=findHeader(rows,["rtIncluded","rtStart"]);
+  if(!found||(found.idx.projectCode==null&&found.idx.code==null)) return null;
+  var out=[],errors=[],warnings=[];
+  for(var r=found.headAt+1;r<found.rows.length;r++){
+    var get=cellGetter(found.rows[r],found.idx), line=r+1;
+    var code=arToEnDigits(get("projectCode")||get("code"));
+    var proj=projectByCode(projects,code);
+    var rt={id:"imp-rt-"+line,projectId:proj?proj.id:"",
+      title:get("rtTitle")||"ساعات مدفوعة مقدما",
+      periodStart:parseDateLoose(get("rtStart")),
+      periodEnd:parseDateLoose(get("rtEnd")),
+      includedHours:parseNumberLoose(get("rtIncluded")),
+      rolloverHours:parseNumberLoose(get("rtRollover"))||0,
+      overageRate:parseNumberLoose(get("rtOverageRate"))||0};
+    var errs=[];
+    if(!proj) errs.push("كود مشروع غير موجود: "+code);
+    if(get("rtStart")&&!rt.periodStart) errs.push("بداية الفترة غير صالحة: "+DATE_HINT);
+    if(get("rtEnd")&&!rt.periodEnd) errs.push("نهاية الفترة غير صالحة: "+DATE_HINT);
+    var v=validateRetainer(rt,projects,out,null);
+    errs=errs.concat(v.errors.filter(function(e){return e!=="المشروع غير موجود";}));
+    if(errs.length) errors.push("ساعات مدفوعة مقدما صف "+line+": "+errs.join("؛ "));
+    else { out.push(rt); v.warnings.forEach(function(w){warnings.push("ساعات مدفوعة مقدما صف "+line+": "+w);}); }
+  }
+  return {retainers:out,errors:errors,warnings:warnings};
+}
 function importSheets(sheetsRows,existingProjects){
-  var projects=null,invoices=null,timeEntries=null,milestones=null,errors=[],warnings=[];
+  var projects=null,invoices=null,timeEntries=null,milestones=null,
+      changeOrders=null,retainers=null,errors=[],warnings=[];
   (sheetsRows||[]).forEach(function(rows){
     var pr=rowsToProjects(rows);
     if(pr&&pr.projects.length&&!projects){ projects=pr.projects;
@@ -1058,6 +1415,12 @@ function importSheets(sheetsRows,existingProjects){
   var base=projects||existingProjects||[];
   (sheetsRows||[]).forEach(function(rows){
     if(rowsToProjects(rows)&&rowsToProjects(rows).projects.length) return;
+    var co=rowsToChangeOrders(rows,base);
+    if(co&&!changeOrders){ changeOrders=co.changeOrders;
+      errors=errors.concat(co.errors); warnings=warnings.concat(co.warnings); return; }
+    var rt=rowsToRetainers(rows,base);
+    if(rt&&!retainers){ retainers=rt.retainers;
+      errors=errors.concat(rt.errors); warnings=warnings.concat(rt.warnings); return; }
     var inv=rowsToInvoices(rows,base);
     if(inv&&!invoices){ invoices=inv.invoices;
       errors=errors.concat(inv.errors); warnings=warnings.concat(inv.warnings); return; }
@@ -1068,10 +1431,11 @@ function importSheets(sheetsRows,existingProjects){
     if(ms&&!milestones){ milestones=ms.milestones;
       errors=errors.concat(ms.errors); warnings=warnings.concat(ms.warnings); }
   });
-  if(!projects&&!invoices&&!timeEntries&&!milestones)
+  if(!projects&&!invoices&&!timeEntries&&!milestones&&!changeOrders&&!retainers)
     errors.push("لم نتعرف على عناوين الأعمدة في الملف. تأكد أن الصف الأول فيه عناوين واضحة بالعربية أو الإنجليزية، مثل: للمشاريع (الكود، اسم المشروع، العميل)، وللفواتير (رقم الفاتورة، كود المشروع، مبلغ الفاتورة)، وللساعات (كود المشروع، التاريخ، المهمة، الساعات)، وللمراحل (كود المشروع، اسم المرحلة، مبلغ المرحلة).");
   return {projects:projects,invoices:invoices,timeEntries:timeEntries,
-    milestones:milestones,errors:errors,warnings:warnings};
+    milestones:milestones,changeOrders:changeOrders,retainers:retainers,
+    errors:errors,warnings:warnings};
 }
 function parseCsvRows(text){
   var src=String(text).replace(/^\uFEFF/,"");
@@ -1091,14 +1455,17 @@ function parseCsvRows(text){
   return rows;
 }
 function makeBackup(state){
-  return {app:"services-projects-erp",version:3,exportedAt:new Date().toISOString(),
+  return {app:"services-projects-erp",version:4,exportedAt:new Date().toISOString(),
     mode:state.mode||"real",asOf:state.asOf||"",
     projects:state.projects||[],invoices:state.invoices||[],
-    timeEntries:state.timeEntries||[],milestones:state.milestones||[]};
+    timeEntries:state.timeEntries||[],milestones:state.milestones||[],
+    changeOrders:state.changeOrders||[],retainers:state.retainers||[]};
 }
 function migrateState(state){
   if(!state||typeof state!=="object") return state;
   if(!Array.isArray(state.milestones)) state.milestones=[];
+  if(!Array.isArray(state.changeOrders)) state.changeOrders=[];
+  if(!Array.isArray(state.retainers)) state.retainers=[];
   (state.projects||[]).forEach(function(p){
     p.status=projectStatusFromText(p.status);
     if(p.budgetCost==null) p.budgetCost=0;
@@ -1116,7 +1483,8 @@ function validateBackup(data){
     return {ok:false,errors:["هذا الملف ليس نسخة احتياطية من ProjectLedger."]};
   if(!Array.isArray(data.projects)||!Array.isArray(data.invoices)||!Array.isArray(data.timeEntries))
     return {ok:false,errors:["النسخة لا تحتوي المشاريع والفواتير والساعات."]};
-  var errors=[],projects=[],invoices=[],timeEntries=[],milestones=[];
+  var errors=[],projects=[],invoices=[],timeEntries=[],milestones=[],
+      changeOrders=[],retainers=[];
   data.projects.forEach(function(raw,i){
     var p={id:String(raw.id||("restored-pr-"+i)),code:String(raw.code||"").trim(),
       name:String(raw.name||"").trim(),client:String(raw.client||"").trim(),
@@ -1157,21 +1525,42 @@ function validateBackup(data){
     if(v.errors.length) errors.push("مرحلة "+(i+1)+": "+v.errors.join("؛ "));
     else milestones.push(m);
   });
+  (Array.isArray(data.changeOrders)?data.changeOrders:[]).forEach(function(raw,i){
+    var co={id:String(raw.id||("restored-co-"+i)),number:String(raw.number||"").trim(),
+      projectId:String(raw.projectId||""),title:String(raw.title||"").trim(),
+      requester:String(raw.requester||"").trim(),approver:String(raw.approver||"").trim(),
+      requestedDate:parseDateLoose(raw.requestedDate),
+      decisionDate:parseDateLoose(raw.decisionDate),
+      amount:Number(raw.amount),budgetDelta:Number(raw.budgetDelta)||0,status:raw.status};
+    var v=validateChangeOrder(co,projects,changeOrders,null);
+    if(v.errors.length) errors.push("أمر تغيير "+(i+1)+": "+v.errors.join("؛ "));
+    else changeOrders.push(co);
+  });
+  (Array.isArray(data.retainers)?data.retainers:[]).forEach(function(raw,i){
+    var rt={id:String(raw.id||("restored-rt-"+i)),projectId:String(raw.projectId||""),
+      title:String(raw.title||"").trim(),periodStart:parseDateLoose(raw.periodStart),
+      periodEnd:parseDateLoose(raw.periodEnd),includedHours:Number(raw.includedHours),
+      rolloverHours:Number(raw.rolloverHours)||0,overageRate:Number(raw.overageRate)||0};
+    var v=validateRetainer(rt,projects,retainers,null);
+    if(v.errors.length) errors.push("اتفاق ساعات "+(i+1)+": "+v.errors.join("؛ "));
+    else retainers.push(rt);
+  });
   return {ok:errors.length===0,errors:errors,projects:projects,invoices:invoices,
-    timeEntries:timeEntries,milestones:milestones,asOf:parseDateLoose(data.asOf),
+    timeEntries:timeEntries,milestones:milestones,changeOrders:changeOrders,
+    retainers:retainers,asOf:parseDateLoose(data.asOf),
     mode:data.mode==="sample"?"sample":"real"};
 }
-function clientStatements(projects,invoices,timeEntries,asOfISO,milestones){
-  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones), map={};
+function clientStatements(projects,invoices,timeEntries,asOfISO,milestones,changeOrders){
+  var st=computeState(projects,invoices,timeEntries,asOfISO,milestones,changeOrders), map={};
   var projClient={}; projects.forEach(function(p){projClient[p.id]=p.client;});
   projects.forEach(function(p){
     var s=st.byProject[p.id];
     if(!map[p.client]) map[p.client]={client:p.client,clientCode:p.clientCode||"",
-      projects:0,contract:0,billed:0,collected:0,ar:0,wip:0,retainerHeld:0,
+      projects:0,contract:0,revisedContract:0,billed:0,collected:0,ar:0,wip:0,retainerHeld:0,
       margin:0,marginPct:0,cost:0,totalHours:0,readyToBill:0,overdueAmount:0,
       oldestOverdueDays:0,weightedOverdueDays:0,_wNum:0,_wDen:0};
     var g=map[p.client]; g.projects++;
-    ["contract","billed","collected","ar","wip","retainerHeld","margin","cost",
+    ["contract","revisedContract","billed","collected","ar","wip","retainerHeld","margin","cost",
      "totalHours","overdueAmount"].forEach(function(k){ g[k]=r2(g[k]+s[k]); });
     g.readyToBill=r2(g.readyToBill+s.msReady);
   });
@@ -1191,14 +1580,18 @@ function clientStatements(projects,invoices,timeEntries,asOfISO,milestones){
 function xmlEsc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
   .replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function buildExcelXml(state,asOfISO){
-  var milestones=state.milestones||[];
-  var st=computeState(state.projects,state.invoices,state.timeEntries,asOfISO,milestones), t=st.totals;
+  var milestones=state.milestones||[], changeOrders=state.changeOrders||[],
+      retainers=state.retainers||[];
+  var st=computeState(state.projects,state.invoices,state.timeEntries,asOfISO,milestones,changeOrders,retainers), t=st.totals;
+  var rb=retainerBurndowns(state.projects,state.timeEntries,retainers,asOfISO);
+  var wb=wipAgingBuckets(state.projects,state.invoices,state.timeEntries,asOfISO,milestones,changeOrders);
   var byId={}; state.projects.forEach(function(p){byId[p.id]=p;});
   var projHead=["الكود","المشروع","العميل","كود العميل","النوع","الحالة","قيمة العقد",
     "سعر الساعة","دفعة مقدمة مستلمة","المخصوم من الدفعة المقدمة","تكاليف مباشرة",
     "التكلفة المخططة في الموازنة","الساعات المخططة في الموازنة","تاريخ البداية","تاريخ النهاية",
     "مفوتر","المحصل","المستحق على العميل","عمل لم تصدر به فاتورة","متبقي الدفعة المقدمة",
-    "ساعات قابلة للفوترة","هامش","هامش %"];
+    "ساعات قابلة للفوترة","هامش","هامش %","أوامر تغيير معتمدة","قيمة العقد المعدلة",
+    "أوامر تغيير مقترحة"];
   var sheets=[
     {name:"ملخص",headers:["المؤشر","القيمة"],rows:[
       ["حتى تاريخ",excelDate(asOfISO)],["عدد المشاريع",t.projectCount],["قيمة العقود",t.contract],
@@ -1208,7 +1601,13 @@ function buildExcelXml(state,asOfISO){
       ["هامش المشاريع",t.margin],["هامش %",t.marginPct],
       ["الجاهز للفوترة من المراحل المنجزة",t.msReady],["مراحل متأخرة",t.msOverdue],
       ["التكلفة المخططة في الموازنة",t.budgetCost],["متبقي التكلفة المخططة",t.budgetRemaining],
-      ["الهامش المتوقع عند إتمام المشروع",t.forecastMargin]]},
+      ["الهامش المتوقع عند إتمام المشروع",t.forecastMargin],
+      ["أوامر تغيير معتمدة",t.approvedChange],["قيمة العقود المعدلة",t.revisedContract],
+      ["أوامر تغيير مقترحة بلا قرار",t.pendingChange],
+      ["ساعات مدفوعة مقدما متبقية",rb.totals.remaining],
+      ["ساعات زيادة عن المشمول",rb.totals.overageHours],
+      ["قيمة الزيادة",rb.totals.overageValue],
+      ["عمل غير مفوتر أكثر من 90 يوما",wb.buckets[WIP_BUCKETS[3]]]]},
     {name:"المشاريع",headers:projHead,rows:state.projects.map(function(p){
       var s=st.byProject[p.id];
       return [p.code,p.name,p.client,p.clientCode||"",p.type,p.status,
@@ -1216,7 +1615,8 @@ function buildExcelXml(state,asOfISO){
         Number(p.retainerApplied),Number(p.directCosts),
         Number(p.budgetCost)||0,Number(p.budgetHours)||0,
         excelDate(p.start),excelDate(p.end),
-        s.billed,s.collected,s.ar,s.wip,s.retainerHeld,s.billableHours,s.margin,s.marginPct]; })},
+        s.billed,s.collected,s.ar,s.wip,s.retainerHeld,s.billableHours,s.margin,s.marginPct,
+        s.approvedChange,s.revisedContract,s.pendingChange]; })},
     {name:"الفواتير",headers:["رقم الفاتورة","كود المشروع","العميل","تاريخ الإصدار",
       "تاريخ الاستحقاق","مبلغ الفاتورة","المحصل","المتبقي","الحالة","فئة العمر",
       "مسؤول المتابعة","موعد الخطوة التالية","تاريخ وعد السداد","ملاحظة متابعة"],
@@ -1233,11 +1633,11 @@ function buildExcelXml(state,asOfISO){
           te.billable==="yes"?"نعم":"لا",Number(te.rate),Number(te.costRate)]; })},
     {name:"أعمار المستحقات على العملاء",headers:["فئة العمر","عدد الفواتير","الرصيد المتبقي"],
       rows:BUCKETS.map(function(b){return [b,st.agingCount[b],st.aging[b]];})},
-    {name:"كشوف العملاء",headers:["العميل","كود العميل","مشاريع","عقود","مفوتر",
+    {name:"كشوف العملاء",headers:["العميل","كود العميل","مشاريع","عقود","عقود معدلة","مفوتر",
       "محصل","AR","WIP","متبقي الدفعة المقدمة","هامش","هامش %","الجاهز للفوترة","متأخر",
       "أقدم تأخير (يوم)","متوسط التأخير المرجح (يوم)"],
-      rows:clientStatements(state.projects,state.invoices,state.timeEntries,asOfISO,milestones)
-        .map(function(g){return [g.client,g.clientCode,g.projects,g.contract,g.billed,
+      rows:clientStatements(state.projects,state.invoices,state.timeEntries,asOfISO,milestones,changeOrders)
+        .map(function(g){return [g.client,g.clientCode,g.projects,g.contract,g.revisedContract,g.billed,
           g.collected,g.ar,g.wip,g.retainerHeld,g.margin,g.marginPct,g.readyToBill,
           g.overdueAmount,g.oldestOverdueDays,g.weightedOverdueDays];})},
     {name:"مراحل الفوترة",headers:["كود المشروع","المشروع","العميل","المرحلة","الموعد",
@@ -1259,7 +1659,35 @@ function buildExcelXml(state,asOfISO){
         .map(function(x){return [x.invoice.number,x.project.code,x.project.client,
           excelDate(x.invoice.due),x.balance,x.overdueDays,x.invoice.followOwner||"",
           excelDate(x.invoice.nextActionDate),excelDate(x.invoice.promiseDate),
-          x.promiseBroken?"نعم":"لا",x.invoice.followNote||""]; })}
+          x.promiseBroken?"نعم":"لا",x.invoice.followNote||""]; })},
+    {name:"أوامر التغيير",headers:["كود المشروع","رقم أمر التغيير","عنوان التغيير",
+      "طالب التغيير","معتمد التغيير","تاريخ الطلب","تاريخ القرار","مبلغ التغيير",
+      "تغير التكلفة المخططة","حالة أمر التغيير"],
+      rows:changeOrders.map(function(co){ var p=byId[co.projectId]||{};
+        return [p.code||"",co.number,co.title,co.requester,co.approver||"",
+          excelDate(co.requestedDate),excelDate(co.decisionDate),Number(co.amount),
+          Number(co.budgetDelta)||0,co.status]; })},
+    {name:"الساعات المدفوعة مقدما",headers:["كود المشروع","عنوان الساعات المدفوعة مقدما",
+      "بداية الفترة","نهاية الفترة","ساعات مشمولة","ساعات مرحلة","سعر ساعة الزيادة",
+      "ساعات مستخدمة","ساعات متبقية","ساعات زيادة","قيمة الزيادة","معدل الاستهلاك","الحالة"],
+      rows:rb.rows.map(function(x){ var r=x.retainer;
+        return [x.project.code,r.title,excelDate(r.periodStart),excelDate(r.periodEnd),
+          Number(r.includedHours),Number(r.rolloverHours)||0,Number(r.overageRate)||0,
+          x.used,x.remaining,x.overageHours,x.overageValue,x.burnRate,x.status]; })},
+    {name:"أعمار العمل غير المفوتر",headers:["فئة قدم العمل غير المفوتر","عدد القيود","القيمة غير المفوترة"],
+      rows:WIP_BUCKETS.map(function(b){return [b,wb.counts[b],wb.buckets[b]];})},
+    {name:"استغلال المنفذين",headers:["المنفذ","ساعات قابلة للفوترة","ساعات غير قابلة للفوترة",
+      "إجمالي ساعات المنفذ","نسبة القابلة للفوترة %","قيمة فوترة المنفذ","تكلفة المنفذ"],
+      rows:personUtilization(state.timeEntries).map(function(g){
+        return [g.person,g.billableHours,g.nonBillableHours,g.totalHours,
+          g.utilization,g.billableValue,g.cost]; })},
+    {name:"إغلاق المشاريع",headers:["كود واسم المشروع","العميل","حالة المشروع",
+      "موانع الإغلاق","تنبيهات المتابعة","جاهز للإغلاق"],
+      rows:closureReadiness(state.projects,state.invoices,state.timeEntries,asOfISO,
+          milestones,changeOrders,retainers)
+        .map(function(x){return [x.project.code+" "+x.project.name,x.project.client,
+          x.project.status,x.blockers.join("؛ "),x.warnings.join("؛ "),
+          x.ready?"نعم":"لا"]; })}
   ];
   var out='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">';
   out+='<Styles><Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#FFFFFF"/><Interior ss:Color="#3D1A44" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center"/></Style>'
@@ -1303,7 +1731,7 @@ try{
       migrateState(state); }
   }
 }catch(e){ state=null; }
-if(!state) state={projects:[],invoices:[],timeEntries:[],milestones:[],asOf:todayISO(),mode:"empty"};
+if(!state) state={projects:[],invoices:[],timeEntries:[],milestones:[],changeOrders:[],retainers:[],asOf:todayISO(),mode:"empty"};
 if(!state.asOf) state.asOf=todayISO();
 function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){} }
 function $(id){ return document.getElementById(id); }
@@ -1331,6 +1759,8 @@ function filtered(){
       (!$("fInvStatus").value||invoiceStatus(i,asOf)===$("fInvStatus").value);}),
     timeEntries:state.timeEntries.filter(function(t){return ids[t.projectId];}),
     milestones:(state.milestones||[]).filter(function(m){return ids[m.projectId];}),
+    changeOrders:(state.changeOrders||[]).filter(function(c){return ids[c.projectId];}),
+    retainers:(state.retainers||[]).filter(function(r){return ids[r.projectId];}),
     asOf:asOf};
 }
 function barRow(label,value,max,cls,suffix){
@@ -1347,10 +1777,12 @@ function render(){
     : (state.projects.length? "بياناتك الفعلية محفوظة في هذا المتصفح فقط. نزل تنزيل نسخة احتياطية JSON بانتظام."
        : "التطبيق فارغ الآن. أدخل مشروعك الأول، أو استورد ملف Excel أو CSV، أو جرب بيانات SAMPLE.");
   if($("modeBar")) $("modeBar").textContent=modeText;
-  var f=filtered(), st=computeState(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones), t=st.totals;
+  var f=filtered(), st=computeState(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones,f.changeOrders,f.retainers), t=st.totals;
+  var rb=retainerBurndowns(f.projects,f.timeEntries,f.retainers,f.asOf);
+  var wb=wipAgingBuckets(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones,f.changeOrders);
   $("kpiScope").textContent="— "+t.projectCount+" مشروع ضمن الفلاتر · حتى تاريخ "+fmtDateDMY(f.asOf);
   var kpis=[
-    ["قيمة العقود",fmt(t.contract),"المتبقي من العقد ولم تصدر به فاتورة: "+fmt(t.remainingToBill)],
+    ["قيمة العقود المعدلة",fmt(t.revisedContract),"الأصلية "+fmt(t.contract)+" + معتمدة "+fmt(t.approvedChange)+" · المتبقي ولم تصدر به فاتورة: "+fmt(t.remainingToBill)],
     ["المفوتر",fmt(t.billed),t.invoiceCount+" فاتورة"],
     ["المحصل",fmt(t.collected),t.billed?fmt(t.collected/t.billed*100)+"% من مبلغ الفواتير الصادرة":"—"],
     ["المستحق على العملاء",fmt(t.ar),"متأخر "+fmt(t.overdueAmount)+" ("+t.overdueCount+")"],
@@ -1367,7 +1799,13 @@ function render(){
      "وعود سداد فاتت: "+collectionFollowUps(f.projects,f.invoices,f.asOf)
         .filter(function(x){return x.promiseBroken;}).length+"، وخطوات متابعة مستحقة: "+
         collectionFollowUps(f.projects,f.invoices,f.asOf)
-        .filter(function(x){return x.followDue;}).length]
+        .filter(function(x){return x.followDue;}).length],
+    ["أوامر تغيير مقترحة بلا قرار",fmt(t.pendingChange),t.pendingCoCount+" أمر مقترح لا يغير قيمة العقد حتى يعتمد"],
+    ["ساعات مدفوعة مقدما متبقية",fmt0(rb.totals.remaining)+" س",
+     "مستخدمة "+fmt0(rb.totals.used)+" من "+fmt0(rb.totals.included+rb.totals.rollover)+
+     (rb.totals.overageHours>0?" · زيادة "+fmt0(rb.totals.overageHours)+" س بقيمة "+fmt(rb.totals.overageValue):"")],
+    ["عمل غير مفوتر أكثر من 90 يوما",fmt(wb.buckets[WIP_BUCKETS[3]]),
+     "من إجمالي عمل غير مفوتر "+fmt(t.wip)]
   ];
   $("kpis").innerHTML=kpis.map(function(k){
     return '<div class="kpi"><div class="t">'+esc(k[0])+'</div><div class="v">'+esc(k[1])+
@@ -1433,11 +1871,34 @@ function render(){
     if(x.ageDays>60) alerts.push(["warn","عمل منفذ قديم لم تصدر به فاتورة في مشروع "+x.project.code+"، وقيمته "+
       fmt(x.wip)+" ج، وأقدم ساعات قابلة للفوترة منذ "+x.ageDays+" يوم ("+fmtDateDMY(x.oldest)+")."]);
   });
+  f.changeOrders.filter(function(c){return c.status==="مقترح";}).forEach(function(c){
+    var p=projectById(c.projectId)||{code:"?"};
+    alerts.push(["warn","أمر تغيير مقترح بلا قرار: "+c.number+" على مشروع "+p.code+
+      " بمبلغ "+fmt(c.amount)+" ج منذ "+fmtDateDMY(c.requestedDate)+
+      ". لا يغير قيمة العقد حتى يعتمده شخص غير الطالب."]); });
+  rb.rows.forEach(function(x){
+    if(x.overageHours>0) alerts.push(["bad","تجاوزت الساعات المشمولة في "+x.project.code+
+      " ("+x.retainer.title+"): زيادة "+fmt0(x.overageHours)+" ساعة بقيمة "+
+      fmt(x.overageValue)+" ج بسعر ساعة الزيادة."]);
+    else if(x.burnRate>1&&x.daysLeft>0) alerts.push(["warn","استهلاك الساعات المدفوعة مقدما أسرع من الفترة في "+
+      x.project.code+" بمعدل "+fmt(x.burnRate)+"، والمتبقي "+fmt0(x.remaining)+
+      " ساعة قبل نهاية الفترة في "+fmtDateDMY(x.retainer.periodEnd)+"."]);
+    else if(x.daysLeft<=14&&x.remaining>0&&f.asOf<=x.retainer.periodEnd)
+      alerts.push(["warn","فترة ساعات مدفوعة مقدما تنتهي قريبا في "+x.project.code+
+        " في "+fmtDateDMY(x.retainer.periodEnd)+" والمتبقي "+fmt0(x.remaining)+" ساعة."]);
+  });
+  if(wb.buckets[WIP_BUCKETS[3]]>0) alerts.push(["bad","عمل غير مفوتر قديم أكثر من 90 يوما بقيمة "+
+    fmt(wb.buckets[WIP_BUCKETS[3]])+" ج. راجع سبب عدم إصدار فاتورة به."]);
+  closureReadiness(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones,f.changeOrders,f.retainers)
+    .forEach(function(x){
+      if(x.project.status==="مكتمل"&&!x.ready)
+        alerts.push(["bad","مشروع مكتمل وفيه موانع إغلاق: "+x.project.code+" — "+
+          x.blockers.join("؛ ")+"."]); });
   if(!alerts.length) alerts.push(["ok","لا توجد تنبيهات حسب الفلاتر الحالية."]);
   $("alerts").innerHTML=alerts.slice(0,18).map(function(a){
     return '<div class="alert '+a[0]+'">'+esc(a[1])+'</div>'; }).join("");
 
-  $("checks").innerHTML=zeroChecks(state.projects,state.invoices,state.timeEntries,f.asOf,state.milestones)
+  $("checks").innerHTML=zeroChecks(state.projects,state.invoices,state.timeEntries,f.asOf,state.milestones,state.changeOrders,state.retainers)
     .map(function(c,i){
       var zero=Math.abs(c.value)<0.005;
       return '<div class="check"><div class="muted">'+(i+1)+'. '+esc(c.label)+
@@ -1446,7 +1907,7 @@ function render(){
 
   var pillCls={"قيد التنفيذ":"run","مكتمل":"done","متوقف":"stop","مقترح":"prop"};
   $("projectsTable").innerHTML="<thead><tr><th>الكود</th><th>المشروع / العميل</th><th>النوع</th>"+
-    "<th>الحالة</th><th class='num'>العقد</th><th class='num'>مفوتر</th><th class='num'>محصل</th>"+
+    "<th>الحالة</th><th class='num'>العقد المعدل</th><th class='num'>مفوتر</th><th class='num'>محصل</th>"+
     "<th class='num'>AR</th><th class='num'>WIP</th><th class='num'>متبقي الدفعة المقدمة</th>"+
     "<th class='num'>ساعات قابلة للفوترة</th><th class='num'>هامش</th><th class='num'>هامش %</th>"+
     "<th class='no-print'>إجراءات</th></tr></thead><tbody>"+
@@ -1454,7 +1915,7 @@ function render(){
       return "<tr><td>"+esc(p.code)+"</td><td><b>"+esc(p.name)+"</b><br><span class='muted'>"+
         esc(p.client)+(p.clientCode?" ("+esc(p.clientCode)+")":"")+"</span></td><td>"+esc(p.type)+"</td><td><span class='pill "+
         (pillCls[p.status]||"open")+"'>"+esc(p.status)+"</span></td>"+
-        "<td class='num'>"+fmt(s.contract)+"</td><td class='num'>"+fmt(s.billed)+
+        "<td class='num'>"+fmt(s.revisedContract)+"</td><td class='num'>"+fmt(s.billed)+
         "</td><td class='num'>"+fmt(s.collected)+"</td><td class='num'>"+fmt(s.ar)+
         "</td><td class='num'>"+fmt(s.wip)+"</td><td class='num'>"+fmt(s.retainerHeld)+
         "</td><td class='num'>"+fmt0(s.billableHours)+"</td><td class='num'>"+fmt(s.margin)+
@@ -1501,7 +1962,7 @@ function render(){
     "<th class='num'>هامش متوقع</th><th>الحالة</th></tr></thead><tbody>"+
     (rows.length?rows.map(function(s){ var p=s.project;
       return "<tr><td><b>"+esc(p.code+" "+p.name)+"</b><br><span class='muted'>"+esc(p.client)+
-        "</span></td><td class='num'>"+fmt(s.contract)+"</td><td class='num'>"+fmt(s.budgetCost)+
+        "</span></td><td class='num'>"+fmt(s.revisedContract)+"</td><td class='num'>"+fmt(s.budgetCost)+
         "</td><td class='num'>"+fmt(s.cost)+"</td><td class='num'>"+fmt(s.budgetRemaining)+
         "</td><td class='num'>"+fmt(s.budgetUsedPct)+"%</td><td class='num'>"+
         fmt0(s.budgetHours)+" / "+fmt0(s.totalHours)+"</td><td class='num'>"+
@@ -1517,7 +1978,7 @@ function render(){
         x.ageDays>60?"neg":(x.ageDays>30?"warn":"good")," ("+x.ageDays+" يوم)"); }).join("")
     :'<p class="muted">لا عمل منفذ لم تصدر به فاتورة ضمن الفلاتر.</p>';
 
-  var clients=clientStatements(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones);
+  var clients=clientStatements(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones,f.changeOrders);
   $("clientTable").innerHTML="<thead><tr><th>العميل</th><th class='num'>مشاريع</th>"+
     "<th class='num'>مفوتر</th><th class='num'>AR</th><th class='num'>هامش</th>"+
     "<th class='num'>هامش %</th><th class='num'>الجاهز للفوترة</th>"+
@@ -1564,6 +2025,71 @@ function render(){
         (x.promiseBroken?"وعد مكسور":(x.followDue?"خطوة مستحقة":"مجدولة"))+
         "</span></td><td>"+esc(x.invoice.followNote||"")+"</td></tr>"; }).join("")
       :"<tr><td colspan='9'>لا توجد متابعات تحصيل مسجلة على فواتير مفتوحة.</td></tr>")+"</tbody>";
+  var coCls={"معتمد":"paid","مقترح":"part","مرفوض":"over","ملغي":"stop"};
+  $("changeOrdersTable").innerHTML="<thead><tr><th>رقم الأمر</th><th>المشروع / العميل</th>"+
+    "<th>التغيير</th><th>الطالب</th><th>المعتمد</th><th>الطلب</th><th>القرار</th>"+
+    "<th class='num'>مبلغ التغيير</th><th class='num'>تغير التكلفة المخططة</th><th>الحالة</th>"+
+    "<th class='no-print'>إجراءات</th></tr></thead><tbody>"+
+    (f.changeOrders.length?f.changeOrders.slice()
+      .sort(function(a,b){return a.requestedDate<b.requestedDate?-1:1;}).map(function(co){
+        var p=projectById(co.projectId)||{code:"?",name:"?",client:"?"};
+        return "<tr><td>"+esc(co.number)+"</td><td><b>"+esc(p.code+" "+p.name)+
+          "</b><br><span class='muted'>"+esc(p.client)+"</span></td><td>"+esc(co.title)+
+          "</td><td>"+esc(co.requester)+"</td><td>"+esc(co.approver||"—")+"</td><td>"+
+          esc(fmtDateDMY(co.requestedDate))+"</td><td>"+esc(fmtDateDMY(co.decisionDate)||"—")+
+          "</td><td class='num'>"+fmt(co.amount)+"</td><td class='num'>"+fmt(co.budgetDelta||0)+
+          "</td><td><span class='pill "+(coCls[co.status]||"open")+"'>"+esc(co.status)+
+          "</span></td><td class='no-print'><button type='button' class='small ghost' "+
+          "data-edit-change-order='"+esc(co.id)+"'>تعديل</button> "+
+          "<button type='button' class='small danger' data-del-change-order='"+
+          esc(co.id)+"'>حذف</button></td></tr>"; }).join("")
+      :"<tr><td colspan='11'>لا توجد أوامر تغيير بعد. أضف أمر تغيير من النموذج في الأعلى.</td></tr>")+"</tbody>";
+
+  $("retainersTable").innerHTML="<thead><tr><th>المشروع / العميل</th><th>الاتفاق</th>"+
+    "<th>الفترة</th><th class='num'>مشمولة + مرحلة</th><th class='num'>مستخدمة</th>"+
+    "<th class='num'>متبقية</th><th class='num'>زيادة</th><th class='num'>قيمة الزيادة</th>"+
+    "<th class='num'>معدل الاستهلاك</th><th>الحالة</th><th class='no-print'>إجراءات</th></tr></thead><tbody>"+
+    (rb.rows.length?rb.rows.map(function(x){ var r=x.retainer;
+        return "<tr><td><b>"+esc(x.project.code+" "+x.project.name)+
+          "</b><br><span class='muted'>"+esc(x.project.client)+"</span></td><td>"+esc(r.title)+
+          "</td><td>"+esc(fmtDateDMY(r.periodStart))+" — "+esc(fmtDateDMY(r.periodEnd))+
+          "</td><td class='num'>"+fmt0(x.allowance)+"</td><td class='num'>"+fmt0(x.used)+
+          "</td><td class='num'>"+fmt0(x.remaining)+"</td><td class='num'>"+fmt0(x.overageHours)+
+          "</td><td class='num'>"+fmt(x.overageValue)+"</td><td class='num'>"+fmt(x.burnRate)+
+          "</td><td><span class='pill "+(x.overageHours>0?"over":(x.burnRate>1?"part":"paid"))+
+          "'>"+esc(x.status)+"</span></td><td class='no-print'>"+
+          "<button type='button' class='small ghost' data-edit-retainer='"+esc(r.id)+
+          "'>تعديل</button> <button type='button' class='small danger' data-del-retainer='"+
+          esc(r.id)+"'>حذف</button></td></tr>"; }).join("")
+      :"<tr><td colspan='11'>لا توجد اتفاقات ساعات مدفوعة مقدما بعد.</td></tr>")+"</tbody>";
+
+  var maxWb=Math.max.apply(null,WIP_BUCKETS.map(function(b){return wb.buckets[b];}).concat([1]));
+  $("wipBuckets").innerHTML=WIP_BUCKETS.map(function(b,i){
+    return barRow(b+" ("+wb.counts[b]+" قيد)",wb.buckets[b],maxWb,
+      i===3?"neg":(i===2?"warn":"good")); }).join("");
+
+  var pu=personUtilization(f.timeEntries);
+  $("utilTable").innerHTML="<thead><tr><th>المنفذ</th><th class='num'>قابلة للفوترة</th>"+
+    "<th class='num'>غير قابلة</th><th class='num'>إجمالي</th><th class='num'>نسبة القابلة %</th>"+
+    "<th class='num'>قيمة فوترة</th><th class='num'>تكلفة</th></tr></thead><tbody>"+
+    (pu.length?pu.map(function(g){
+      return "<tr><td><b>"+esc(g.person)+"</b></td><td class='num'>"+fmt0(g.billableHours)+
+        "</td><td class='num'>"+fmt0(g.nonBillableHours)+"</td><td class='num'>"+fmt0(g.totalHours)+
+        "</td><td class='num'>"+fmt(g.utilization)+"%</td><td class='num'>"+fmt(g.billableValue)+
+        "</td><td class='num'>"+fmt(g.cost)+"</td></tr>"; }).join("")
+      :"<tr><td colspan='7'>لا توجد ساعات مسجلة ضمن الفلاتر.</td></tr>")+"</tbody>";
+
+  var cr=closureReadiness(f.projects,f.invoices,f.timeEntries,f.asOf,f.milestones,f.changeOrders,f.retainers);
+  $("closureTable").innerHTML="<thead><tr><th>المشروع / العميل</th><th>الحالة</th>"+
+    "<th>موانع الإغلاق</th><th>تنبيهات متابعة</th><th>جاهز للإغلاق؟</th></tr></thead><tbody>"+
+    (cr.length?cr.map(function(x){
+      return "<tr><td><b>"+esc(x.project.code+" "+x.project.name)+
+        "</b><br><span class='muted'>"+esc(x.project.client)+"</span></td><td>"+
+        esc(x.project.status)+"</td><td>"+esc(x.blockers.join("؛ ")||"لا موانع")+
+        "</td><td>"+esc(x.warnings.join("؛ ")||"—")+
+        "</td><td><span class='pill "+(x.ready?"paid":"over")+"'>"+
+        (x.ready?"جاهز":"غير جاهز")+"</span></td></tr>"; }).join("")
+      :"<tr><td colspan='5'>لا توجد مشاريع مطابقة للفلاتر الحالية.</td></tr>")+"</tbody>";
   bindRowButtons();
 }
 function fillSelect(sel,values,allLabel){
@@ -1584,7 +2110,8 @@ function refreshOptions(){
   var opts=state.projects.map(function(p){
     return '<option value="'+esc(p.id)+'">'+esc(p.code+" — "+p.name)+"</option>"; }).join("");
   fillSelect($("mStatus"),MILESTONE_STATUSES);
-  ["iProject","tProject","mProject"].forEach(function(id){
+  fillSelect($("coStatus"),CO_STATUSES);
+  ["iProject","tProject","mProject","coProject","rtProject"].forEach(function(id){
     var cur=$(id).value; $(id).innerHTML=opts; if(cur) $(id).value=cur; });
 }
 function num(id){ return Number($(id).value)||0; }
@@ -1601,11 +2128,13 @@ function bindRowButtons(){
       $("projectForm").scrollIntoView({behavior:"smooth"}); }; });
   document.querySelectorAll("[data-del-project]").forEach(function(b){
     b.onclick=function(){ var id=b.getAttribute("data-del-project");
-      if(!confirm("هل تريد حذف هذا المشروع وكل فواتيره وساعاته ومراحله؟ لا يمكن التراجع عن الحذف."))return;
+      if(!confirm("هل تريد حذف هذا المشروع وكل فواتيره وساعاته ومراحله وأوامر تغييره واتفاقات ساعاته؟ لا يمكن التراجع عن الحذف."))return;
       state.projects=state.projects.filter(function(p){return p.id!==id;});
       state.invoices=state.invoices.filter(function(i){return i.projectId!==id;});
       state.timeEntries=state.timeEntries.filter(function(t){return t.projectId!==id;});
       state.milestones=(state.milestones||[]).filter(function(m){return m.projectId!==id;});
+      state.changeOrders=(state.changeOrders||[]).filter(function(c){return c.projectId!==id;});
+      state.retainers=(state.retainers||[]).filter(function(r){return r.projectId!==id;});
       save();refreshOptions();render(); }; });
   document.querySelectorAll("[data-edit-invoice]").forEach(function(b){
     b.onclick=function(){ var inv=state.invoices.filter(function(i){
@@ -1647,6 +2176,35 @@ function bindRowButtons(){
       state.milestones=(state.milestones||[]).filter(function(m){
         return m.id!==b.getAttribute("data-del-milestone");});
       save();render(); }; });
+  document.querySelectorAll("[data-edit-change-order]").forEach(function(b){
+    b.onclick=function(){ var co=(state.changeOrders||[]).filter(function(x){
+        return x.id===b.getAttribute("data-edit-change-order");})[0]; if(!co)return;
+      $("coId").value=co.id;$("coNumber").value=co.number;$("coProject").value=co.projectId;
+      $("coTitle").value=co.title;$("coRequester").value=co.requester;
+      $("coApprover").value=co.approver||"";$("coRequested").value=co.requestedDate;
+      $("coDecision").value=co.decisionDate||"";$("coAmount").value=co.amount;
+      $("coBudgetDelta").value=co.budgetDelta||0;$("coStatus").value=co.status;
+      $("changeOrderFormTitle").textContent="تعديل أمر تغيير "+co.number;
+      $("changeOrderForm").scrollIntoView({behavior:"smooth"}); }; });
+  document.querySelectorAll("[data-del-change-order]").forEach(function(b){
+    b.onclick=function(){ if(!confirm("حذف أمر التغيير؟"))return;
+      state.changeOrders=(state.changeOrders||[]).filter(function(c){
+        return c.id!==b.getAttribute("data-del-change-order");});
+      save();render(); }; });
+  document.querySelectorAll("[data-edit-retainer]").forEach(function(b){
+    b.onclick=function(){ var rt=(state.retainers||[]).filter(function(x){
+        return x.id===b.getAttribute("data-edit-retainer");})[0]; if(!rt)return;
+      $("rtId").value=rt.id;$("rtProject").value=rt.projectId;$("rtTitle").value=rt.title;
+      $("rtStart").value=rt.periodStart;$("rtEnd").value=rt.periodEnd;
+      $("rtIncluded").value=rt.includedHours;$("rtRollover").value=rt.rolloverHours||0;
+      $("rtOverageRate").value=rt.overageRate||0;
+      $("retainerFormTitle").textContent="تعديل اتفاق ساعات: "+rt.title;
+      $("retainerForm").scrollIntoView({behavior:"smooth"}); }; });
+  document.querySelectorAll("[data-del-retainer]").forEach(function(b){
+    b.onclick=function(){ if(!confirm("حذف اتفاق الساعات المدفوعة مقدما؟"))return;
+      state.retainers=(state.retainers||[]).filter(function(r){
+        return r.id!==b.getAttribute("data-del-retainer");});
+      save();render(); }; });
 }
 $("projectForm").addEventListener("submit",function(e){ e.preventDefault();
   var p={id:$("pId").value||uid("pr"),code:$("pCode").value.trim(),
@@ -1658,6 +2216,16 @@ $("projectForm").addEventListener("submit",function(e){ e.preventDefault();
     budgetCost:num("pBudgetCost"),budgetHours:num("pBudgetHours")};
   var v=validateProject(p,state.projects,p.id);
   if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  var existingProj=state.projects.filter(function(x){return x.id===p.id;})[0];
+  if(p.status==="مكتمل"&&(!existingProj||existingProj.status!=="مكتمل")){
+    var trialProjects=state.projects.filter(function(x){return x.id!==p.id;}).concat([p]);
+    var readiness=closureReadiness(trialProjects,state.invoices,state.timeEntries,
+      $("fAsOf").value||todayISO(),state.milestones,state.changeOrders,state.retainers)
+      .filter(function(x){return x.project.id===p.id;})[0];
+    if(readiness&&!readiness.ready){
+      alert("لا يمكن إكمال المشروع وفيه موانع إغلاق:\n"+readiness.blockers.join("\n")+
+        "\nعالج الموانع أولا ثم غير الحالة إلى مكتمل."); return; }
+  }
   if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
   var ix=state.projects.findIndex(function(x){return x.id===p.id;});
   if(ix>=0) state.projects[ix]=p; else state.projects.push(p);
@@ -1707,6 +2275,37 @@ $("milestoneForm").addEventListener("submit",function(e){ e.preventDefault();
   $("milestoneFormTitle").textContent="إضافة / تعديل مرحلة فوترة";
   save();refreshOptions();render(); });
 $("mCancel").onclick=function(){ $("milestoneForm").reset();$("mId").value=""; };
+$("changeOrderForm").addEventListener("submit",function(e){ e.preventDefault();
+  var co={id:$("coId").value||uid("co"),number:$("coNumber").value.trim(),
+    projectId:$("coProject").value,title:$("coTitle").value.trim(),
+    requester:$("coRequester").value.trim(),approver:$("coApprover").value.trim(),
+    requestedDate:$("coRequested").value,decisionDate:$("coDecision").value,
+    amount:num("coAmount"),budgetDelta:num("coBudgetDelta"),status:$("coStatus").value};
+  var v=validateChangeOrder(co,state.projects,state.changeOrders,co.id);
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
+  var ix=(state.changeOrders||[]).findIndex(function(x){return x.id===co.id;});
+  if(ix>=0) state.changeOrders[ix]=co; else state.changeOrders.push(co);
+  if(state.mode!=="sample") state.mode="real";
+  e.target.reset();$("coId").value="";
+  $("changeOrderFormTitle").textContent="إضافة / تعديل أمر تغيير";
+  save();refreshOptions();render(); });
+$("retainerForm").addEventListener("submit",function(e){ e.preventDefault();
+  var rt={id:$("rtId").value||uid("rt"),projectId:$("rtProject").value,
+    title:$("rtTitle").value.trim(),periodStart:$("rtStart").value,
+    periodEnd:$("rtEnd").value,includedHours:num("rtIncluded"),
+    rolloverHours:num("rtRollover"),overageRate:num("rtOverageRate")};
+  var v=validateRetainer(rt,state.projects,state.retainers,rt.id);
+  if(v.errors.length){ alert("لم يتم الحفظ للأسباب التالية:\n"+v.errors.join("\n")); return; }
+  if(v.warnings.length&&!confirm("تحذير:\n"+v.warnings.join("\n")+"\nهل تريد الحفظ رغم هذا التحذير؟")) return;
+  var ix=(state.retainers||[]).findIndex(function(x){return x.id===rt.id;});
+  if(ix>=0) state.retainers[ix]=rt; else state.retainers.push(rt);
+  if(state.mode!=="sample") state.mode="real";
+  e.target.reset();$("rtId").value="";
+  $("retainerFormTitle").textContent="إضافة / تعديل ساعات مدفوعة مقدما";
+  save();refreshOptions();render(); });
+$("coCancel").onclick=function(){ $("changeOrderForm").reset();$("coId").value=""; };
+$("rtCancel").onclick=function(){ $("retainerForm").reset();$("rtId").value=""; };
 $("pCancel").onclick=function(){ $("projectForm").reset();$("pId").value=""; };
 $("iCancel").onclick=function(){ $("invoiceForm").reset();$("iId").value=""; };
 $("tCancel").onclick=function(){ $("timeForm").reset();$("tId").value=""; };
@@ -1749,6 +2348,23 @@ $("btnExportMilestones").onclick=function(){
     var p=projectById(m.projectId)||{};
     return [p.code||"",m.title,fmtDateDMY(m.due),m.amount,m.status].map(csvCell).join(","); }));
   download("milestones.csv",lines.join("\n")); };
+$("btnExportChangeOrders").onclick=function(){
+  var head=["project_code","change_number","change_title","requester","approver",
+    "requested_date","decision_date","change_amount","budget_delta","change_status"];
+  var lines=[head.join(",")].concat((state.changeOrders||[]).map(function(co){
+    var p=projectById(co.projectId)||{};
+    return [p.code||"",co.number,co.title,co.requester,co.approver||"",
+      fmtDateDMY(co.requestedDate),fmtDateDMY(co.decisionDate),co.amount,
+      co.budgetDelta||0,co.status].map(csvCell).join(","); }));
+  download("change-orders.csv",lines.join("\n")); };
+$("btnExportRetainers").onclick=function(){
+  var head=["project_code","retainer_title","period_start","period_end",
+    "included_hours","rollover_hours","overage_rate"];
+  var lines=[head.join(",")].concat((state.retainers||[]).map(function(rt){
+    var p=projectById(rt.projectId)||{};
+    return [p.code||"",rt.title,fmtDateDMY(rt.periodStart),fmtDateDMY(rt.periodEnd),
+      rt.includedHours,rt.rolloverHours||0,rt.overageRate||0].map(csvCell).join(","); }));
+  download("retainers.csv",lines.join("\n")); };
 function downloadBlob(blob,name){
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
   a.download=name; document.body.appendChild(a); a.click();
@@ -1758,7 +2374,7 @@ $("btnExportExcel").onclick=function(){
   downloadBlob(new Blob(["\ufeff"+buildExcelXml(state,asOf)],
     {type:"application/vnd.ms-excel;charset=utf-8"}),
     "projectledger-report-"+asOf+".xls");
-  ioMsg("تم تنزيل تقرير Excel منسق (ملخص/مشاريع/فواتير/ساعات/أعمار/كشوف عملاء/مراحل/موازنة/متابعة) ✓"); };
+  ioMsg("تم تنزيل تقرير Excel منسق (ملخص/مشاريع/فواتير/ساعات/أعمار/كشوف عملاء/مراحل/موازنة/متابعة/أوامر تغيير/ساعات مدفوعة مقدما/أعمار عمل غير مفوتر/استغلال/إغلاق) ✓"); };
 $("btnBackup").onclick=function(){
   downloadBlob(new Blob([JSON.stringify(makeBackup(state),null,2)],
     {type:"application/json;charset=utf-8"}),
@@ -1774,9 +2390,11 @@ $("fileRestore").addEventListener("change",function(e){
     if(!res.ok){ ioMsg("لم تتم الاستعادة: "+res.errors.join(" · "),true); return; }
     if(!confirm("استعادة "+res.projects.length+" مشروعًا و"+res.invoices.length+
       " فاتورة و"+res.timeEntries.length+" قيد ساعات و"+res.milestones.length+
-      " مرحلة واستبدال الحالية؟")) return;
+      " مرحلة و"+res.changeOrders.length+" أمر تغيير و"+res.retainers.length+
+      " اتفاق ساعات واستبدال الحالية؟")) return;
     state={projects:res.projects,invoices:res.invoices,timeEntries:res.timeEntries,
-      milestones:res.milestones,asOf:res.asOf||todayISO(),mode:res.mode};
+      milestones:res.milestones,changeOrders:res.changeOrders,retainers:res.retainers,
+      asOf:res.asOf||todayISO(),mode:res.mode};
     $("fAsOf").value=state.asOf; save();refreshOptions();render();
     ioMsg("تمت استعادة النسخة الاحتياطية بنجاح.");
   }); });
@@ -1875,11 +2493,14 @@ function showImportPreview(result,fileName){
   var nP=result.projects?result.projects.length:0,
       nI=result.invoices?result.invoices.length:0,
       nT=result.timeEntries?result.timeEntries.length:0,
-      nM=result.milestones?result.milestones.length:0;
+      nM=result.milestones?result.milestones.length:0,
+      nCO=result.changeOrders?result.changeOrders.length:0,
+      nRT=result.retainers?result.retainers.length:0;
   var first=(result.projects||[]).slice(0,10);
   $("importPreview").innerHTML='<section class="card"><h2>معاينة الاستيراد — '+esc(fileName)+'</h2>'
     +'<p>مشاريع صالحة: <strong>'+nP+'</strong> · فواتير: <strong>'+nI+
     '</strong> · قيود ساعات: <strong>'+nT+'</strong> · مراحل: <strong>'+nM+
+    '</strong> · أوامر تغيير: <strong>'+nCO+'</strong> · اتفاقات ساعات: <strong>'+nRT+
     '</strong> · أخطاء: <strong>'+errs.length+
     '</strong> · تحذيرات: <strong>'+warns.length+'</strong></p>'
     +(errs.length?'<p><strong>الأخطاء حسب رقم الصف (هذه الصفوف لن تستورد):</strong></p><ol>'
@@ -1895,7 +2516,7 @@ function showImportPreview(result,fileName){
     +'<p class="muted">عند اعتماد الاستيراد ستستبدل البيانات الموجودة في الملف فقط، وتبقى باقي البيانات كما هي. '
     +'إذا استوردت مشاريع جديدة دون فواتير وساعات في الملف نفسه، ستحذف الفواتير والساعات المرتبطة بالمشاريع القديمة. نزل تنزيل نسخة احتياطية JSON أولا إذا أردت الرجوع.</p>'
     +'<div class="toolbar"><button type="button" class="gold" id="importApply"'
-    +((nP+nI+nT+nM)?"":" disabled")+'>تطبيق الاستيراد</button>'
+    +((nP+nI+nT+nM+nCO+nRT)?"":" disabled")+'>تطبيق الاستيراد</button>'
     +'<button type="button" class="ghost" id="importCancel">إلغاء</button></div></section>';
   $("importPreview").scrollIntoView({behavior:"smooth"});
   $("importCancel").onclick=function(){ pendingImport=null; $("importPreview").innerHTML=""; };
@@ -1907,15 +2528,21 @@ function showImportPreview(result,fileName){
       if(!pendingImport.invoices) state.invoices=[];
       if(!pendingImport.timeEntries) state.timeEntries=[];
       if(!pendingImport.milestones) state.milestones=[];
+      if(!pendingImport.changeOrders) state.changeOrders=[];
+      if(!pendingImport.retainers) state.retainers=[];
     }
     if(pendingImport.invoices) state.invoices=pendingImport.invoices;
     if(pendingImport.timeEntries) state.timeEntries=pendingImport.timeEntries;
     if(pendingImport.milestones) state.milestones=pendingImport.milestones;
+    if(pendingImport.changeOrders) state.changeOrders=pendingImport.changeOrders;
+    if(pendingImport.retainers) state.retainers=pendingImport.retainers;
     state.mode="real"; pendingImport=null; $("importPreview").innerHTML="";
     save();refreshOptions();render();
     ioMsg("تم الاستيراد: "+state.projects.length+" مشروعًا، "+
       state.invoices.length+" فاتورة، "+state.timeEntries.length+" قيد ساعات، "+
-      (state.milestones||[]).length+" مرحلة ✓");
+      (state.milestones||[]).length+" مرحلة، "+
+      (state.changeOrders||[]).length+" أمر تغيير، "+
+      (state.retainers||[]).length+" اتفاق ساعات ✓");
   };
 }
 $("btnImport").onclick=function(){ $("fileImport").click(); };
@@ -1948,7 +2575,7 @@ function printReport(html){
 document.querySelectorAll("[data-report]").forEach(function(btn){
   btn.onclick=function(){
     var kind=btn.getAttribute("data-report"), asOf=$("fAsOf").value||todayISO();
-    var st=computeState(state.projects,state.invoices,state.timeEntries,asOf,state.milestones);
+    var st=computeState(state.projects,state.invoices,state.timeEntries,asOf,state.milestones,state.changeOrders,state.retainers);
     var html="";
     if(kind==="aging"){
       html="<h2>تقرير المبالغ المستحقة على العملاء حسب مدة التأخير — حتى "+esc(asOf)+"</h2>"
@@ -1958,7 +2585,7 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
           st.agingCount[b]+'</td><td class="num">'+fmt(st.aging[b])+"</td></tr>";}).join("")
         +'</tbody></table></div><p><strong>إجمالي المستحق على العملاء: '+fmt(st.totals.ar)+" ج</strong></p>";
     } else if(kind==="client"){
-      var rows=clientStatements(state.projects,state.invoices,state.timeEntries,asOf,state.milestones);
+      var rows=clientStatements(state.projects,state.invoices,state.timeEntries,asOf,state.milestones,state.changeOrders);
       html="<h2>كشوف العملاء — حتى "+esc(asOf)+"</h2>"
         +'<div class="table-wrap"><table><thead><tr><th>العميل</th><th>الكود</th>'
         +'<th class="num">مشاريع</th><th class="num">عقود</th><th class="num">مفوتر</th>'
@@ -2008,6 +2635,30 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
             (x.promiseBroken?"وعد مكسور":(x.followDue?"خطوة مستحقة":"مجدولة"))+"</td></tr>"; }).join("")
           :'<tr><td colspan="7">لا توجد متابعات تحصيل مسجلة.</td></tr>')
         +"</tbody></table></div>";
+    } else if(kind==="closure"){
+      var cr2=closureReadiness(state.projects,state.invoices,state.timeEntries,asOf,
+        state.milestones,state.changeOrders,state.retainers);
+      var rb2=retainerBurndowns(state.projects,state.timeEntries,state.retainers,asOf);
+      html="<h2>قائمة إغلاق المشاريع واستهلاك الساعات المدفوعة مقدما — حتى "+esc(fmtDateDMY(asOf))+"</h2>"
+        +'<div class="table-wrap"><table><thead><tr><th>المشروع</th><th>الحالة</th>'
+        +'<th>موانع الإغلاق</th><th>تنبيهات</th><th>جاهز؟</th></tr></thead><tbody>'
+        +(cr2.length?cr2.map(function(x){
+            return "<tr><td>"+esc(x.project.code+" "+x.project.name)+"</td><td>"+
+            esc(x.project.status)+"</td><td>"+esc(x.blockers.join("؛ ")||"لا موانع")+
+            "</td><td>"+esc(x.warnings.join("؛ ")||"—")+"</td><td>"+
+            (x.ready?"جاهز":"غير جاهز")+"</td></tr>"; }).join("")
+          :'<tr><td colspan="5">لا توجد مشاريع بعد.</td></tr>')
+        +"</tbody></table></div>"
+        +'<div class="table-wrap"><table><thead><tr><th>المنفذ</th>'
+        +'<th class="num">قابلة للفوترة</th><th class="num">إجمالي</th>'
+        +'<th class="num">نسبة القابلة %</th></tr></thead><tbody>'
+        +personUtilization(state.timeEntries).map(function(g){
+            return "<tr><td>"+esc(g.person)+'</td><td class="num">'+fmt0(g.billableHours)+
+            '</td><td class="num">'+fmt0(g.totalHours)+'</td><td class="num">'+
+            fmt(g.utilization)+"%</td></tr>"; }).join("")
+        +"</tbody></table></div><p><strong>ساعات مدفوعة مقدما متبقية: "+
+        fmt0(rb2.totals.remaining)+" ساعة · زيادة: "+fmt0(rb2.totals.overageHours)+
+        " ساعة بقيمة "+fmt(rb2.totals.overageValue)+" ج</strong></p>";
     } else {
       var f=filtered();
       var list=f.projects.length?f.projects:state.projects;
@@ -2018,7 +2669,7 @@ document.querySelectorAll("[data-report]").forEach(function(btn){
         +'<th class="num">متبقي الدفعة المقدمة</th><th class="num">هامش</th></tr></thead><tbody>'
         +(list.length?list.map(function(p){ var s=st.byProject[p.id];
             return "<tr><td>"+esc(p.code)+"</td><td><b>"+esc(p.name)+"</b><br>"+
-            esc(p.client)+"</td><td>"+esc(p.status)+'</td><td class="num">'+fmt(s.contract)+
+            esc(p.client)+"</td><td>"+esc(p.status)+'</td><td class="num">'+fmt(s.revisedContract)+
             '</td><td class="num">'+fmt(s.billed)+'</td><td class="num">'+fmt(s.collected)+
             '</td><td class="num">'+fmt(s.ar)+'</td><td class="num">'+fmt(s.wip)+
             '</td><td class="num">'+fmt(s.retainerHeld)+'</td><td class="num">'+
@@ -2040,7 +2691,7 @@ $("btnClear").onclick=function(){
   var typed=prompt("للتأكيد النهائي اكتب كلمة: مسح");
   if(typed===null||typed.trim()!=="مسح"){
     ioMsg("تم إلغاء المسح، ولم يحذف أي شيء."); return; }
-  state={projects:[],invoices:[],timeEntries:[],milestones:[],asOf:todayISO(),mode:"empty"};
+  state={projects:[],invoices:[],timeEntries:[],milestones:[],changeOrders:[],retainers:[],asOf:todayISO(),mode:"empty"};
   $("fAsOf").value=todayISO();
   save();refreshOptions();render();
   ioMsg("تم مسح كل البيانات. التطبيق فارغ وجاهز لبياناتك."); };
